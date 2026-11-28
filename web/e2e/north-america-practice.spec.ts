@@ -10,26 +10,28 @@ test("North American exams appear in the English API catalog and every new quest
     const response = await request.post("/tests", { data: { languageCd } });
     expect(response.status()).toBe(200);
     const catalog: { testId: number }[] = await response.json();
-    for (const exam of exams) expect(catalog.filter(item => item.testId === Number(exam.id))).toHaveLength(languageCd === "en" ? 1 : 0);
+    for (const exam of exams) expect(catalog.filter(item => item.testId === Number(exam.id))).toHaveLength(languageCd === "en" || exam.id === "252" ? 1 : 0);
   }
   for (const exam of exams) {
     const versions = await request.post("/versions", { data: { testId: exam.id } });
     expect(versions.status()).toBe(200);
-    expect(await versions.json()).toEqual([{ verId: 8_100_000_000 + Number(exam.id), verNm: "2026-10", verNbr: 202610 }]);
+    const october = { verId: 8_100_000_000 + Number(exam.id), verNm: "2026-10", verNbr: 202610 };
+    const canadaNovember = { verId: 8_400_000_252, verNm: "2026-11", verNbr: 202611 };
+    expect(await versions.json()).toEqual(exam.id === "252" ? [canadaNovember, october] : [october]);
     for (const question of authoredQuestions(exam.id, "en")) {
       const response = await request.post("/question", { data: { testId: exam.id, questId: question.id, verNbr: 202610 } });
       expect(response.status()).toBe(200);
       expect(await response.json()).toMatchObject({ testId: Number(exam.id), questNbr: question.questionNumber, questTxt: question.text, explanation: question.explanation });
     }
-    expect((await request.get(`/${exam.slug}`)).status()).toBe(404);
+    expect((await request.get(`/${exam.slug}`)).status()).toBe(exam.id === "252" ? 200 : 404);
     expect((await request.get(`/en/${exam.slug}?verNbr=202610&page=3`)).status()).toBe(404);
-    expect((await request.get(`/en/${exam.slug}?verNbr=202611`)).status()).toBe(404);
+    expect((await request.get(`/en/${exam.slug}?verNbr=202611`)).status()).toBe(exam.id === "252" ? 200 : 404);
   }
 });
 
 test("search aliases and the new academic, driving and citizenship filters find the right exams", async ({ page }) => {
   await page.goto("/en");
-  for (const [category, count] of [["School & equivalency", 6], ["Driving", 3], ["Citizenship", 1]] as const) {
+  for (const [category, count] of [["School & equivalency", 6], ["Driving", 3], ["Citizenship", 3]] as const) {
     await page.getByRole("button", { name: category, exact: true }).click();
     await expect(page.locator(".exam-list a")).toHaveCount(count);
   }

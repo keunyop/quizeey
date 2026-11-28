@@ -103,7 +103,7 @@ function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, 
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [interactive, attempt, multiple, onGrade, onNext, question.choices, selected]);
   return <section className="question-card" aria-label={locale === "ko" ? "문제" : "Question"}>
-    <p className="question-version">{locale === "ko" ? "회차" : "Set"} · {versionDisplayName(question.versionName, question.version, locale)}</p>
+    <p className="question-version">{locale === "ko" ? "회차" : "Set"} · {versionDisplayName(question.versionName, question.version, locale, question.testId)}</p>
     <div id="question-content" lang={question.contentLocale ?? locale} tabIndex={-1} className="learning-content question-prompt" dangerouslySetInnerHTML={{ __html: question.text }} />
     <fieldset disabled={!interactive || !!attempt}>
       <legend>{multiple ? m.multiple : m.single}</legend>

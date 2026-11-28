@@ -1,3 +1,4 @@
+import { koreanCivicExams } from '@/lib/korean-civic-exams';
 import type { Locale } from "@/lib/contracts";
 import { legacy } from "@/lib/contracts";
 import { authoredCatalog, authoredDefaultLocale, authoredQuestions, allAuthoredQuestions, authoredSetSummaries, isAuthoredVersion, authoredVersionId, findAuthoredQuestion } from "@/lib/authored-practice";
@@ -6,6 +7,8 @@ import { loadStudyStore, type StudyContext } from "./study-loader";
 import { sampleQuestions } from './sample-questions';
 
 const savedRandomPrefixes = new Map(authoredCatalog.flatMap(exam => exam.savedRandomPrefix ? [[exam.id, exam.savedRandomPrefix] as const] : []));
+// Canadian citizenship had a single 30-question pool before its November set.
+savedRandomPrefixes.set('252', 30);
 
 /** Append the public original set without modifying archived IDs, content or counters.
  * Hosted archive pages stay bounded to the same 20-item RPC. Original questions
@@ -20,16 +23,19 @@ export class LearningStore {
     this.version = base.version;
     const existing = new Set(base.exams.map(exam => exam.id));
     this.exams = [...base.exams.map(exam => {
+      const koreanCopy = koreanCivicExams[exam.id];
+      if (koreanCopy) return { ...exam, nameKo: koreanCopy.name };
       const global = authoredCatalog.find(entry => entry.id === exam.id && entry.locale === "all");
       return global ? { ...exam, nameKo: global.name, nameEn: global.name } : exam;
     }), ...authoredCatalog.filter(exam => !existing.has(exam.id)).map(exam => ({
-      id: exam.id, nameKo: exam.locale === "en" ? null : exam.name, nameEn: legacy.routes.find(route => route.testId === exam.id && route.locale === "en")?.headings[0] ?? null,
+      id: exam.id, nameKo: koreanCivicExams[exam.id]?.name ?? (exam.locale === "en" ? null : exam.name), nameEn: legacy.routes.find(route => route.testId === exam.id && route.locale === "en")?.headings[0] ?? null,
       slug: exam.slug, priority: 1000,
     }))];
   }
   hasExam(id: string) { return this.base.hasExam(id) || authoredCatalog.some(exam => exam.id === id); }
   hasQuestion(id: string) { return this.base.hasQuestion(id) || !!findAuthoredQuestion(id); }
   defaultLocale(id: string): Locale {
+    if (koreanCivicExams[id]) return 'en';
     if (authoredCatalog.some(exam => exam.id === id && exam.locale === "all")) return "en";
     return this.base.hasExam(id) ? this.base.defaultLocale(id) : authoredDefaultLocale(id);
   }

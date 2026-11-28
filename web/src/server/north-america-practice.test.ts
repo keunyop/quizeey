@@ -62,13 +62,25 @@ it("serves both pages and direct IDs from the hosted-content overlay and keeps E
     const path = `/en/${exam.slug}`;
     const route = findRoute(path)!;
     expect(route).toMatchObject({ testId: exam.id, locale: "en", template: "authored-practice" });
-    expect(findRoute(`/${exam.slug}`)).toBeUndefined();
     expect(learning.exams.filter(item => item.id === exam.id)).toHaveLength(1);
-    expect(learning.exams.find(item => item.id === exam.id)?.nameKo).toBeNull();
     expect(learning.defaultLocale(exam.id)).toBe("en");
-    expect(learning.versions(exam.id, "en")).toEqual([{ id: String(8_100_000_000 + Number(exam.id)), number: 202610, name: "2026-10" }]);
-    expect(learning.versions(exam.id, "ko")).toEqual([]);
-    expect(learning.questions(exam.id, "ko", 202610)).toEqual([]);
+    const octoberVersion = { id: String(8_100_000_000 + Number(exam.id)), number: 202610, name: "2026-10" };
+    expect(learning.versions(exam.id, "en")).toEqual(exam.id === "252"
+      ? [{ id: "8400000252", number: 202611, name: "2026-11" }, octoberVersion]
+      : [octoberVersion]);
+    const koreanRoute = findRoute(`/${exam.slug}`);
+    const koreanName = learning.exams.find(item => item.id === exam.id)?.nameKo;
+    if (exam.id === '252') {
+      expect(koreanRoute?.testId).toBe(exam.id);
+      expect(koreanName).toBe('캐나다 시민권 시험');
+      expect(learning.versions(exam.id, 'ko')).toEqual(learning.versions(exam.id, 'en'));
+      expect(learning.questions(exam.id, 'ko', 202610).map(q => q.id)).toEqual(learning.questions(exam.id, 'en', 202610).map(q => q.id));
+    } else {
+      expect(koreanRoute).toBeUndefined();
+      expect(koreanName).toBeNull();
+      expect(learning.versions(exam.id, "ko")).toEqual([]);
+      expect(learning.questions(exam.id, "ko", 202610)).toEqual([]);
+    }
     const questions = authoredQuestions(exam.id, "en");
     expect(questions).toHaveLength(30);
     expect(learning.pagination(exam.id, "en", 202610)).toEqual({ page: 1, total: 30, pages: 2 });

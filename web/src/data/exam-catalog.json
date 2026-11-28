@@ -1274,5 +1274,38 @@
     "savedRandomPrefix": 20,
     "description": "복어조리기능사 자체 제작 연습문제 60개를 무료로 풀어보세요. 필기 범위의 복어 위해 예방과 입고 검수, 위생관리, 사고 대응을 정답과 해설로 복습할 수 있습니다.",
     "practiceScope": "시험과 같은 분량의 자체 제작 60문항으로 복어 필기의 위해 예방, 원료 검수, 위생과 사고 대응을 복습합니다."
+  },
+  {
+    "id": "266",
+    "slug": "life-in-the-uk-test",
+    "name": "Life in the UK Test",
+    "locale": "en",
+    "firstVersion": 202611,
+    "questionCount": 8,
+    "seoTitle": "Life in the UK Test Practice Questions",
+    "searchTerms": [
+      "UK settlement",
+      "indefinite leave to remain",
+      "British citizenship",
+      "ILR"
+    ],
+    "description": "Practise eight original Life in the UK questions on government, geography and British history. Review the answers while studying for settlement or citizenship.",
+    "practiceScope": "An English topic drill for the Life in the UK Test. Study the official Guide for New Residents for the complete syllabus."
+  },
+  {
+    "id": "267",
+    "slug": "australian-citizenship-test",
+    "name": "Australian Citizenship Test",
+    "locale": "en",
+    "firstVersion": 202611,
+    "questionCount": 8,
+    "seoTitle": "Australian Citizenship Test Practice Questions",
+    "searchTerms": [
+      "Australian values",
+      "Our Common Bond",
+      "Australia citizenship"
+    ],
+    "description": "Study Australian government, citizenship responsibilities and Australian values with eight original practice questions and explained answers.",
+    "practiceScope": "An English topic drill for the Australian citizenship knowledge test, with questions on government, civic responsibilities and values. Use Australian Citizenship: Our Common Bond to study the full syllabus."
   }
 ]

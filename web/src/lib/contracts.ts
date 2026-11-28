@@ -1,3 +1,4 @@
+import { koreanCivicExams } from './korean-civic-exams';
 import contract from "../../fixtures/legacy-contract.json" with { type: "json" };
 import catalog from "@/data/exam-catalog.json" with { type: "json" };
 import { practiceDisplayCopy } from "./practice-display-copy";
@@ -8,12 +9,13 @@ import { cookingAvailabilityDescription, unavailableCookingExam } from './cookin
 export type Locale = "ko" | "en";
 export type LegacyRoute = Omit<(typeof contract.routes)[number],'testId'|'links'> & {testId:string|null;links:{href:string;label:string}[]};
 function authoredRoute(exam: (typeof catalog)[number], locale: Locale): LegacyRoute {
-  const title = `${exam.name} ${locale === "ko" ? "연습문제" : "Practice Questions"}`;
-  const description = practiceDisplayCopy(exam.description) ?? "";
+  const koreanCopy = locale === 'ko' ? koreanCivicExams[exam.id] : undefined;
+  const title = `${koreanCopy?.name ?? exam.name} ${locale === "ko" ? "연습문제" : "Practice Questions"}`;
+  const description = koreanCopy?.description ?? practiceDisplayCopy(exam.description) ?? "";
   return {
     path: `${locale === "en" ? "/en" : ""}/${exam.slug}`, locale, testId: exam.id,
     template: "authored-practice", templateExists: true,
-    title: `${exam.seoTitle ?? title} - Quizeey`, description,
+    title: `${koreanCopy ? title : exam.seoTitle ?? title} - Quizeey`, description,
     headings: [title, description], links: [],
   };
 }
@@ -42,7 +44,7 @@ for (const path of ['/en/about', '/en/privacy'] as const) {
 }
 const existingPaths = new Set(existingRoutes.map(route => route.path));
 const authoredRoutes = catalog.flatMap(exam => {
-  const locales: Locale[] = exam.locale === "all" ? ["ko", "en"] : exam.locale === "en" ? ["en"] : exam.locale === "ko" ? ["ko"] : [];
+  const locales: Locale[] = exam.locale === "all" || koreanCivicExams[exam.id] ? ["ko", "en"] : exam.locale === "en" ? ["en"] : exam.locale === "ko" ? ["ko"] : [];
   return locales.map(locale => authoredRoute(exam, locale)).filter(route => !existingPaths.has(route.path));
 });
 export const legacy = { ...contract, routes: [...existingRoutes, ...authoredRoutes] };

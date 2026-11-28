@@ -6174,6 +6174,300 @@
           "source": "https://openknowledge.fao.org/3/cc6125en/cc6125en.pdf"
         }
       ]
+    },
+    {
+      "topic": "november-en-canadian-citizenship",
+      "examIds": [
+        "252"
+      ],
+      "locale": "en",
+      "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/how-canadians-govern-themselves.html",
+      "questions": [
+        {
+          "prompt": "A class is sorting responsibilities under Canadian federalism. Which subject belongs in the column shared by Parliament and the provincial legislatures?",
+          "choices": [
+            "Agriculture",
+            "Currency",
+            "Foreign policy",
+            "Criminal law"
+          ],
+          "explanation": "Both levels can legislate on agriculture. The federal government handles currency, foreign policy and criminal law.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/how-canadians-govern-themselves.html"
+        },
+        {
+          "prompt": "A student sees the Lieutenant Governor at a ceremony in a provincial legislature. Whom does this office represent?",
+          "choices": [
+            "The Sovereign",
+            "The provincial premier",
+            "The mayor of the provincial capital",
+            "The Speaker of the House of Commons"
+          ],
+          "explanation": "The Lieutenant Governor represents the Crown in a province. The premier leads the provincial government, the mayor leads a municipality and the Commons Speaker chairs the federal House.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/how-canadians-govern-themselves.html"
+        },
+        {
+          "prompt": "In a Canadian federal riding, three candidates receive 4,200, 3,800 and 2,000 votes. Which result follows from this final count?",
+          "choices": [
+            "The candidate with 4,200 votes wins the seat.",
+            "The two leading candidates must contest a second ballot.",
+            "Each candidate receives a share of the seat.",
+            "The party leading nationally chooses the riding's MP."
+          ],
+          "explanation": "The riding elects one MP. Its seat goes to the candidate with the largest vote total, even when that total is below half of all votes cast.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/federal-elections.html"
+        },
+        {
+          "prompt": "One party forms Canada's government. Of the parties outside government, one has more seats in the Commons than any other. What role does it hold?",
+          "choices": [
+            "Official Opposition",
+            "Cabinet",
+            "Senate",
+            "Privy Council"
+          ],
+          "explanation": "The largest opposition party in the House of Commons forms the Official Opposition. It can challenge government proposals and suggest changes. Cabinet, the Senate and the Privy Council are institutions with different membership rules.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/federal-elections.html"
+        },
+        {
+          "prompt": "A traveller is visiting Iqaluit to learn about its territorial government. Which territory should appear on the itinerary?",
+          "choices": [
+            "Nunavut",
+            "Yukon",
+            "Northwest Territories",
+            "Newfoundland and Labrador"
+          ],
+          "explanation": "Iqaluit is the capital of Nunavut. Whitehorse is Yukon's capital and Yellowknife is the capital of the Northwest Territories. Newfoundland and Labrador is a province.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-regions.html"
+        },
+        {
+          "prompt": "A visitor crosses the Confederation Bridge from the mainland to attend a festival in Charlottetown. In which province does the trip end?",
+          "choices": [
+            "Prince Edward Island",
+            "Nova Scotia",
+            "New Brunswick",
+            "Newfoundland and Labrador"
+          ],
+          "explanation": "Charlottetown is the capital of Prince Edward Island. The Confederation Bridge connects the island with mainland Canada. The other three provinces are also Atlantic provinces, each with a different capital.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-regions.html"
+        },
+        {
+          "prompt": "A family history describes a formerly enslaved person travelling north from the United States into Canada in the nineteenth century. What was the Underground Railroad in this account?",
+          "choices": [
+            "A network that helped people escape slavery",
+            "A railway built to link British Columbia to eastern Canada",
+            "A system of fur-trading posts run by a chartered company",
+            "A government service that recruited railway workers overseas"
+          ],
+          "explanation": "People and safe stops along escape routes helped freedom seekers reach Canada. The name referred to this network. Railway construction, trading posts and labour recruitment served other purposes.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-history.html"
+        },
+        {
+          "prompt": "A museum is pairing Louis Riel and the Red River Métis with the creation of a province in 1870. Which province belongs on the display?",
+          "choices": [
+            "Manitoba",
+            "Saskatchewan",
+            "Alberta",
+            "British Columbia"
+          ],
+          "explanation": "Manitoba became a province in 1870 after the Red River Resistance. British Columbia joined Confederation in 1871, and Alberta and Saskatchewan became provinces in 1905.",
+          "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-history.html"
+        }
+      ]
+    },
+    {
+      "topic": "november-en-life-in-the-uk",
+      "examIds": [
+        "266"
+      ],
+      "locale": "en",
+      "source": "https://www.gov.uk/life-in-the-uk-test",
+      "questions": [
+        {
+          "prompt": "An atlas has separate maps labelled Great Britain and the United Kingdom. Which country appears only on the UK map?",
+          "choices": [
+            "Northern Ireland",
+            "Scotland",
+            "Wales",
+            "England"
+          ],
+          "explanation": "Great Britain comprises England, Scotland and Wales. The United Kingdom also includes Northern Ireland.",
+          "source": "https://www.ons.gov.uk/census/2011census/2011ukcensuses/ukcensusesfrequentlyaskedquestions"
+        },
+        {
+          "prompt": "Voters in a UK constituency are choosing someone at a general election. What office are they directly filling?",
+          "choices": [
+            "A seat in the House of Commons",
+            "A seat in the House of Lords",
+            "The office of Prime Minister",
+            "The office of local mayor"
+          ],
+          "explanation": "Each constituency returns an MP to the House of Commons. The general-election ballot names local candidates. It does not directly choose a peer, the Prime Minister or a mayor.",
+          "source": "https://www.parliament.uk/about/mps-and-lords/members/electing-mps/"
+        },
+        {
+          "prompt": "A minister has announced a policy. MPs question the minister in Parliament about how public money will be used. Which parliamentary function are they carrying out?",
+          "choices": [
+            "Examining the work of the government",
+            "Administering a government department",
+            "Hearing a criminal appeal",
+            "Giving Royal Assent to a bill"
+          ],
+          "explanation": "Parliament holds ministers to account for their decisions and spending. Ministers run departments, courts hear appeals and the monarch grants Royal Assent.",
+          "source": "https://www.parliament.uk/about/how/role/"
+        },
+        {
+          "prompt": "During a heated Commons debate, someone calls the next MP to speak and enforces the rules impartially. Who is doing this job?",
+          "choices": [
+            "The Speaker of the House of Commons",
+            "The Prime Minister",
+            "The Leader of the Opposition",
+            "The Chancellor of the Exchequer"
+          ],
+          "explanation": "The Speaker chairs Commons debates and keeps order across parties. The other offices involve advocating or scrutinising government policy.",
+          "source": "https://www.parliament.uk/business/commons/the-speaker/speaker-and-the-chamber/"
+        },
+        {
+          "prompt": "Both Houses of the UK Parliament have agreed on the final text of a bill. Which step turns the bill into an Act of Parliament?",
+          "choices": [
+            "Royal Assent",
+            "A general election",
+            "A second reading",
+            "Publication of a party manifesto"
+          ],
+          "explanation": "Royal Assent is the monarch's formal agreement to the bill. The second reading is an earlier stage of debate. Elections and manifestos do not enact the bill.",
+          "source": "https://www.parliament.uk/about/how/laws/passage-bill/commons/coms-royal-assent/"
+        },
+        {
+          "prompt": "A display about Magna Carta in 1215 asks why the document matters to the UK's constitutional history. Which caption fits?",
+          "choices": [
+            "The law could place limits on the king's power.",
+            "Every adult gained a parliamentary vote.",
+            "Scotland and England formed one kingdom.",
+            "The monarchy was permanently abolished."
+          ],
+          "explanation": "Magna Carta set down limits on royal power. Universal voting rights and the union of kingdoms belong to later history. The charter retained the monarch.",
+          "source": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/originsofparliament/birthofparliament/overview/magnacarta/"
+        },
+        {
+          "prompt": "Which pair of kingdoms united in 1707 to form the Kingdom of Great Britain?",
+          "choices": [
+            "England and Scotland",
+            "Scotland and Ireland",
+            "England and Ireland",
+            "Wales and Ireland"
+          ],
+          "explanation": "The union brought the kingdoms of England and Scotland together under a common Parliament. Ireland was outside this union. Wales was already part of the Kingdom of England.",
+          "source": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/the-articles-constitution-and-trade/"
+        },
+        {
+          "prompt": "A 1928 exhibition celebrates equal voting rights for women and men in UK parliamentary elections. What changed under the Equal Franchise Act?",
+          "choices": [
+            "Women could vote on the same terms as men.",
+            "Women could vote only if they were older than male voters.",
+            "The voting age for everyone became eighteen.",
+            "Seats in the Commons were divided equally between women and men."
+          ],
+          "explanation": "The Act equalised the parliamentary voting qualifications for women and men, including the voting age of 21. It did not allocate seats by gender. The reduction to age 18 came later.",
+          "source": "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/womenvote/contemporarycontext/"
+        }
+      ]
+    },
+    {
+      "topic": "november-en-australian-citizenship",
+      "examIds": [
+        "267"
+      ],
+      "locale": "en",
+      "source": "https://immi.homeaffairs.gov.au/citizenship/what-does-it-mean",
+      "questions": [
+        {
+          "prompt": "Residents of Geelong in Victoria want their street's recycling bins collected more often. Which elected body should they approach first?",
+          "choices": [
+            "Their local council",
+            "The Australian Senate",
+            "Their state parliament",
+            "The House of Representatives"
+          ],
+          "explanation": "Councils organise household rubbish and recycling services. State parliaments deal with matters such as public hospitals, while the Senate and House of Representatives make federal laws.",
+          "source": "https://peo.gov.au/understand-our-parliament/how-parliament-works/three-levels-of-government/the-responsibilities-of-the-three-levels-of-government"
+        },
+        {
+          "prompt": "Tasmania has fewer residents than New South Wales. How does the Constitution treat these two states when Senate seats are allocated?",
+          "choices": [
+            "Each state has the same number of senators.",
+            "The state with more residents has more senators.",
+            "The state with more registered parties has more senators.",
+            "The state government decides how many senators it needs."
+          ],
+          "explanation": "States have equal representation in the Senate. Population affects representation in the House. Party numbers and the wishes of individual state governments do not set a state's Senate allocation.",
+          "source": "https://peo.gov.au/understand-our-parliament/having-your-say/elections-and-voting/federal-elections"
+        },
+        {
+          "prompt": "In a constitutional referendum, 56% of voters nationwide vote Yes. Yes wins in three of the six states. What is the outcome?",
+          "choices": [
+            "The proposal falls short of the required state majority.",
+            "The national vote alone approves the change.",
+            "Three states are enough once the national vote exceeds 55%.",
+            "The Prime Minister decides whether to count a fourth state."
+          ],
+          "explanation": "A national majority is one part of the double majority. Yes must also win in at least four states. A higher national percentage cannot supply a missing state, and the Prime Minister cannot change that count.",
+          "source": "https://peo.gov.au/understand-our-parliament/having-your-say/elections-and-voting/referendums-and-plebiscites"
+        },
+        {
+          "prompt": "Two parties form a coalition and together hold a clear majority of seats in the House of Representatives. What does this majority normally enable them to do?",
+          "choices": [
+            "Form the Australian Government.",
+            "Fill all the state seats in the Senate.",
+            "Change the Constitution by a House vote alone.",
+            "Replace state premiers with federal ministers."
+          ],
+          "explanation": "A coalition with majority support in the House can form the federal government. Senators have separate elections, constitutional alterations require a referendum, and state governments have their own parliaments.",
+          "source": "https://peo.gov.au/understand-our-parliament/parliament-and-its-people/house-of-representatives/house-of-representatives"
+        },
+        {
+          "prompt": "A new citizen receives a summons for jury service. Which citizenship responsibility does the summons concern?",
+          "choices": [
+            "Taking part in a jury when called.",
+            "Representing an electorate in Parliament.",
+            "Acting as the lawyer for the accused.",
+            "Running the next local election."
+          ],
+          "explanation": "Citizens can be called to serve on juries. MPs represent electorates, lawyers represent their clients, and election officials administer elections. A jury summons has a different purpose.",
+          "source": "https://immi.homeaffairs.gov.au/citizenship/what-does-it-mean"
+        },
+        {
+          "prompt": "At a community meeting, two speakers lawfully argue opposite sides of a proposed law. Which response best reflects the Australian value of freedom of expression?",
+          "choices": [
+            "Let both give their reasons and allow listeners to disagree.",
+            "Allow only the view supported by the largest group.",
+            "Ask a government official to choose the permitted opinion.",
+            "Require each listener to endorse one speaker before leaving."
+          ],
+          "explanation": "Respect for lawful expression lets people voice different views and decide for themselves. A majority, an official or a compulsory declaration of support should not determine what opinions participants may express.",
+          "source": "https://immi.homeaffairs.gov.au/citizenship/what-does-it-mean"
+        },
+        {
+          "prompt": "A resident chooses to practise no religion. Which principle applies to that choice in Australia?",
+          "choices": [
+            "People may follow a religion or choose none.",
+            "Each electorate selects one religion for its residents.",
+            "Adults must adopt a religion when they enrol to vote.",
+            "A person's employer chooses their religion."
+          ],
+          "explanation": "Freedom of religion includes the choice to have no religious belief. An electorate, voter enrolment or an employer does not assign a person a faith.",
+          "source": "https://immi.homeaffairs.gov.au/citizenship/what-does-it-mean"
+        },
+        {
+          "prompt": "A 30-year-old Australian citizen lives in Sydney and is on the electoral roll. They decide against joining a political party. What is their responsibility at the next federal election?",
+          "choices": [
+            "They must vote in this election even without belonging to a party.",
+            "Only party members are required to vote.",
+            "A letter to an MP counts as a vote.",
+            "Voting at the previous election makes the next one optional."
+          ],
+          "explanation": "Federal voting is a civic responsibility. Citizens can vote without joining a party. Contacting a representative or casting a ballot at an earlier election does not fulfil the duty for the current election.",
+          "source": "https://immi.homeaffairs.gov.au/citizenship/what-does-it-mean"
+        }
+      ]
     }
   ]
 }
