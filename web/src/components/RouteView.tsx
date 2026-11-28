@@ -23,7 +23,7 @@ import { loadLearningStore } from '@/server/learning-store';
 import { learningHtml,staticPage } from "@/lib/content";
 import { environment } from "@/lib/environment";
 import { examName } from "@/lib/exam-catalog";
-import { isAuthoredVersion, authoredSetSummaries } from "@/lib/authored-practice";
+import { isAuthoredVersion, authoredSetSummaries, authoredSetSummary } from "@/lib/authored-practice";
 import { Icon } from "./Icon";
 import { canonicalPath,searchMetadata,pageStructuredData,serializeStructuredData } from '@/lib/seo';
 import { Monetization,AdSlot } from './Monetization';
@@ -130,6 +130,9 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const versions = exam.testId ? store.versions(exam.testId,locale) : [];
   if (exam.testId && input.verNbr && !versions.some(version => version.number === input.verNbr)) notFound();
   const examPath = exam.testId ? routesForExam(exam.testId, locale).find(route => !route.path.endsWith('/test'))?.path ?? path : path;
+  const ontarioSet = path === '/en/ontario-g1' && exam.testId && implicitSet && input.count === undefined && publicBatch.length
+    ? authoredSetSummary(exam.testId, locale)
+    : undefined;
   const copy=staticPage(path);
   const env=environment(process.env);
   const commentsEnabled = forumConfigured();
@@ -138,6 +141,9 @@ export async function RouteView({ path, query }: { path: string; query: Query })
         {copy ? <article className="static-copy" lang={copy.lang} dangerouslySetInnerHTML={{__html:copy.html}}/> : !exam.testId && exam.headings.length > 1 && <details className="exam-intro"><summary>{locale === "ko" ? "시험 소개" : "About this exam"}</summary>{exam.headings.slice(1).map((copy, i) => <p key={i}>{copy}</p>)}</details>}
         {exam.testId && <>
           {locale === 'en' && <CertificationNotice examId={exam.testId} />}
+          {ontarioSet && (input.verNbr !== ontarioSet.version || publicBatch.length < ontarioSet.count) && <a className="button-link" data-google-vignette="false" href={`${examPath}?verNbr=${ontarioSet.version}&count=${ontarioSet.count}`}>
+            Practise all {ontarioSet.count} Ontario G1 questions<Icon name="arrow" />
+          </a>}
           {versions.length > 0 && <PracticeSettings locale={locale} versions={versions} version={input.verNbr} testId={path.endsWith('/test') ? exam.testId : undefined} count={count} />}
           {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
           {isAuthoredVersion(input.verNbr) && !input.questId && publicBatch.length > 0 && <details className="practice-outline">
