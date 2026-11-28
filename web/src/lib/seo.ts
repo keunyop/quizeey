@@ -1,3 +1,4 @@
+import { koreanCivicExams } from './korean-civic-exams';
 import type { Metadata, MetadataRoute } from 'next';
 import { findRoute,legacy,parseQuery,routesForExam,type LegacyRoute,type Locale } from './contracts';
 import { examName } from './exam-catalog';
@@ -40,6 +41,9 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
         ? `${name} ${authored.name} 회차: 정답과 해설이 있는 연습문제 ${authored.count}개.`
         : `${name}, ${authored.name}: ${authored.count} practice questions with answers and explanations.`;
       if (authored.scope && exam.template !== 'authored-practice') description += ` ${authored.scope}`;
+      if (locale === 'ko' && koreanCivicExams[exam.testId]) {
+        description = `${name}의 영어 연습문제 ${authored.count}개를 풀고 정답과 영어 해설을 확인하세요.`;
+      }
     }
     if (locale === 'en' && exam.testId === '170' && base === '/en/az-900') {
       title = 'Free AZ-900 Practice Questions with Answers | Azure Fundamentals - Quizeey';
@@ -94,8 +98,12 @@ export function seoAlternates(path:string,query:URLSearchParams,origin:string):M
     const ko=base.startsWith('/en/')?base.slice(3):base;
     const a=findRoute(ko),b=findRoute('/en'+ko);
     // Shared exam identity and identical slug are required; titles are not translations.
-    // Set, question and pagination identities are not verified across languages.
-    if(!suffix&&a&&b&&((a.testId&&a.testId===b.testId)||['/about','/privacy'].includes(ko))){add('ko',origin+ko);add('en',origin+'/en'+ko);}
+    // These civic pages share one question bank, including set and question IDs.
+    const sharedCivicBank = a?.testId && koreanCivicExams[a.testId];
+    if ((!suffix || sharedCivicBank) && a && b && ((a.testId && a.testId === b.testId) || ['/about','/privacy'].includes(ko))) {
+      add('ko', origin + ko + suffix);
+      add('en', origin + '/en' + ko + suffix);
+    }
   }
   return {canonical:origin+canonical,...(Object.keys(languages).length?{languages}:{})};
 }

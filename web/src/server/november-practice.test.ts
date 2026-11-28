@@ -7,7 +7,7 @@ import manifest from '../../content/practice-2026-11.manifest.json' with { type:
 import { allAuthoredQuestions, authoredCatalog, authoredDefaultLocale, authoredQuestions, authoredSetSummaries, findAuthoredQuestion } from '@/lib/authored-practice';
 import { findRoute, type Locale } from '@/lib/contracts';
 import { examCategory, matchesExam } from '@/lib/exam-catalog';
-import { publicSitemap, searchCopy, pageStructuredData } from '@/lib/seo';
+import { publicSitemap, searchCopy, pageStructuredData, seoAlternates } from '@/lib/seo';
 import { grade } from '@/lib/quiz';
 import { versionDisplayName } from '@/lib/version-label';
 import { loadLearningStore } from './learning-store';
@@ -20,7 +20,7 @@ it('preserves the complete October catalog and payloads while isolating November
   expect(hash(historicalOctoberGroups(october.groups.length))).toBe(manifest.previousGroupsSha256);
   expect(hash(authoredCatalog.slice(0, manifest.previousCatalogCount))).toBe(manifest.previousCatalogSha256);
   const questions = authoredCatalog.flatMap(exam => allAuthoredQuestions(exam.id, authoredDefaultLocale(exam.id)));
-  expect(questions).toHaveLength(2779);
+  expect(questions).toHaveLength(2803);
   expect(new Set(questions.map(q => q.id)).size).toBe(questions.length);
   expect(new Set(questions.flatMap(q => q.choices.map(c => c.id))).size).toBe(questions.length * 4);
   // Later additions have separate review and coverage from the original November release.
@@ -29,8 +29,60 @@ it('preserves the complete October catalog and payloads while isolating November
     'november-ko-chinese-cooking', 'november-ko-puffer-cooking',
     'november-ko-western-cooking-expansion', 'november-ko-japanese-cooking-expansion',
     'november-ko-chinese-cooking-expansion', 'november-ko-puffer-cooking-expansion',
+    'november-en-canadian-citizenship', 'november-en-life-in-the-uk', 'november-en-australian-citizenship',
   ]);
   expect(november.groups.filter(group => !laterAdditions.has(group.topic)).flatMap(group => group.questions)).toHaveLength(320);
+});
+
+it('serves eight original English civic questions per jurisdiction and retains existing Canadian sessions', async () => {
+  const store = await loadLearningStore();
+  const octoberCanada = authoredQuestions('252', 'en', 202610);
+  expect(versionDisplayName('2026-10', 202610, 'ko', '252')).toBe('2026-10 연습문제');
+  expect(versionDisplayName('2026-10', 202610, 'ko', '5')).toBe('2026-10 기출문제');
+  const prompts = new Set(octoberCanada.map(question => question.text));
+  for (const [id, slug] of [['252', 'canadian-citizenship'], ['266', 'life-in-the-uk-test'], ['267', 'australian-citizenship-test']]) {
+    const route = findRoute('/en/' + slug)!;
+    expect(route.testId).toBe(id);
+    expect(examCategory(route)).toBe('citizenship');
+    expect(store.versions(id, 'en').map(set => set.number)).toEqual(id === '252' ? [202611, 202610] : [202611]);
+    const questions = store.questions(id, 'en', 202611);
+    expect(questions).toHaveLength(8);
+    const koRoute = findRoute('/' + slug)!;
+    expect(koRoute.testId).toBe(id);
+    expect(koRoute.title).toMatch(/시민권/);
+    expect(examCategory(koRoute)).toBe('citizenship');
+    expect(store.versions(id, 'ko')).toEqual(store.versions(id, 'en'));
+    expect(store.questions(id, 'ko', 202611)).toEqual(questions.map(question => ({
+      ...question, locale: 'ko', reference: question.reference!.replace('Learning reference', '참고 학습자료'),
+    })));
+    const query = new URLSearchParams('verNbr=202611');
+    expect(searchCopy(koRoute.path, query, koRoute).description).toContain('영어 연습문제 8개');
+    expect(pageStructuredData(koRoute.path, query, koRoute, 'https://example.test')['@graph'][1]).toMatchObject({
+      inLanguage: 'ko-KR', mainEntity: { inLanguage: ['en'] },
+    });
+    const koreanSetUrl = 'https://example.test/' + slug + '?verNbr=202611';
+    const englishSetUrl = 'https://example.test/en/' + slug + '?verNbr=202611';
+    expect(seoAlternates(koRoute.path, query, 'https://example.test')).toMatchObject({
+      canonical: koreanSetUrl, languages: { ko: koreanSetUrl, en: englishSetUrl },
+    });
+    expect(seoAlternates(route.path, query, 'https://example.test')).toMatchObject({
+      canonical: englishSetUrl, languages: { ko: koreanSetUrl, en: englishSetUrl },
+    });
+    for (const question of questions) {
+      expect(prompts.has(question.text)).toBe(false);
+      prompts.add(question.text);
+      expect(findAuthoredQuestion(question.id)).toEqual(question);
+      expect(question.choices.filter(choice => choice.correct)).toHaveLength(1);
+      expect(new Set(question.choices.map(choice => choice.text)).size).toBe(4);
+      expect(question.reference).toContain('href="https://');
+      expect(question.explanation).toBeTruthy();
+    }
+  }
+  for (const count of [5, 20, 30, 38]) {
+    const all = store.sessionQuestions('252', 'en', 0, count, 'existing-seed');
+    expect(all.slice(0, 30)).toEqual(sampleQuestions(octoberCanada, Math.min(count, 30), 'existing-seed'));
+    expect(new Set(all.map(question => question.id)).size).toBe(count);
+  }
 });
 
 it('preserves the original 80 cooking questions and grades each 60-question set in its own exam', async () => {

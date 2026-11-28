@@ -1,3 +1,4 @@
+import { koreanCivicExams } from './korean-civic-exams';
 import type { LegacyRoute, Locale } from "./contracts";
 import catalog from "@/data/exam-catalog.json" with { type: "json" };
 import { certificationCategories } from './certifications';
@@ -31,7 +32,7 @@ export function examCategory(route: LegacyRoute): Exclude<Category, "all"> {
   const name = route.path + " " + examName(route);
   if (/\/(sat-|ged-)/i.test(route.path)) return "academic";
   if (/\/(california-dmv-permit|ontario-g1|bc-class-7-knowledge)$/.test(route.path)) return "driving";
-  if (/\/canadian-citizenship$/.test(route.path)) return "citizenship";
+  if (/\/(canadian-citizenship|life-in-the-uk-test|australian-citizenship-test)$/.test(route.path)) return "citizenship";
   if (/nclex|llqp/i.test(name)) return "service";
   if (/sql|aws|azure|microsoft|ms-\d|az-\d|정보처리|정보보안|정보기기|정보관리|컴퓨터|컴활|컴퓨터활용|워드프로세서|사무자동화|웹디자인|게임|멀티미디어|네트워크|리눅스|전자계산|빅데이터|데이터|network|linux|comptia/i.test(name)) return "it";
   if (/안전|환경|위험물|가스|소방|산업위생|소음|폐기물|safety|environment|pollution|hazard|fire-protection|gas/.test(name)) return "safety";
@@ -48,7 +49,8 @@ function initials(value: string) {
 const searchAliases = new Map(catalog.map(exam => [exam.id, exam.searchTerms?.join(" ") ?? ""]));
 export function matchesExam(route: LegacyRoute, search: string) {
   const term = normalize(search);
-  const name = [route.title, examName(route), route.path, searchAliases.get(route.testId ?? ""), route.testId === "5" ? "SQLD SQL개발자" : ""].join(" ");
+  const koreanAliases = route.locale === 'ko' && route.testId ? koreanCivicExams[route.testId]?.searchTerms : undefined;
+  const name = [koreanAliases, route.title, examName(route), route.path, searchAliases.get(route.testId ?? ""), route.testId === "5" ? "SQLD SQL개발자" : ""].join(" ");
   const words = search.split(/[\s–—·()_-]+/).map(normalize).filter(Boolean);
   return words.every((word) => normalize(name).includes(word)) || normalize(initials(examName(route))).includes(term);
 }

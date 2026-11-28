@@ -1,3 +1,4 @@
+import { koreanCivicExams } from './korean-civic-exams';
 import content from "@/data/practice-2026-10.json" with { type: "json" };
 import november from "@/data/practice-2026-11.json" with { type: "json" };
 import catalog from "@/data/exam-catalog.json" with { type: "json" };
@@ -38,12 +39,14 @@ export function authoredVersionId(examId: string, version = authoredVersion) { r
 
 export function authoredSetSummary(examId: string, locale: Locale, version = authoredVersion) {
   const exam = catalogById.get(examId);
-  if (!exam || (exam.locale && exam.locale !== "all" && exam.locale !== locale)) return undefined;
-  const items = (bySet.get(version)?.get(examId) ?? []).filter(item => !item.locale || item.locale === locale);
+  const koreanCopy = locale === 'ko' ? koreanCivicExams[examId] : undefined;
+  const sourceLocale = koreanCopy ? 'en' : locale;
+  if (!exam || (exam.locale && exam.locale !== "all" && exam.locale !== sourceLocale)) return undefined;
+  const items = (bySet.get(version)?.get(examId) ?? []).filter(item => !item.locale || item.locale === sourceLocale);
   if (!items.length) return undefined;
   return {
     count: items.length, version, name: authoredVersionLabel(version),
-    scope: version === 202611 && !exam.firstVersion ? undefined : practiceDisplayCopy(exam.practiceScope),
+    scope: koreanCopy?.description ?? (version === 202611 && !exam.firstVersion ? undefined : practiceDisplayCopy(exam.practiceScope)),
     languages: [...new Set(items.map(item => /[\uac00-\ud7a3]/.test(item.prompt) ? "ko" as const : "en" as const))],
   };
 }
@@ -62,10 +65,11 @@ export function allAuthoredQuestions(examId: string, locale: Locale): Question[]
 export function authoredQuestions(examId: string, locale: Locale, version = authoredVersion): Question[] {
   const group = bySet.get(version)?.get(examId);
   const supportedLocale = catalogById.get(examId)?.locale;
-  if (!group || (supportedLocale && supportedLocale !== "all" && supportedLocale !== locale)) return [];
+  const sourceLocale = koreanCivicExams[examId] ? 'en' : locale;
+  if (!group || (supportedLocale && supportedLocale !== "all" && supportedLocale !== sourceLocale)) return [];
   // Keep the source index for IDs and rotation even when a group restricts its UI language.
   return group.flatMap((item, index): Question[] => {
-    if (item.locale && item.locale !== locale) return [];
+    if (item.locale && item.locale !== sourceLocale) return [];
     const rotation = (Number(examId) + index) % 4;
     return [{
       id: authoredQuestionId(examId, index, version), testId: examId, locale, version,
