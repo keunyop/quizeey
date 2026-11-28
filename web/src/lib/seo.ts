@@ -17,7 +17,8 @@ export { homeSearchCopy } from './home-copy';
 
 export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRoute) {
   const locale = exam.locale as Locale;
-  const base = canonicalPath(path, query).split('?')[0];
+  const canonical = canonicalPath(path, query);
+  const base = canonical.split('?')[0];
   if (base === '/' || base === '/en') return homeSearchCopy[locale];
   let title = exam.title || `${examName(exam)} - Quizeey`;
   let description = exam.description || undefined;
@@ -42,6 +43,9 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
     }
     if (locale === 'en' && exam.testId === '170' && base === '/en/az-900') {
       title = 'Free AZ-900 Practice Questions with Answers | Azure Fundamentals - Quizeey';
+    }
+    if (canonical === '/en/ontario-g1') {
+      description = 'Practise for the Ontario G1 knowledge test with 30 free questions and explanations on road signs, rules of the road and G1 licence restrictions. Set 2026-10.';
     }
     const certification = certificationFor(exam.testId);
     if (locale === 'en' && certification?.status === 'retired') {
