@@ -21,11 +21,13 @@ try{
   {mode:'unfilled',path:'/sqlp-developer'},
   {mode:'blocked',path:'/sqlp-developer'},
   {mode:'filled',path:'/'},
+  {mode:'filled',path:'/?wide',width:481},
   {mode:'filled',path:'/?short'},
   {mode:'delayed',path:'/'},
  ]){
   const {mode}=scenario;const catalog=scenario.path.startsWith('/?')||scenario.path==='/';
-  const context=await browser.newContext({viewport:{width:390,height:catalog?600:844},serviceWorkers:'block'});
+  const width = scenario.width ?? 390;
+  const context=await browser.newContext({viewport:{width,height:catalog?600:844},serviceWorkers:'block'});
   const page=await context.newPage();const errors=[];const external=[];const counts={cmp:0,ads:0,ga:0};
   let releaseAd;const adReady=new Promise(resolve=>{releaseAd=resolve;});
   const cmpCorsAttributes=[];
@@ -88,16 +90,42 @@ try{
     await page.getByRole('button',{name:/^즐겨찾기/}).click();
     await expect(page.locator('.ad-placement')).toHaveCount(0);
     await page.getByRole('button',{name:'전체 시험',exact:true}).click();
-    // This harness uses a 390px viewport, where categories use the native picker.
-    await page.getByRole('combobox',{name:'시험 분야',exact:true}).selectOption({index:1});
-    await expect(page.locator('.ad-placement')).toHaveCount(0);
-    await page.getByRole('combobox',{name:'시험 분야',exact:true}).selectOption('all');
+    if (width <= 480) {
+     const category = page.getByRole('combobox',{name:'시험 분야',exact:true});
+     await category.selectOption({index:1});
+     await expect(page.locator('.ad-placement')).toHaveCount(0);
+     await category.selectOption('all');
+    } else {
+     const categories = page.getByRole('group',{name:'시험 분야',exact:true}).getByRole('button');
+     await categories.nth(1).click();
+     await expect(page.locator('.ad-placement')).toHaveCount(0);
+     await categories.first().click();
+    }
     await page.locator('.ad-placement').scrollIntoViewIfNeeded();
     await expect.poll(()=>counts.ads).toBe(1);
     if(mode!=='delayed')await page.waitForFunction(()=>window.__adInitializations===1);
     await expect(page.locator('#quizeey-adsense')).toHaveAttribute('data-overlays','collapsed-bottom');
-    const bounds=await page.evaluate(()=>({ad:document.querySelector('.ad-placement').getBoundingClientRect().top,cards:document.querySelector('.exam-list').getBoundingClientRect().bottom}));
-    assert.ok(bounds.ad-bounds.cards>=48);
+    const inFeed = page.locator('.catalog-infeed');
+    const initialPosition = width <= 480 ? 4 : 6;
+    await expect(page.locator('.exam-card:has(~ .catalog-infeed)')).toHaveCount(initialPosition);
+    const fifthLink = page.locator('.exam-card a').nth(4);
+    if (mode === 'filled') {
+     await page.evaluate(() => document.querySelectorAll('.exam-card a')[4].focus({preventScroll:true}));
+     await expect(fifthLink).toBeFocused();
+     for (const width of [1440, 481, 480, 390]) {
+      await page.setViewportSize({width,height:600});
+      await expect(page.locator('.exam-card:has(~ .catalog-infeed)')).toHaveCount(initialPosition);
+      await expect(fifthLink).toBeFocused();
+      await expect(inFeed).toHaveCount(1);
+     }
+    }
+    const bounds=await inFeed.evaluate(item=>{
+     const ad=item.querySelector('.ad-placement').getBoundingClientRect();
+     const above=item.previousElementSibling.getBoundingClientRect();
+     const below=item.nextElementSibling.getBoundingClientRect();
+     return {above:ad.top-above.bottom,below:below.top-ad.bottom,left:ad.left,right:ad.right};
+    });
+    assert.ok(bounds.above>=48&&bounds.below>=48&&bounds.left>=0&&bounds.right<=390);
     // Removing and restoring the catalog must not mint a new ad impression.
     await page.getByRole('searchbox').fill('SQLD');
     await expect(page.locator('.ad-placement')).toHaveCount(0);
@@ -136,7 +164,7 @@ try{
   assert.equal(events.filter(event=>event.name==='practice_start').length,1);
   assert.ok(events.some(event=>event.name==='question_start'));
   assert.ok(events.every(event=>!JSON.stringify(event.payload).includes('Synthetic <CTRL>')));
-  assert.ok(events.every(event=>event.payload.ad_policy==='balanced_v1'));
+  assert.ok(events.every(event=>event.payload.ad_policy==='balanced_v2'));
   // Reaching results with an unanswered question is not completion.
   await page.getByRole('button',{name:'건너뛰기',exact:true}).click();
   const eventCount=name=>page.evaluate(name=>window.dataLayer.map(args=>Array.from(args)).filter(args=>args[0]==='event'&&args[1]===name).length,name);

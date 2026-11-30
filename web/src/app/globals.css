@@ -401,9 +401,7 @@ fieldset:disabled .choice { cursor:default; }
 .ad-placement { margin:48px auto;max-width:820px;padding-top:16px;border-top:1px solid var(--line); }
 .ad-placement>span { display:block;margin-bottom:12px;text-align:center;color:var(--muted);font-size:11px; }
 .privacy-controls { display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:0 24px 24px;font-size:12px; }
-.exam-list-continuation { margin-top:16px; }
-@media(max-width:760px) { .exam-list-continuation { margin-top:12px; } }
-@media(max-width:480px) { .exam-list-continuation { margin-top:12px; } }
+.catalog-infeed { grid-column:1 / -1; min-width:0; }
 @media(min-width:1540px) { .study-container:not(.study-with-comments) .ad-placement { position:absolute;left:calc(100% + 24px);top:120px;width:300px;margin:0; } }
 
 .site-header nav { gap:16px; }

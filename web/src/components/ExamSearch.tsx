@@ -9,6 +9,19 @@ import { homeSearchCopy } from '@/lib/home-copy';
 import { isRetiredExam } from '@/lib/certifications';
 
 const favoriteKey = "quizeey:favorite-exams:v1";
+const compactCatalog = "(max-width: 480px)";
+const defaultInFeedPosition = 6;
+
+function subscribeCatalogWidth() { return () => {}; }
+
+function initialCatalogWidth() {
+  // Keep a mounted ad frame in place if the visitor rotates or resizes.
+  let compact: boolean | undefined;
+  return () => compact ??= window.matchMedia(compactCatalog).matches;
+}
+
+function defaultCatalogWidth() { return false; }
+
 function subscribe(listener: () => void) {
   const onStorage = (event: StorageEvent) => { if (event.key === favoriteKey || event.key === null) listener(); };
   window.addEventListener("storage", onStorage);
@@ -27,10 +40,14 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
   const [storageError, setStorageError] = useState(false);
   const [fallback, setFallback] = useState<string[] | null>(null);
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);
+  const [catalogWidth] = useState(initialCatalogWidth);
+  const compact = useSyncExternalStore(subscribeCatalogWidth, catalogWidth, defaultCatalogWidth);
   const favorites = fallback ?? readFavorites(raw);
   const names = categoryNames[locale];
   const savedCount = routes.filter((r) => favorites.includes(r.path)).length;
   const filtered = sortExams(routes.filter((r) => (!en || includeRetired || savedOnly || !isRetiredExam(r.testId)) && matchesExam(r, search) && (category === "all" || examCategory(r) === category) && (!savedOnly || favorites.includes(r.path))), locale, sort, popularity);
+  const inFeedEligible = !search.trim() && category === "all" && !savedOnly && filtered.length > defaultInFeedPosition;
+  const inFeedPosition = inFeedEligible && !en && compact ? 4 : defaultInFeedPosition;
   const visibleCategories = categories.filter((c) => c === "all" || routes.some((r) => examCategory(r) === c));
   function reset() { setSearch(""); setCategory("all"); setSavedOnly(false); setIncludeRetired(false); setLimit(18); }
   function toggleFavorite(path: string) {
@@ -47,6 +64,8 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
       <button className="icon-button favorite-button" aria-label={`${name} ${saved?en?'Remove favorite':'즐겨찾기 해제':en?'Add favorite':'즐겨찾기'}`} aria-pressed={saved} onClick={()=>toggleFavorite(r.path)}><Icon name="bookmark"/></button>
     </li>;
   });}
+  const catalogItems = cards(filtered.slice(0, limit));
+  catalogItems.splice(inFeedPosition, 0, <AdSlot key="catalog-infeed" kind="infeed" locale={locale} eligible={inFeedEligible} />);
   return <>
     <section className="catalog-hero" aria-labelledby="catalog-heading">
       <h1 id="catalog-heading">{homeSearchCopy[locale].heading}</h1>
@@ -85,9 +104,7 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
           <option value="name">{en ? "Alphabetical" : "가나다순"}</option>
         </select>
       </div></div>
-      <ul className="exam-list">{cards(filtered.slice(0,6))}</ul>
-      <AdSlot kind="infeed" locale={locale} eligible={!search.trim() && category === "all" && !savedOnly && filtered.length > 6} />
-      {filtered.length>6&&<ul className="exam-list exam-list-continuation">{cards(filtered.slice(6,limit))}</ul>}
+      <ul className="exam-list">{catalogItems}</ul>
       {!filtered.length && <div className="empty-state"><div className="empty-icon"><Icon name={savedOnly ? "bookmark" : "search"} /></div><h3>{savedOnly && !savedCount ? en ? "Your favorites, all in one place" : "자주 찾는 시험을 모아보세요" : en ? "No matching exams" : "검색 결과가 없습니다"}</h3><p>{savedOnly && !savedCount ? en ? "Use the bookmark on an exam to save it here." : "시험 카드의 북마크를 누르면 여기에 모아볼 수 있어요." : en ? "Try another name or category." : "다른 검색어나 분야로 찾아보세요."}</p><button onClick={reset}>{en ? "View all exams" : "전체 시험 보기"}<Icon name="arrow" /></button></div>}
       {filtered.length > limit && <div className="load-more"><button onClick={() => setLimit((value) => value + 18)}>{en ? "Show more" : "시험 더 보기"}<span>{Math.min(limit, filtered.length)} / {filtered.length}</span></button></div>}
       {storageError && <p role="status" className="error">{en ? "Favorites cannot be saved in this browser." : "이 브라우저에 즐겨찾기를 저장할 수 없습니다."}</p>}
