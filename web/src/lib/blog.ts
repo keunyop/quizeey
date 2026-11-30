@@ -153,6 +153,14 @@ export const cloudPost: BlogPost = {
   description: 'Who patches the OS, fixes the code or manages user access? Work through three cloud responsibility scenarios, then practise with AZ-900 questions and explanations.',
   date: '2026-11-04', modified: '2026-11-04', category: 'Cloud fundamentals · Worked examples', practicePath: '/en/az-900',
 };
+export const bcTrafficLightsPost: BlogPost = {
+  slug: 'bc-class-7-flashing-traffic-lights', path: '/en/blog/bc-class-7-flashing-traffic-lights', locale: 'en',
+  title: 'BC Class 7 practice: What does a flashing green light mean?',
+  description: 'Read a flashing green circle and a left arrow at a BC intersection, then try the full 30-question BC Class 7 learner knowledge set on Quizeey.',
+  date: '2026-11-30', modified: '2026-11-30', category: 'BC Class 7 · Traffic signals',
+  practicePath: '/en/bc-class-7-knowledge?verNbr=202610&count=30',
+};
+
 export const citizenshipPracticePost: BlogPost = {
   slug: 'citizenship-practice-canada-uk-australia', path: '/en/blog/citizenship-practice-canada-uk-australia', locale: 'en',
   title: 'Citizenship test practice for Canada, the UK and Australia',
@@ -167,7 +175,7 @@ export const roadSignsPost: BlogPost = {
   description: 'Learn Ontario road sign shapes and colours, separate stop from yield, and try five explained questions before practising with the G1 study set.',
   date: '2026-11-08', modified: '2026-11-08', category: 'Ontario G1 · Road sign practice', practicePath: '/en/ontario-g1',
 };
-export const blogPosts = [citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const blogPosts = [bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
