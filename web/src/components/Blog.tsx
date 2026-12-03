@@ -167,7 +167,7 @@ export async function BlogView({ post, locale = 'ko' }: { post?: BlogPost; local
   return <Monetization enabled={enabled} measurementId={env.ga4MeasurementId} cmpScriptUrl={env.cmpScriptUrl} locale={locale} pagePath={path}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogStructuredData(env.origin, post, locale)).replace(/</g, '\\u003c') }} />
     <a className="skip-link" href="#main">{en ? 'Skip to main content' : '본문으로 건너뛰기'}</a>
-    <header className="site-header"><a className="brand" href={home} translate="no">Quizeey</a><nav aria-label={en ? 'Main navigation' : '주 메뉴'}><ThemeToggle locale={locale} /><a href={home}>{en ? 'Practice exams' : '자격증 문제풀이'}</a></nav></header>
+    <header className="site-header"><a className="brand" href={home} translate="no"><img src="/img/letter-q.svg" width="30" height="30" alt="" />Quizeey</a><nav aria-label={en ? 'Main navigation' : '주 메뉴'}><ThemeToggle locale={locale} /><a href={home}>{en ? 'Practice exams' : '자격증 문제풀이'}</a></nav></header>
     <main id="main" className={`container ${styles.container}`}>
       <nav className={styles.breadcrumb} aria-label={en ? 'Breadcrumb' : '현재 위치'}><a href={home}>{en ? 'Home' : '홈'}</a><span aria-hidden="true"> / </span>{post ? <><a href={indexPath}>{en ? 'Blog' : '블로그'}</a><span aria-hidden="true"> / </span><span aria-current="page">{post.category}</span></> : <span aria-current="page">{en ? 'Blog' : '블로그'}</span>}</nav>
       {post ? <article className={styles.article}>
@@ -176,7 +176,13 @@ export async function BlogView({ post, locale = 'ko' }: { post?: BlogPost; local
           : post.slug === bcTrafficLightsPost.slug ? <BcTrafficLightsArticle /> : post.slug === citizenshipPracticePost.slug ? <CitizenshipPracticeArticle /> : post.slug === sqlpRankingPost.slug ? <SqlpRankingArticle /> : post.slug === baristaMilkSteamingPost.slug ? <BaristaMilkSteamingArticle /> : post.slug === sqldNotInPost.slug ? <SqldNotInArticle /> : post.slug === cookingYieldPost.slug ? <CookingYieldArticle /> : post.slug === baristaStoragePost.slug ? <BaristaStorageArticle /> : post.slug === sqldUnionPost.slug ? <SqldUnionArticle /> : post.slug === printingFirstLayerPost.slug ? <PrintingFirstLayerArticle /> : post.slug === ccnaTroubleshootingPost.slug ? <CcnaTroubleshootingArticle /> : post.slug === cookingInfectionPost.slug ? <CookingInfectionArticle /> : post.slug === sqldLeftJoinPost.slug ? <SqldLeftJoinArticle /> : post.slug === sqldHavingPost.slug ? <SqldHavingArticle /> : post.slug === makeupHygienePost.slug ? <MakeupHygieneArticle /> : post.slug === baristaExtractionPost.slug ? <BaristaExtractionArticle /> : post.slug === sqlpPlanPost.slug ? <SqlpPlanArticle /> : post.slug === koreanCookingPost.slug ? <KoreanCookingArticle /> : post.slug === ccnaPost.slug ? <CcnaSubnetArticle /> : post.slug === roadSignsPost.slug ? <RoadSignsArticle /> : post.slug === printingPost.slug ? <PrintingArticle /> : post.slug === cloudPost.slug ? <CloudResponsibilityArticle /> : post.slug === subnetPost.slug ? <SubnetArticle /> : <CountArticle />}
       </article> : <>
         <header className={styles.indexHeader}><p className={styles.eyebrow}>QUIZEEY BLOG</p><h1>{en ? 'A small concept. A clearer answer.' : <>작은 개념 하나가,<br />다음 정답으로.</>}</h1><p>{index.description}</p></header>
-        {blogPosts.filter(item => !en || item.locale === 'en').map(item => <article key={item.path} lang={item.locale} className={styles.postCard}><p className={styles.eyebrow}>{item.category}</p><h2><a href={item.path}>{item.title}</a></h2><p>{item.description}</p><time dateTime={item.date}>{item.date}</time></article>)}
+        <div className={styles.postList}>
+          {blogPosts.filter(item => !en || item.locale === 'en').map(item => <article key={item.path} lang={item.locale} className={styles.postCard}>
+            <div className={styles.postMeta}><span>{item.category}</span><time dateTime={item.date}>{item.date}</time></div>
+            <h2><a href={item.path}>{item.title}</a></h2>
+            <p>{item.description}</p>
+          </article>)}
+        </div>
       </>}
     </main>
     <footer className="site-footer"><a className="brand" href={home} translate="no">Quizeey</a><nav aria-label={en ? 'Site information' : '사이트 정보'}><a href={indexPath}>{en ? 'Blog' : '블로그'}</a><a href={en ? '/blog' : '/en/blog'} lang={en ? 'ko' : 'en'}>{en ? '한국어 글' : 'English articles'}</a><a href={en ? '/en/about' : '/about'}>{en ? 'About' : '소개'}</a><a href={en ? '/en/privacy' : '/privacy'}>{en ? 'Privacy' : '개인정보처리방침'}</a><SubmissionDialog locale={locale} /></nav></footer>

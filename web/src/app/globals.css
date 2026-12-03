@@ -166,14 +166,17 @@ progress::-moz-progress-bar { background:var(--blue); border-radius:10px; }
 .map-legend { display:flex; flex-wrap:wrap; align-items:center; gap:16px; font-size:12px; color:var(--muted); margin:3px 0 12px; }
 .map-legend span { display:inline-flex; align-items:center; gap:5px; }
 .map-legend i { width:7px; height:7px; border-radius:50%; background:var(--line); }
-.map-legend i.dot-correct { background:var(--green); }
-.map-legend i.dot-incorrect { background:var(--red); }
+.map-legend .icon { width:15px; height:15px; stroke-width:2.5; }
+.map-status-correct { color:var(--green); }
+.map-status-incorrect { color:var(--red); }
 .question-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(44px,1fr)); gap:8px; }
 .question-grid button { position:relative; min-width:0; padding:6px; height:44px; font-variant-numeric:tabular-nums; font-size:12px; }
-.question-grid button[aria-current] { outline:2px solid var(--blue); outline-offset:2px; }
+.question-grid button[aria-current] { border:2px solid var(--blue); font-weight:700; }
 .question-grid .map-correct { background:var(--success-bg); border-color:var(--success-line); color:var(--green); }
 .question-grid .map-incorrect { background:var(--error-bg); border-color:var(--error-line); color:var(--red); }
-.question-grid .icon { position:absolute; top:3px; right:3px; width:9px; height:9px; }
+.question-grid .icon { position:absolute; top:2px; width:12px; height:12px; }
+.question-grid .map-status { left:2px; stroke-width:2.5; }
+.question-grid .map-bookmark { right:2px; }
 .map-review { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
 .map-review button { min-height:40px; font-size:13px; padding:6px 12px; }
 .map-review button span { font-size:12px; color:var(--muted); }
@@ -242,6 +245,7 @@ fieldset:disabled .choice { cursor:default; }
 .result-panel { text-align:center; padding:44px 30px 30px; scroll-margin-top:24px; }
 .result-panel:focus { outline:0; }
 .result-icon { display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background:var(--success-bg); color:var(--green); margin:0 auto 21px; }
+.result-pending { color:var(--blue-dark); background:var(--blue-soft); }
 .result-icon .icon { width:30px; height:30px; }
 .result-panel h2 { font-size:26px; margin-bottom:12px; }
 .result-panel > .eyebrow { margin:0 0 6px; }

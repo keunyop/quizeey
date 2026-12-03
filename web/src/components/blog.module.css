@@ -2,7 +2,7 @@
 .container a, .discovery a { text-decoration: underline; text-underline-offset: 4px; }
 .breadcrumb, .byline, .sources, .postCard time { color: var(--muted); font-size: 13px; }
 .breadcrumb { margin-bottom: 32px; }
-.article, .postCard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: clamp(20px, 5vw, 48px); }
+.article { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: clamp(20px, 5vw, 48px); }
 .article h1 { font-size: clamp(27px, 4vw, 38px); line-height: 1.4; word-break: keep-all; }
 .article h2 { font-size: 22px; font-weight: 600; margin: 0 0 16px; }
 .article p { margin: 12px 0; }
@@ -36,13 +36,17 @@
 .cta > a { display: inline-flex; min-height: 48px; max-width: 100%; align-items: center; justify-content: center; border: 1px solid var(--blue); border-radius: 10px; padding: 10px 20px; background: var(--blue); color: var(--on-accent); font-weight: 650; text-align: center; text-decoration: none; }
 .cta > a:hover { border-color: var(--blue-dark); background: var(--blue-dark); color: var(--on-accent); text-decoration: none; }
 .sources h2 { font-size: 16px; }
-.indexHeader { padding: 32px 0 42px; max-width: 620px; }
+.indexHeader { padding: 8px 0 24px; max-width: 620px; }
 .indexHeader h1 { font-size: clamp(32px, 5vw, 48px); }
-.postCard h2 { font-size: 24px; font-weight: 500; margin: 12px 0; }
-.postCard + .postCard { margin-top: 20px; }
+.postList { background: var(--surface); border-block: 1px solid var(--line); }
+.postCard { padding: 20px clamp(16px, 4vw, 32px); }
+.postCard + .postCard { border-top: 1px solid var(--line); }
+.postMeta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: 13px; }
+.postMeta time { font-variant-numeric: tabular-nums; }
+.postCard h2 { font-size: clamp(18px, 2.5vw, 23px); margin: 6px 0; }
 .tableWrap { overflow-x: auto; }
 .tableWrap:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-.postCard p { margin: 12px 0 24px; }
+.postCard p { margin: 0; max-width: 72ch; }
 .discovery { margin: 32px 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .discovery h2 { margin: 8px 0; font-size: 20px; font-weight: 500; }
 .discovery > p:last-child { color: var(--muted); margin: 8px 0 0; }

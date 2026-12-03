@@ -180,6 +180,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
     <a className="skip-link" href="#main">{m.main}</a>
     <header className="site-header"><a className="brand" href={home} translate="no"><img src="/img/letter-q.svg" width="30" height="30" alt="" />Quizeey</a>
       <nav aria-label={locale === "ko" ? "메인 메뉴" : "Main navigation"}>
+        <a href={locale === "en" ? "/en/blog" : "/blog"}>{locale === "en" ? "Blog" : "블로그"}</a>
         <ThemeToggle locale={locale} />
         <a className="language-link" href={locale === "en" ? "/?lang=ko" : "/en?lang=en"} lang={locale === "en" ? "ko" : "en"}><Icon name="globe" />{locale === "en" ? "한국어" : "English"}</a>
       </nav>
@@ -210,6 +211,6 @@ export async function RouteView({ path, query }: { path: string; query: Query })
         {pageContent}
       </>}
     </main>
-    <footer className="site-footer"><div><a className="brand footer-brand" href={home} translate="no"><img src="/img/letter-q.svg" width="22" height="22" alt="" />Quizeey</a><span className="footer-note">{locale === "ko" ? "한 문제씩, 더 가까이." : "One question closer."}</span></div><nav aria-label={locale === "ko" ? "사이트 정보" : "Site information"}>{locale === 'ko' && <a href="/blog">블로그</a>}<a href={locale === "en" ? "/en/about" : "/about"}>{locale === "ko" ? "소개" : "About"}</a><a href={locale === "en" ? "/en/privacy" : "/privacy"}>{locale === "ko" ? "개인정보처리방침" : "Privacy"}</a><SubmissionDialog locale={locale}/></nav></footer>
+    <footer className="site-footer"><div><a className="brand footer-brand" href={home} translate="no"><img src="/img/letter-q.svg" width="22" height="22" alt="" />Quizeey</a><span className="footer-note">{locale === "ko" ? "한 문제씩, 더 가까이." : "One question closer."}</span></div><nav aria-label={locale === "ko" ? "사이트 정보" : "Site information"}><a href={locale === 'ko' ? '/blog' : '/en/blog'}>{locale === 'ko' ? '블로그' : 'Blog'}</a><a href={locale === "en" ? "/en/about" : "/about"}>{locale === "ko" ? "소개" : "About"}</a><a href={locale === "en" ? "/en/privacy" : "/privacy"}>{locale === "ko" ? "개인정보처리방침" : "Privacy"}</a><SubmissionDialog locale={locale}/></nav></footer>
   </Monetization>;
 }
