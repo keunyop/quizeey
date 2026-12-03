@@ -6,7 +6,7 @@ import { ExamSearch } from "./ExamSearch";
 import { RelatedStudyGuide, StudyGuideCards } from './StudyGuides';
 import { BlogDiscovery, SubnetDiscovery, CloudDiscovery, PrintingDiscovery, RoadSignsDiscovery, CcnaDiscovery, KoreanCookingDiscovery } from './Blog';
 import { ExamLink } from "./ExamLink";
-import { bcTrafficLightsPost, foodsafeCrossContaminationPost } from '@/lib/blog';
+import { californiaDisclosurePost, bcTrafficLightsPost, foodsafeCrossContaminationPost } from '@/lib/blog';
 import { ExamHeading } from "./ExamHeading";
 import { CertificationNotice, CertificationPracticeLinks } from './CertificationContext';
 import { isRetiredExam } from '@/lib/certifications';
@@ -164,6 +164,8 @@ export async function RouteView({ path, query }: { path: string; query: Query })
           {locale === 'en' && examPath === '/en/ontario-g1' && <RoadSignsDiscovery />}
           {locale === 'en' && examPath === '/en/bc-class-7-knowledge' &&
             <p><a href={bcTrafficLightsPost.path}>{bcTrafficLightsPost.title}</a></p>}
+          {locale === 'en' && examPath === '/en/california-real-estate-salesperson' &&
+            <p><a href={californiaDisclosurePost.path}>{californiaDisclosurePost.title}</a></p>}
           {locale === 'en' && examPath === '/en/foodsafe-level-1' &&
             <p><a href={foodsafeCrossContaminationPost.path}>{foodsafeCrossContaminationPost.title}</a></p>}
           {locale === 'ko' && examPath === '/sqlp-developer' && <BlogDiscovery />}

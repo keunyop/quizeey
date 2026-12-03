@@ -153,6 +153,14 @@ export const cloudPost: BlogPost = {
   description: 'Who patches the OS, fixes the code or manages user access? Work through three cloud responsibility scenarios, then practise with AZ-900 questions and explanations.',
   date: '2026-11-04', modified: '2026-11-04', category: 'Cloud fundamentals · Worked examples', practicePath: '/en/az-900',
 };
+export const californiaDisclosurePost: BlogPost = {
+  slug: 'california-transfer-disclosure-statement', path: '/en/blog/california-transfer-disclosure-statement', locale: 'en',
+  title: 'Which California form discloses the condition of a home?',
+  description: 'Study the Transfer Disclosure Statement for the California real estate salesperson exam. Work through a leaking window example and try a disclosure practice question.',
+  date: '2026-12-03', modified: '2026-12-03', category: 'California real estate · Seller disclosures',
+  practicePath: '/en/california-real-estate-salesperson?questId=8200236121&verNbr=202610',
+};
+
 export const foodsafeCrossContaminationPost: BlogPost = {
   slug: 'foodsafe-level-1-cross-contamination', path: '/en/blog/foodsafe-level-1-cross-contamination', locale: 'en',
   title: 'FOODSAFE Level 1 Practice: Preventing Cross-Contamination',
@@ -183,7 +191,7 @@ export const roadSignsPost: BlogPost = {
   description: 'Learn Ontario road sign shapes and colours, separate stop from yield, and try five explained questions before practising with the G1 study set.',
   date: '2026-11-08', modified: '2026-11-08', category: 'Ontario G1 · Road sign practice', practicePath: '/en/ontario-g1',
 };
-export const blogPosts = [foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const blogPosts = [californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
