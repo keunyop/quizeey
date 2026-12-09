@@ -1307,5 +1307,70 @@
     ],
     "description": "Study Australian government, citizenship responsibilities and Australian values with eight original practice questions and explained answers.",
     "practiceScope": "An English topic drill for the Australian citizenship knowledge test, with questions on government, civic responsibilities and values. Use Australian Citizenship: Our Common Bond to study the full syllabus."
+  },
+  {
+    "id": "268",
+    "slug": "immigration-practice/canada-express-entry-reading",
+    "name": "Canada Express Entry English Reading",
+    "nameKo": "캐나다 영주권 Express Entry 영어 독해",
+    "locale": "all",
+    "firstVersion": 202612,
+    "searchTerms": [
+      "Canadian permanent residence PR IELTS General Training CELPIP General PTE Core 캐나다 이민 영주권 영어"
+    ],
+    "description": "Express Entry applicants can practise reading notices in English. These original exercises build reading skills for an approved language test. Language requirements depend on the program.",
+    "descriptionKo": "Express Entry 신청을 준비하며 영어 안내문을 읽는 연습입니다. 이민 경로별로 인정되는 언어시험과 요건을 확인하고, 직접 만든 문제로 독해 기초를 다지세요."
+  },
+  {
+    "id": "269",
+    "slug": "immigration-practice/us-green-card-process",
+    "name": "U.S. Green Card Application Process",
+    "nameKo": "미국 영주권 그린카드 신청 절차",
+    "locale": "all",
+    "firstVersion": 202612,
+    "searchTerms": [
+      "USA American permanent residence immigration green card 미국 이민 영주권 그린 카드"
+    ],
+    "description": "Work through original scenarios on Green Card eligibility categories and application steps. This study check is separate from the U.S. naturalization civics test.",
+    "descriptionKo": "영주권 신청 자격 범주와 절차를 사례로 익히는 자체 연습입니다. 인터뷰 준비와 시민권 귀화시험의 차이를 확인하세요."
+  },
+  {
+    "id": "270",
+    "slug": "immigration-practice/life-in-the-uk-practice",
+    "name": "Life in the UK Settlement and Citizenship Practice",
+    "nameKo": "영국 정착·시민권 Life in the UK 연습",
+    "locale": "all",
+    "firstVersion": 202612,
+    "searchTerms": [
+      "British indefinite leave to remain ILR 영국 영주권 정착 귀화"
+    ],
+    "description": "Study British civic life with original bilingual questions for Life in the UK. Check the requirements for your settlement or citizenship route on GOV.UK.",
+    "descriptionKo": "영국 정착 또는 시민권 경로에서 요구될 수 있는 Life in the UK Test 대비용 자체 연습입니다. 두 언어로 영국 사회와 제도를 익혀 보세요."
+  },
+  {
+    "id": "271",
+    "slug": "immigration-practice/australian-citizenship-values",
+    "name": "Australian Citizenship Values Practice",
+    "nameKo": "호주 시민권 가치 연습",
+    "locale": "all",
+    "firstVersion": 202612,
+    "searchTerms": [
+      "Australia citizenship Our Common Bond 오스트레일리아 국적 귀화"
+    ],
+    "description": "Explore Australian values through original scenarios in English and Korean. The citizenship test is conducted in English.",
+    "descriptionKo": "호주 시민권 시험의 가치를 일상 사례로 연습하세요. 실제 시험은 영어로 진행되며 한국어 문제는 개념 학습용입니다."
+  },
+  {
+    "id": "272",
+    "slug": "immigration-practice/us-naturalization-civics-2025",
+    "name": "U.S. Naturalization 2025 Civics Practice",
+    "nameKo": "미국 시민권 귀화시험 2025년판 시민 상식",
+    "locale": "all",
+    "firstVersion": 202612,
+    "searchTerms": [
+      "US citizenship naturalisation USCIS N-400 미국 시민권 귀화 시험"
+    ],
+    "description": "Study civics for the 2025 U.S. naturalization test with original practice and explanations. Check your Form N-400 filing date before choosing a version.",
+    "descriptionKo": "N-400 접수일로 적용 판본을 확인하고 2025년판 미국 귀화시험의 시민 상식을 자체 문항과 해설로 연습하세요."
   }
 ]

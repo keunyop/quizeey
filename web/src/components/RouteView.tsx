@@ -1,3 +1,5 @@
+import { immigrationPracticeSets } from '@/lib/immigration-practice-data';
+import { residenceGuides } from '@/lib/blog';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { headers, cookies } from 'next/headers';
@@ -131,6 +133,12 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const versions = exam.testId ? store.versions(exam.testId,locale) : [];
   if (exam.testId && input.verNbr && !versions.some(version => version.number === input.verNbr)) notFound();
   const examPath = exam.testId ? routesForExam(exam.testId, locale).find(route => !route.path.endsWith('/test'))?.path ?? path : path;
+  const immigration = examPath.includes('/immigration-practice/')
+    ? immigrationPracticeSets.find(set => examPath.endsWith('/' + set.slug))
+    : undefined;
+  const alternateLanguagePath = immigration
+    ? (locale === 'en' ? examPath.slice(3) : '/en' + examPath) + (input.questId ? `?questId=${input.questId}&verNbr=202612` : input.verNbr ? `?verNbr=${input.verNbr}` : '')
+    : locale === 'en' ? '/?lang=ko' : '/en?lang=en';
   const ontarioSet = path === '/en/ontario-g1' && exam.testId && implicitSet && input.count === undefined && publicBatch.length
     ? authoredSetSummary(exam.testId, locale)
     : undefined;
@@ -141,6 +149,14 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const pageContent = <>
         {copy ? <article className="static-copy" lang={copy.lang} dangerouslySetInnerHTML={{__html:copy.html}}/> : !exam.testId && exam.headings.length > 1 && <details className="exam-intro"><summary>{locale === "ko" ? "시험 소개" : "About this exam"}</summary>{exam.headings.slice(1).map((copy, i) => <p key={i}>{copy}</p>)}</details>}
         {exam.testId && <>
+          {immigration && <section className="exam-intro" aria-label={locale === 'ko' ? '연습 안내' : 'About this practice'}>
+            <p>{immigration.description[locale]}</p>
+            <details><summary>{locale === 'ko' ? '공식 학습 자료' : 'Official study resources'}</summary>
+              <ul>{immigration.sources.map(source => <li key={source.url}><a href={source.url}>{source.label}</a></li>)}</ul>
+              <p>{locale === 'ko' ? '자료 확인일' : 'Sources checked'} · {immigration.checkedOn}</p>
+            </details>
+            <p><a href={residenceGuides[locale].path}>{residenceGuides[locale].title}</a></p>
+          </section>}
           {locale === 'en' && <CertificationNotice examId={exam.testId} />}
           {ontarioSet && (input.verNbr !== ontarioSet.version || publicBatch.length < ontarioSet.count) && <a className="button-link" data-google-vignette="false" href={`${examPath}?verNbr=${ontarioSet.version}&count=${ontarioSet.count}`}>
             Practise all {ontarioSet.count} Ontario G1 questions<Icon name="arrow" />
@@ -184,7 +200,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
       <nav aria-label={locale === "ko" ? "메인 메뉴" : "Main navigation"}>
         <a href={locale === "en" ? "/en/blog" : "/blog"}>{locale === "en" ? "Blog" : "블로그"}</a>
         <ThemeToggle locale={locale} />
-        <a className="language-link" href={locale === "en" ? "/?lang=ko" : "/en?lang=en"} lang={locale === "en" ? "ko" : "en"}><Icon name="globe" />{locale === "en" ? "한국어" : "English"}</a>
+        <a className="language-link" href={alternateLanguagePath} lang={locale === "en" ? "ko" : "en"}><Icon name="globe" />{locale === "en" ? "한국어" : "English"}</a>
       </nav>
     </header>
     <main id="main" className={`container ${isHome ? "home-container" : exam.testId ? `study-container google-anno-skip${commentsEnabled ? " study-with-comments" : ""}` : ""}`}>

@@ -36,7 +36,12 @@ it('publishes only verified equivalents and unique canonical sitemap URLs',()=>{
   for(const entry of map){
     if (isBlog(entry.url)) {
       expect(entry.lastModified).toBeDefined();
-      expect(entry.alternates).toBeUndefined();
+      if (entry.url.endsWith('/blog/permanent-residence-citizenship-study-guide')) {
+        const path = '/blog/permanent-residence-citizenship-study-guide';
+        expect(entry.alternates?.languages).toMatchObject({ ko: origin + path, en: origin + '/en' + path });
+      } else {
+        expect(entry.alternates).toBeUndefined();
+      }
       continue;
     }
     const languages=entry.alternates?.languages;

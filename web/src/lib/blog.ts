@@ -191,11 +191,34 @@ export const roadSignsPost: BlogPost = {
   description: 'Learn Ontario road sign shapes and colours, separate stop from yield, and try five explained questions before practising with the G1 study set.',
   date: '2026-11-08', modified: '2026-11-08', category: 'Ontario G1 · Road sign practice', practicePath: '/en/ontario-g1',
 };
-export const blogPosts = [californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const residenceGuideSlug = 'permanent-residence-citizenship-study-guide';
+export const residenceGuides: Record<Locale, BlogPost> = {
+  ko: {
+    slug: residenceGuideSlug, path: `/blog/${residenceGuideSlug}`, locale: 'ko',
+    title: '캐나다·미국 영주권 준비와 영국·호주 시민권 시험, 무엇을 공부할까?',
+    description: '캐나다 Express Entry 영어 독해, 미국 그린카드 절차와 귀화시험, 영국 정착 시험, 호주 시민권 시험을 신청 단계별 사례로 구분하고 연습해 보세요.',
+    date: '2026-12-09', modified: '2026-12-09', category: '이민 · 영주권과 시민권',
+    practicePath: '/immigration-practice/canada-express-entry-reading',
+  },
+  en: {
+    slug: residenceGuideSlug, path: `/en/blog/${residenceGuideSlug}`, locale: 'en',
+    title: 'Which test should I study for permanent residence or citizenship?',
+    description: 'Choose a study path for Express Entry, a US Green Card or naturalization, Life in the UK, or Australian citizenship. Try worked examples and free practice.',
+    date: '2026-12-09', modified: '2026-12-09', category: 'Immigration · Study guide',
+    practicePath: '/en/immigration-practice/canada-express-entry-reading',
+  },
+};
+
+export const blogPosts = [residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
 export function findBlogPost(slug: string, locale: Locale) { return blogPosts.find(post => post.slug === slug && post.locale === locale); }
+
+function blogAlternates(origin: string, post?: BlogPost) {
+  if (post?.slug !== residenceGuideSlug) return {};
+  return { languages: { en: origin + residenceGuides.en.path, ko: origin + residenceGuides.ko.path } };
+}
 
 export function blogMetadata(origin: string, publicProduction: boolean, post?: BlogPost, locale: Locale = 'ko'): Metadata {
   locale = post?.locale ?? locale;
@@ -204,7 +227,7 @@ export function blogMetadata(origin: string, publicProduction: boolean, post?: B
   return {
     title: { absolute: post ? `${copy.title} | Quizeey` : copy.title }, description: copy.description,
     robots: { index: publicProduction, follow: publicProduction },
-    ...(publicProduction ? { alternates: { canonical: url } } : {}),
+    ...(publicProduction ? { alternates: { canonical: url, ...blogAlternates(origin, post) } } : {}),
     openGraph: { title: copy.title, description: copy.description, siteName: 'Quizeey', locale: locale === 'en' ? (post?.slug === cloudPost.slug ? 'en_US' : 'en_CA') : 'ko_KR',
       ...(publicProduction ? { url } : {}),
       ...(post ? { type: 'article', publishedTime: post.date, modifiedTime: post.modified } : { type: 'website' }),
@@ -219,7 +242,13 @@ export function blogSitemap(origin: string): MetadataRoute.Sitemap {
     lastModified: blogPosts.filter(post => locale === 'ko' || post.locale === locale).map(post => post.modified).sort().at(-1)!,
   }));
   return [...indexEntries,
-    ...blogPosts.map(post => ({ url: origin + post.path, lastModified: post.modified }))];
+    ...blogPosts.map(post => {
+      const alternates = blogAlternates(origin, post);
+      return {
+        url: origin + post.path, lastModified: post.modified,
+        ...(alternates.languages ? { alternates } : {}),
+      };
+    })];
 }
 
 export function blogStructuredData(origin: string, post?: BlogPost, locale: Locale = 'ko') {

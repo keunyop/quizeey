@@ -20,9 +20,12 @@ it('preserves the complete October catalog and payloads while isolating November
   expect(hash(historicalOctoberGroups(october.groups.length))).toBe(manifest.previousGroupsSha256);
   expect(hash(authoredCatalog.slice(0, manifest.previousCatalogCount))).toBe(manifest.previousCatalogSha256);
   const questions = authoredCatalog.flatMap(exam => allAuthoredQuestions(exam.id, authoredDefaultLocale(exam.id)));
-  expect(questions).toHaveLength(2803);
+  expect(questions.filter(question => question.version <= 202611)).toHaveLength(2803);
+  expect(questions.filter(question => question.version === 202612)).toHaveLength(25);
   expect(new Set(questions.map(q => q.id)).size).toBe(questions.length);
-  expect(new Set(questions.flatMap(q => q.choices.map(c => c.id))).size).toBe(questions.length * 4);
+  const choiceIds = questions.flatMap(question => question.choices.map(choice => choice.id));
+  expect(choiceIds).toHaveLength(2803 * 4 + 25 * 3);
+  expect(new Set(choiceIds).size).toBe(choiceIds.length);
   // Later additions have separate review and coverage from the original November release.
   const laterAdditions = new Set([
     'november-ko-ccna-ipv4-troubleshooting', 'november-ko-western-cooking', 'november-ko-japanese-cooking',

@@ -10,8 +10,8 @@ export type Locale = "ko" | "en";
 export type LegacyRoute = Omit<(typeof contract.routes)[number],'testId'|'links'> & {testId:string|null;links:{href:string;label:string}[]};
 function authoredRoute(exam: (typeof catalog)[number], locale: Locale): LegacyRoute {
   const koreanCopy = locale === 'ko' ? koreanCivicExams[exam.id] : undefined;
-  const title = `${koreanCopy?.name ?? exam.name} ${locale === "ko" ? "연습문제" : "Practice Questions"}`;
-  const description = koreanCopy?.description ?? practiceDisplayCopy(exam.description) ?? "";
+  const title = `${(locale === 'ko' && exam.nameKo) || koreanCopy?.name || exam.name} ${locale === "ko" ? "연습문제" : "Practice Questions"}`;
+  const description = (locale === 'ko' ? exam.descriptionKo : undefined) ?? koreanCopy?.description ?? practiceDisplayCopy(exam.description) ?? "";
   return {
     path: `${locale === "en" ? "/en" : ""}/${exam.slug}`, locale, testId: exam.id,
     template: "authored-practice", templateExists: true,

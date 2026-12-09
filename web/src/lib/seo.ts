@@ -99,7 +99,7 @@ export function seoAlternates(path:string,query:URLSearchParams,origin:string):M
     const a=findRoute(ko),b=findRoute('/en'+ko);
     // Shared exam identity and identical slug are required; titles are not translations.
     // These civic pages share one question bank, including set and question IDs.
-    const sharedCivicBank = a?.testId && koreanCivicExams[a.testId];
+    const sharedCivicBank = a?.testId && (koreanCivicExams[a.testId] || ko.startsWith('/immigration-practice/'));
     if ((!suffix || sharedCivicBank) && a && b && ((a.testId && a.testId === b.testId) || ['/about','/privacy'].includes(ko))) {
       add('ko', origin + ko + suffix);
       add('en', origin + '/en' + ko + suffix);
