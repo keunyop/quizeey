@@ -21,10 +21,10 @@ it('preserves the complete October catalog and payloads while isolating November
   expect(hash(authoredCatalog.slice(0, manifest.previousCatalogCount))).toBe(manifest.previousCatalogSha256);
   const questions = authoredCatalog.flatMap(exam => allAuthoredQuestions(exam.id, authoredDefaultLocale(exam.id)));
   expect(questions.filter(question => question.version <= 202611)).toHaveLength(2803);
-  expect(questions.filter(question => question.version === 202612)).toHaveLength(25);
+  expect(questions.filter(question => question.version === 202612)).toHaveLength(100);
   expect(new Set(questions.map(q => q.id)).size).toBe(questions.length);
   const choiceIds = questions.flatMap(question => question.choices.map(choice => choice.id));
-  expect(choiceIds).toHaveLength(2803 * 4 + 25 * 3);
+  expect(choiceIds).toHaveLength(2803 * 4 + 100 * 3);
   expect(new Set(choiceIds).size).toBe(choiceIds.length);
   // Later additions have separate review and coverage from the original November release.
   const laterAdditions = new Set([

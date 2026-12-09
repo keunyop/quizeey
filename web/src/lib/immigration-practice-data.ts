@@ -1,3 +1,7 @@
+import { canadaReadingQuestions, canadaReadingSources } from "./immigration-practice-canada";
+import { greenCardQuestions, greenCardSources, usCivicsQuestions, usCivicsSources } from "./immigration-practice-us";
+import { ukPracticeQuestions, ukPracticeSources, australianValuesQuestions, australianValuesSources } from "./immigration-practice-uk-au";
+
 export type ImmigrationLocale = "en" | "ko";
 type LocalizedText = Record<ImmigrationLocale, string>;
 
@@ -42,7 +46,15 @@ const oldCivicsBank = "https://www.uscis.gov/sites/default/files/document/questi
 const foundingDocs = "https://www.archives.gov/founding-docs";
 const constitution = "https://www.archives.gov/founding-docs/constitution/what-does-it-say";
 
-export const immigrationPracticeSets: ImmigrationPracticeSet[] = [
+const additions: Record<string, Pick<ImmigrationPracticeSet, "questions" | "sources">> = {
+  "canada-express-entry-reading": { questions: canadaReadingQuestions, sources: canadaReadingSources },
+  "us-green-card-process": { questions: greenCardQuestions, sources: greenCardSources },
+  "us-naturalization-civics-2025": { questions: usCivicsQuestions, sources: usCivicsSources },
+  "life-in-the-uk-practice": { questions: ukPracticeQuestions, sources: ukPracticeSources },
+  "australian-citizenship-values": { questions: australianValuesQuestions, sources: australianValuesSources },
+};
+
+const originalSets: ImmigrationPracticeSet[] = [
   {
     slug: "canada-express-entry-reading",
     title: text("Canada Express Entry English reading practice", "캐나다 Express Entry 영어 독해 연습"),
@@ -516,3 +528,14 @@ export const immigrationPracticeSets: ImmigrationPracticeSet[] = [
     ],
   },
 ];
+
+export const immigrationPracticeSets = originalSets.map(set => {
+  const { questions, sources } = additions[set.slug];
+  const originalUrls = new Set(set.sources.map(source => source.url));
+  return {
+    ...set,
+    sources: [...set.sources, ...sources.filter(source => !originalUrls.has(source.url))],
+    // Question and choice IDs are derived from the item's index and stay stable.
+    questions: [...set.questions, ...questions],
+  };
+});

@@ -1315,6 +1315,7 @@
     "nameKo": "캐나다 영주권 Express Entry 영어 독해",
     "locale": "all",
     "firstVersion": 202612,
+    "savedRandomPrefix": 5,
     "searchTerms": [
       "Canadian permanent residence PR IELTS General Training CELPIP General PTE Core 캐나다 이민 영주권 영어"
     ],
@@ -1328,6 +1329,7 @@
     "nameKo": "미국 영주권 그린카드 신청 절차",
     "locale": "all",
     "firstVersion": 202612,
+    "savedRandomPrefix": 5,
     "searchTerms": [
       "USA American permanent residence immigration green card 미국 이민 영주권 그린 카드"
     ],
@@ -1341,6 +1343,7 @@
     "nameKo": "영국 정착·시민권 Life in the UK 연습",
     "locale": "all",
     "firstVersion": 202612,
+    "savedRandomPrefix": 5,
     "searchTerms": [
       "British indefinite leave to remain ILR 영국 영주권 정착 귀화"
     ],
@@ -1354,6 +1357,7 @@
     "nameKo": "호주 시민권 가치 연습",
     "locale": "all",
     "firstVersion": 202612,
+    "savedRandomPrefix": 5,
     "searchTerms": [
       "Australia citizenship Our Common Bond 오스트레일리아 국적 귀화"
     ],
@@ -1367,6 +1371,7 @@
     "nameKo": "미국 시민권 귀화시험 2025년판 시민 상식",
     "locale": "all",
     "firstVersion": 202612,
+    "savedRandomPrefix": 5,
     "searchTerms": [
       "US citizenship naturalisation USCIS N-400 미국 시민권 귀화 시험"
     ],
