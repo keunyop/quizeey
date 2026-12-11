@@ -19,6 +19,8 @@ const examIds: Record<string, string> = {
   'life-in-the-uk-practice': '270',
   'australian-citizenship-values': '271',
   'us-naturalization-civics-2025': '272',
+  'germany-residence-citizenship': '273',
+  'new-zealand-residence-citizenship': '274',
 };
 
 const originalQuestionHashes: Record<string, string> = {
@@ -33,12 +35,14 @@ it('serves both translations of each December question under one stable identity
   const store = await loadLearningStore();
   const ids = new Set<string>();
   const itemIds = new Set<string>();
-  expect(immigrationPracticeSets).toHaveLength(5);
+  expect(immigrationPracticeSets).toHaveLength(7);
   for (const set of immigrationPracticeSets) {
     const examId = examIds[set.slug];
     const english = authoredQuestions(examId, 'en', 202612);
     expect(set.questions).toHaveLength(20);
-    expect(createHash('sha256').update(JSON.stringify(set.questions.slice(0, 5))).digest('hex')).toBe(originalQuestionHashes[set.slug]);
+    if (originalQuestionHashes[set.slug]) {
+      expect(createHash('sha256').update(JSON.stringify(set.questions.slice(0, 5))).digest('hex')).toBe(originalQuestionHashes[set.slug]);
+    }
     expect(new Set(set.sources.map(source => source.url)).size).toBe(set.sources.length);
     expect(new Set(set.questions.map(item => item.prompt.en)).size).toBe(20);
     expect(new Set(set.questions.map(item => item.prompt.ko)).size).toBe(20);
@@ -51,7 +55,7 @@ it('serves both translations of each December question under one stable identity
       const seed = '1234a012-abcd-4def-8e90-a0e571ca54eb';
       const previouslyPublished = questions.slice(0, 5);
       expect(store.sessionQuestions(examId, locale, 202612, 20, seed)).toEqual(questions);
-      expect(store.sessionQuestions(examId, locale, 0, 20, seed).slice(0, 5)).toEqual(sampleQuestions(previouslyPublished, 5, seed));
+      if (originalQuestionHashes[set.slug]) expect(store.sessionQuestions(examId, locale, 0, 20, seed).slice(0, 5)).toEqual(sampleQuestions(previouslyPublished, 5, seed));
       for (const [i, question] of questions.entries()) {
         const raw = set.questions[i];
         if (locale === 'en') {
@@ -79,7 +83,7 @@ it('serves both translations of each December question under one stable identity
       }
     }
   }
-  expect(ids.size).toBe(100);
+  expect(ids.size).toBe(140);
 });
 
 it('advertises the English and Korean exam and December set at matching canonical and alternate URLs', () => {

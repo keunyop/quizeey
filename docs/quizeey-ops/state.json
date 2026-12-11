@@ -312,5 +312,13 @@
     "status": "validated_partial_scopes_saved_readback_prior_provenance_preserved",
     "core_six_categories": "present",
     "remaining": "GA4 session/detail discrepancy and ad-event users/count anomaly; timezone/finality; test_id reception; landing exhaustiveness; optional country cross-dimensions; monthly finalized earnings/costs"
+  },
+  "germany_new_zealand_followup": {
+    "vancouver_run_date": "2026-12-10",
+    "source_check_date_utc": "2026-12-11",
+    "status": "prepared_not_verified_live",
+    "sets": {"273": "Germany settlement and citizenship", "274": "New Zealand permanent residence and citizenship"},
+    "article": "/blog/germany-new-zealand-permanent-residence-citizenship-test",
+    "next": "Verify focused/full local checks and independent editorial review before any release; log exact production readback, then observe first 28 full days."
   }
 }

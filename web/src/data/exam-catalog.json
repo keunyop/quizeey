@@ -1377,5 +1377,31 @@
     ],
     "description": "Study civics for the 2025 U.S. naturalization test with original practice and explanations. Check your Form N-400 filing date before choosing a version.",
     "descriptionKo": "N-400 접수일로 적용 판본을 확인하고 2025년판 미국 귀화시험의 시민 상식을 자체 문항과 해설로 연습하세요."
+  },
+  {
+    "id": "273",
+    "slug": "immigration-practice/germany-residence-citizenship",
+    "name": "Germany Settlement Permit and Citizenship Practice",
+    "nameKo": "독일 영주권·귀화 시험과 정착 허가 연습",
+    "locale": "all",
+    "firstVersion": 202612,
+    "searchTerms": [
+      "Germany permanent residence naturalization naturalisation Einbürgerungstest Niederlassungserlaubnis 독일 영주권 시민권 귀화시험"
+    ],
+    "description": "Try 20 original bilingual questions on the German settlement permit, EU Blue Card and naturalisation. They are not the official German-language citizenship test.",
+    "descriptionKo": "독일 정착 허가와 EU 블루카드, 시민권 귀화시험을 영어·한국어 20문항으로 알아보세요. 공식 독일어 귀화시험과는 다릅니다."
+  },
+  {
+    "id": "274",
+    "slug": "immigration-practice/new-zealand-residence-citizenship",
+    "name": "New Zealand Permanent Residence and Citizenship Practice",
+    "nameKo": "뉴질랜드 영주권·시민권 요건 연습",
+    "locale": "all",
+    "firstVersion": 202612,
+    "searchTerms": [
+      "New Zealand permanent resident visa PRV citizenship by grant NZ test 뉴질랜드 영주권 시민권 귀화시험"
+    ],
+    "description": "Study New Zealand Permanent Resident Visa and citizenship requirements with 20 bilingual questions. The citizenship test is planned for late 2027.",
+    "descriptionKo": "뉴질랜드 영주권 비자와 시민권 요건을 영어·한국어 20문항으로 공부하세요. 공식 시민권 시험은 2027년 말 도입 예정입니다."
   }
 ]

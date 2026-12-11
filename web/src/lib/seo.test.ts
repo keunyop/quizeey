@@ -1,6 +1,7 @@
 import {expect,it} from 'vitest';
 import {canonicalPath,seoAlternates,publicSitemap,searchCopy,searchMetadata,pageStructuredData,serializeStructuredData} from './seo';
 import {findRoute} from './contracts';
+import {pairedBlogGuides} from './blog';
 it('preserves content identity and pages while consolidating aliases and tracking parameters',()=>{
   expect(canonicalPath('/kr/sqlp-developer',new URLSearchParams('utm_source=test&verNbr=2&page=2'))).toBe('/sqlp-developer?verNbr=2&page=2');
   expect(canonicalPath('/test',new URLSearchParams('testId=5&questId=9007199254740993'))).toBe('/sqlp-developer?questId=9007199254740993');
@@ -36,9 +37,9 @@ it('publishes only verified equivalents and unique canonical sitemap URLs',()=>{
   for(const entry of map){
     if (isBlog(entry.url)) {
       expect(entry.lastModified).toBeDefined();
-      if (entry.url.endsWith('/blog/permanent-residence-citizenship-study-guide')) {
-        const path = '/blog/permanent-residence-citizenship-study-guide';
-        expect(entry.alternates?.languages).toMatchObject({ ko: origin + path, en: origin + '/en' + path });
+      const pair = pairedBlogGuides(new URL(entry.url).pathname.split('/').at(-1));
+      if (pair) {
+        expect(entry.alternates?.languages).toEqual({ ko: origin + pair.ko.path, en: origin + pair.en.path });
       } else {
         expect(entry.alternates).toBeUndefined();
       }

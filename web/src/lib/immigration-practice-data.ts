@@ -1,3 +1,4 @@
+import { germanyNewZealandPracticeSets } from "./immigration-practice-de-nz";
 import { canadaReadingQuestions, canadaReadingSources } from "./immigration-practice-canada";
 import { greenCardQuestions, greenCardSources, usCivicsQuestions, usCivicsSources } from "./immigration-practice-us";
 import { ukPracticeQuestions, ukPracticeSources, australianValuesQuestions, australianValuesSources } from "./immigration-practice-uk-au";
@@ -529,7 +530,7 @@ const originalSets: ImmigrationPracticeSet[] = [
   },
 ];
 
-export const immigrationPracticeSets = originalSets.map(set => {
+export const immigrationPracticeSets = [...originalSets.map(set => {
   const { questions, sources } = additions[set.slug];
   const originalUrls = new Set(set.sources.map(source => source.url));
   return {
@@ -538,4 +539,4 @@ export const immigrationPracticeSets = originalSets.map(set => {
     // Question and choice IDs are derived from the item's index and stay stable.
     questions: [...set.questions, ...questions],
   };
-});
+}), ...germanyNewZealandPracticeSets];

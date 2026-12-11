@@ -174,3 +174,13 @@ for (const theme of ['light', 'dark']) {
     }
   });
 }
+
+
+test('Western cooking velouté direct question preserves the verified answer and source', async ({ page }) => {
+  await page.goto('/craftsman-cook-western-food?questId=8300262058&verNbr=202611');
+  await expect(page.locator('.question-prompt')).toContainText('블론드 루로 농도를 낼 액체');
+  await page.getByRole('radio', { name: /밝은색 닭고기 스톡/ }).check();
+  await page.getByRole('button', { name: '정답 확인', exact: true }).click();
+  await expect(page.locator('.answer-feedback')).toHaveText('정답입니다.');
+  await expect(page.locator('.explanation-region .reference a').first()).toHaveAttribute('href', /ciachef\.edu/);
+});

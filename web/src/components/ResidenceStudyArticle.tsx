@@ -1,5 +1,5 @@
 import type { Locale } from '@/lib/contracts';
-import { citizenshipPracticePost, residenceGuides } from '@/lib/blog';
+import { citizenshipPracticePost, germanyNewZealandGuides, residenceGuides } from '@/lib/blog';
 import styles from './blog.module.css';
 
 const sources = {
@@ -63,6 +63,7 @@ export function ResidenceStudyArticle({ locale }: { locale: Locale }) {
       <p><a data-google-vignette="false" href={practice + 'australian-citizenship-values'}>{en ? 'Try Australian citizenship values practice' : '호주 시민권 가치관 연습'}</a></p>
     </section>
     <footer className={styles.sources}>
+      <p><a href={germanyNewZealandGuides[locale].path}>{en ? 'Germany and New Zealand: permanent residence and citizenship test guide' : '독일·뉴질랜드 영주권 및 시민권 시험 가이드'}</a></p>
       <p>{en ? 'Continue with worked civic examples from ' : '시민 지식 예제를 더 풀려면 '}<a href={citizenshipPracticePost.path} lang="en">{en ? 'our Canada, UK and Australia citizenship guide' : '캐나다·영국·호주 시민권 가이드(영어)'}</a>{en ? '.' : '를 읽어 보세요.'}</p>
       <p>{en ? 'Quizeey wrote these unofficial exercises for study. Use the linked authorities for application requirements and official materials. Sources checked December 9, 2026.' : 'Quizeey가 제작한 비공식 학습 자료입니다. 실제 신청 요건과 공식 교재는 각국 기관의 안내를 확인하세요. 출처 확인일은 2026년 12월 9일입니다.'}</p>
     </footer>

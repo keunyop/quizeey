@@ -31,7 +31,7 @@ test("North American exams appear in the English API catalog and every new quest
 
 test("search aliases and the new academic, driving and citizenship filters find the right exams", async ({ page }) => {
   await page.goto("/en");
-  for (const [category, count] of [["School & equivalency", 6], ["Driving", 3], ["Immigration & citizenship", 8]] as const) {
+  for (const [category, count] of [["School & equivalency", 6], ["Driving", 3], ["Immigration & citizenship", 10]] as const) {
     await page.getByRole("button", { name: category, exact: true }).click();
     await expect(page.locator(".exam-list a")).toHaveCount(count);
   }

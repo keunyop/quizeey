@@ -209,15 +209,38 @@ export const residenceGuides: Record<Locale, BlogPost> = {
   },
 };
 
-export const blogPosts = [residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const germanyNewZealandGuideSlug = 'germany-new-zealand-permanent-residence-citizenship-test';
+export const germanyNewZealandGuides: Record<Locale, BlogPost> = {
+  ko: {
+    slug: germanyNewZealandGuideSlug, path: `/blog/${germanyNewZealandGuideSlug}`, locale: 'ko',
+    title: '독일·뉴질랜드 영주권과 시민권 시험: 요건 차이와 연습문제',
+    description: '독일 정착 허가와 귀화시험, 뉴질랜드 영주권 비자와 2027년 말 도입 예정 시민권 시험을 비교하세요. 나라별 영한 20문항.',
+    date: '2026-12-10', modified: '2026-12-10', category: '이민 · 독일과 뉴질랜드',
+    practicePath: '/immigration-practice/germany-residence-citizenship',
+  },
+  en: {
+    slug: germanyNewZealandGuideSlug, path: `/en/blog/${germanyNewZealandGuideSlug}`, locale: 'en',
+    title: 'Germany and New Zealand: Permanent Residence vs Citizenship Tests',
+    description: 'Compare German settlement and naturalisation with New Zealand PRV and the planned citizenship test. Try 20 practice questions per country in English or Korean.',
+    date: '2026-12-10', modified: '2026-12-10', category: 'Immigration · Germany and New Zealand',
+    practicePath: '/en/immigration-practice/germany-residence-citizenship',
+  },
+};
+
+export const blogPosts = [germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
 export function findBlogPost(slug: string, locale: Locale) { return blogPosts.find(post => post.slug === slug && post.locale === locale); }
 
+export function pairedBlogGuides(slug: string | undefined) {
+  if (slug === residenceGuideSlug) return residenceGuides;
+  if (slug === germanyNewZealandGuideSlug) return germanyNewZealandGuides;
+  return undefined;
+}
 function blogAlternates(origin: string, post?: BlogPost) {
-  if (post?.slug !== residenceGuideSlug) return {};
-  return { languages: { en: origin + residenceGuides.en.path, ko: origin + residenceGuides.ko.path } };
+  const pair = pairedBlogGuides(post?.slug);
+  return pair ? { languages: { en: origin + pair.en.path, ko: origin + pair.ko.path } } : {};
 }
 
 export function blogMetadata(origin: string, publicProduction: boolean, post?: BlogPost, locale: Locale = 'ko'): Metadata {
