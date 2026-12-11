@@ -227,7 +227,25 @@ export const germanyNewZealandGuides: Record<Locale, BlogPost> = {
   },
 };
 
-export const blogPosts = [germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const franceSpainGuideSlug = 'france-spain-permanent-residence-citizenship-test';
+export const franceSpainGuides: Record<Locale, BlogPost> = {
+  ko: {
+    slug: franceSpainGuideSlug, path: `/blog/${franceSpainGuideSlug}`, locale: 'ko',
+    title: '프랑스·스페인 영주권 요건과 시민권 시험 | 시민시험·CCSE·DELE',
+    description: '프랑스 EU 장기거주자 카드와 귀화용 시민시험, 스페인 장기체류와 시민권 시험 CCSE·DELE 요건을 비교하고 나라별 20문항을 풀어보세요.',
+    date: '2026-12-10', modified: '2026-12-10', category: '이민 · 프랑스와 스페인',
+    practicePath: '/immigration-practice/france-residence-citizenship',
+  },
+  en: {
+    slug: franceSpainGuideSlug, path: `/en/blog/${franceSpainGuideSlug}`, locale: 'en',
+    title: 'France and Spain: Residence Rules and Citizenship Tests',
+    description: 'Compare France’s civic exams and residence rules with Spain’s long-term residence, CCSE and DELE. Practise 20 questions per country in English or Korean.',
+    date: '2026-12-10', modified: '2026-12-10', category: 'Immigration · France and Spain',
+    practicePath: '/en/immigration-practice/france-residence-citizenship',
+  },
+};
+
+export const blogPosts = [franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
@@ -236,6 +254,7 @@ export function findBlogPost(slug: string, locale: Locale) { return blogPosts.fi
 export function pairedBlogGuides(slug: string | undefined) {
   if (slug === residenceGuideSlug) return residenceGuides;
   if (slug === germanyNewZealandGuideSlug) return germanyNewZealandGuides;
+  if (slug === franceSpainGuideSlug) return franceSpainGuides;
   return undefined;
 }
 function blogAlternates(origin: string, post?: BlogPost) {

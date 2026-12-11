@@ -1403,5 +1403,31 @@
     ],
     "description": "Study New Zealand Permanent Resident Visa and citizenship requirements with 20 bilingual questions. The citizenship test is planned for late 2027.",
     "descriptionKo": "뉴질랜드 영주권 비자와 시민권 요건을 영어·한국어 20문항으로 공부하세요. 공식 시민권 시험은 2027년 말 도입 예정입니다."
+  },
+  {
+    "id": "275",
+    "slug": "immigration-practice/france-residence-citizenship",
+    "name": "France Long-Term Residence and Citizenship Practice",
+    "nameKo": "프랑스 영주권·시민권 연습",
+    "locale": "all",
+    "firstVersion": 202612,
+    "searchTerms": [
+      "France resident card EU long-term residence naturalisation civic exam examen civique carte de résident 프랑스 영주권 시민권 귀화 시민시험"
+    ],
+    "description": "Study France’s long-term resident card, naturalisation by decree and civic exam requirements with 20 original English and Korean questions.",
+    "descriptionKo": "프랑스 EU 장기거주자 카드, 법령에 의한 귀화와 시민시험 요건을 영어·한국어 자체 문항 20개로 연습하세요."
+  },
+  {
+    "id": "276",
+    "slug": "immigration-practice/spain-residence-citizenship",
+    "name": "Spain Long-Term Residence and Citizenship Practice",
+    "nameKo": "스페인 영주권·시민권 연습",
+    "locale": "all",
+    "firstVersion": 202612,
+    "searchTerms": [
+      "Spain permanent residence long-term residence Spanish citizenship nationality by residence residencia larga duración CCSE DELE 스페인 영주권 시민권 귀화"
+    ],
+    "description": "Study Spain’s long-term residence route, nationality by residence and the CCSE and DELE requirements with 20 original English and Korean questions.",
+    "descriptionKo": "스페인 장기체류, 거주에 의한 국적 취득, CCSE·DELE 요건을 영어·한국어 자체 문항 20개로 연습하세요."
   }
 ]

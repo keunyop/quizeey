@@ -1,5 +1,5 @@
 import type { Locale } from '@/lib/contracts';
-import { germanyNewZealandGuides, residenceGuides } from '@/lib/blog';
+import { franceSpainGuides, germanyNewZealandGuides, residenceGuides } from '@/lib/blog';
 import { germanyNewZealandSources as sources } from '@/lib/immigration-practice-de-nz';
 import styles from './blog.module.css';
 
@@ -48,6 +48,7 @@ export function GermanyNewZealandArticle({ locale }: { locale: Locale }) {
         : '아니요. 짧은 구간은 184일에 못 미칩니다. 이 규정은 PRV의 정착 의지를 입증하는 방법 중 하나이며, 시민권 실제 체류 일수 계산법과는 다릅니다.'}</p></details>
     </section>
     <footer className={styles.sources}>
+      <p><a href={franceSpainGuides[locale].path}>{en ? "France and Spain residence and citizenship guide" : "프랑스·스페인 영주권·시민권 가이드"}</a></p>
       <p>{en ? 'Sources checked December 11, 2026. These original English and Korean questions are unofficial study aids, not exam simulations or personal immigration advice.' : '공식 출처 확인일: 2026년 12월 11일. 영어·한국어 자체 문항은 비공식 학습용이며, 모의시험 또는 개인별 이민 자문이 아닙니다.'}</p>
       <p><a href={residenceGuides[locale].path}>{en ? 'Compare other residence and citizenship study routes' : '다른 나라 영주권·시민권 학습 경로 비교하기'}</a></p>
     </footer>

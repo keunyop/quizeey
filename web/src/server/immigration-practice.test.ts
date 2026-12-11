@@ -21,6 +21,8 @@ const examIds: Record<string, string> = {
   'us-naturalization-civics-2025': '272',
   'germany-residence-citizenship': '273',
   'new-zealand-residence-citizenship': '274',
+  'france-residence-citizenship': '275',
+  'spain-residence-citizenship': '276',
 };
 
 const originalQuestionHashes: Record<string, string> = {
@@ -35,7 +37,7 @@ it('serves both translations of each December question under one stable identity
   const store = await loadLearningStore();
   const ids = new Set<string>();
   const itemIds = new Set<string>();
-  expect(immigrationPracticeSets).toHaveLength(7);
+  expect(immigrationPracticeSets).toHaveLength(9);
   for (const set of immigrationPracticeSets) {
     const examId = examIds[set.slug];
     const english = authoredQuestions(examId, 'en', 202612);
@@ -83,7 +85,7 @@ it('serves both translations of each December question under one stable identity
       }
     }
   }
-  expect(ids.size).toBe(140);
+  expect(ids.size).toBe(180);
 });
 
 it('advertises the English and Korean exam and December set at matching canonical and alternate URLs', () => {

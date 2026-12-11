@@ -1,3 +1,5 @@
+import { franceResidenceItems, franceSources } from "./immigration-practice-fr";
+import { spainResidenceItems, spainSources } from "./immigration-practice-es";
 import { germanyNewZealandPracticeSets } from "./immigration-practice-de-nz";
 import { canadaReadingQuestions, canadaReadingSources } from "./immigration-practice-canada";
 import { greenCardQuestions, greenCardSources, usCivicsQuestions, usCivicsSources } from "./immigration-practice-us";
@@ -539,4 +541,21 @@ export const immigrationPracticeSets = [...originalSets.map(set => {
     // Question and choice IDs are derived from the item's index and stay stable.
     questions: [...set.questions, ...questions],
   };
-}), ...germanyNewZealandPracticeSets];
+}), ...germanyNewZealandPracticeSets,
+  {
+    slug: 'france-residence-citizenship',
+    title: text("France Long-Term Residence and Citizenship Practice", "프랑스 영주권·시민권 연습"),
+    description: text("Study France’s long-term resident card, naturalisation by decree and civic exam requirements with 20 original English and Korean questions.", "프랑스 EU 장기거주자 카드, 법령에 의한 귀화와 시민시험 요건을 영어·한국어 자체 문항 20개로 연습하세요."),
+    checkedOn: '2026-12-10',
+    sources: franceSources,
+    questions: franceResidenceItems,
+  },
+  {
+    slug: 'spain-residence-citizenship',
+    title: text("Spain Long-Term Residence and Citizenship Practice", "스페인 영주권·시민권 연습"),
+    description: text("Study Spain’s long-term residence route, nationality by residence and the CCSE and DELE requirements with 20 original English and Korean questions.", "스페인 장기체류, 거주에 의한 국적 취득, CCSE·DELE 요건을 영어·한국어 자체 문항 20개로 연습하세요."),
+    checkedOn: '2026-12-10',
+    sources: spainSources,
+    questions: spainResidenceItems,
+  },
+];

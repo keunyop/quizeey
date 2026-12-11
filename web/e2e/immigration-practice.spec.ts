@@ -3,14 +3,19 @@ import { authoredQuestions } from '../src/lib/authored-practice';
 import { immigrationPracticeSets } from '../src/lib/immigration-practice-data';
 import { sampleQuestions } from '../src/server/sample-questions';
 
-const exams = [
+const residenceGuide = 'permanent-residence-citizenship-study-guide';
+const germanyNewZealandGuide = 'germany-new-zealand-permanent-residence-citizenship-test';
+const franceSpainGuide = 'france-spain-permanent-residence-citizenship-test';
+const exams: { id: string; slug: string; search: string; guide?: string; englishSearch?: string }[] = [
   { id: '268', slug: 'canada-express-entry-reading', search: '캐나다 영주권' },
   { id: '269', slug: 'us-green-card-process', search: '미국 영주권' },
   { id: '270', slug: 'life-in-the-uk-practice', search: 'Life in the UK' },
   { id: '271', slug: 'australian-citizenship-values', search: '호주 시민권' },
   { id: '272', slug: 'us-naturalization-civics-2025', search: '귀화시험' },
-  { id: '273', slug: 'germany-residence-citizenship', search: '독일 영주권' },
-  { id: '274', slug: 'new-zealand-residence-citizenship', search: '뉴질랜드 영주권' },
+  { id: '273', slug: 'germany-residence-citizenship', search: '독일 영주권', guide: germanyNewZealandGuide },
+  { id: '274', slug: 'new-zealand-residence-citizenship', search: '뉴질랜드 영주권', guide: germanyNewZealandGuide },
+  { id: '275', slug: 'france-residence-citizenship', search: '프랑스 영주권', englishSearch: 'examen civique', guide: franceSpainGuide },
+  { id: '276', slug: 'spain-residence-citizenship', search: '스페인 영주권', englishSearch: 'CCSE', guide: franceSpainGuide },
 ];
 
 for (const exam of exams) {
@@ -18,19 +23,23 @@ for (const exam of exams) {
     test(`${locale} discovery to first graded ${exam.slug} answer and official reference`, async ({ page }) => {
       const en = locale === 'en';
       const path = (en ? '/en' : '') + '/immigration-practice/' + exam.slug;
-      const newGuide = Number(exam.id) >= 273;
       const prefix = en ? '/en' : '';
       if (!en) {
         await page.goto('/');
         await page.getByRole('searchbox').fill(exam.search);
         await expect(page.locator(`.exam-list a[href="${path}"]`)).toBeVisible();
       }
-      if (en || newGuide) {
-        const guide = prefix + '/blog/' + (newGuide ? 'germany-new-zealand-permanent-residence-citizenship-test' : 'permanent-residence-citizenship-study-guide');
+      if (en && exam.englishSearch) {
+        await page.goto('/en');
+        await page.getByRole('searchbox').fill(exam.englishSearch);
+        await expect(page.locator(`.exam-list a[href="${path}"]`)).toBeVisible();
+      }
+      if (en || exam.guide) {
+        const guide = prefix + '/blog/' + (exam.guide ?? residenceGuide);
         await page.goto(prefix + '/blog');
         await page.locator(`a[href="${guide}"]`).first().click();
-        if (newGuide) {
-          const alternateGuide = (en ? '' : '/en') + '/blog/germany-new-zealand-permanent-residence-citizenship-test';
+        if (exam.guide) {
+          const alternateGuide = (en ? '' : '/en') + '/blog/' + exam.guide;
           await expect(page.locator(`article a[href="${alternateGuide}"]`)).toHaveAttribute('hreflang', en ? 'ko' : 'en');
         }
         await page.locator(`article a[href="${path}"]`).first().click();

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "run_id": "2026-11-24-daily-sqld-not-in",
-  "mode": "daily",
-  "status": "sqld_not_in_verified_local_awaiting_release_permission",
-  "last_report": "reports/2026-11-24-daily.md",
+  "run_id": "2026-12-10-france-spain-content",
+  "mode": "content",
+  "status": "france_spain_verified_locally_pending_production",
+  "last_report": "reports/2026-12-10-france-spain-content.md",
   "private_state": ".modernization/quizeey-ops/state.json",
-  "branch": "docs/20261123-release-readback",
+  "branch": "master_for_requested_release",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "not_released_this_run_local_only_by_explicit_request",
+  "release": "previous_de_nz_e579909_READY_fr_es_pending",
   "schedule": "not_registered",
   "active_items": [
     "OPS-01",
@@ -17,7 +17,7 @@
     "OPS-05",
     "OPS-06"
   ],
-  "last_journal": "journal/2026-11-24.md",
+  "last_journal": "journal/2026-12-10.md",
   "google_connection": {
     "ga4": "public_tag_present_api_unverified",
     "gsc": "public_domain_verification_present_api_unverified",
@@ -29,7 +29,7 @@
     "cadence": "weekly_core_monthly_financial",
     "status": "nov24_six_core_categories_present_partial_validated_GA4_anomalies_timezone_finality_test_id_landing_scope_unresolved"
   },
-  "next": "Await explicit publication/push/production permission for reviewed local draft; GA4 anomaly/timezone/test_id/finality and landing scope; existing observation windows; OPS-02 archive scope; authenticated security alert readback.",
+  "next": "Verify the production commit and affected URLs, then observe the first 28 complete days.",
   "manual_skill_check": "Independent raw workbook/official SQL semantics/content/code review; actual local SQLD route and nine PostgreSQL query boundaries; final hashes approved_local_only",
   "automated_skill_validation": "2026-11-24_final_check_local_exit0_typecheck_lint_unit190_build_browser153_DB_Auth_included_skip0_monetization6_passed",
   "write_receipts": [
@@ -316,9 +316,40 @@
   "germany_new_zealand_followup": {
     "vancouver_run_date": "2026-12-10",
     "source_check_date_utc": "2026-12-11",
-    "status": "prepared_not_verified_live",
-    "sets": {"273": "Germany settlement and citizenship", "274": "New Zealand permanent residence and citizenship"},
+    "status": "verified_live",
+    "sets": {
+      "273": "Germany settlement and citizenship",
+      "274": "New Zealand permanent residence and citizenship"
+    },
     "article": "/blog/germany-new-zealand-permanent-residence-citizenship-test",
-    "next": "Verify focused/full local checks and independent editorial review before any release; log exact production readback, then observe first 28 full days."
+    "next": "Observe search landings and first answers during the first 28 full days after release.",
+    "commit": "e579909b51c5c1cf12d5a00842160030405c038b",
+    "deployment": "dpl_BcnyiEH4BfsHQF91DUBUL6gG8WK9"
+  },
+  "france_spain_practice": {
+    "status": "verified_locally_pending_production",
+    "version": 202612,
+    "exam_ids": [
+      "275",
+      "276"
+    ],
+    "questions_per_country": 20,
+    "locales": [
+      "en",
+      "ko"
+    ],
+    "guide": "/blog/france-spain-permanent-residence-citizenship-test",
+    "demand_source": "OECD International Migration Outlook 2026, 2025 permanent-type inflows",
+    "impact": "unmeasured",
+    "evaluation": "Observe GSC page impressions and clicks, and GA4 first answers separately when available, for 28 full days following release.",
+    "local_verification": {
+      "unit": 195,
+      "browser_first_pass": 198,
+      "browser_total": 199,
+      "browser_focused_final_build_pass": 18,
+      "focused_unit_final_content_pass": 15,
+      "mock_ads": 7,
+      "db_auth_fixtures": true
+    }
   }
 }
