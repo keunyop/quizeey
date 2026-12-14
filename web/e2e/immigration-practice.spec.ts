@@ -46,10 +46,15 @@ for (const exam of exams) {
       } else {
         await page.locator(`.exam-list a[href="${path}"]`).click();
       }
+      const guidePath = prefix + '/blog/' + (exam.guide ?? residenceGuide);
+      const guideLink = page.getByRole('region', { name: en ? 'About this practice' : '연습 안내' })
+        .locator(`a[href="${guidePath}"]`);
+      await expect(guideLink).toHaveAttribute('href', guidePath);
       const setPath = path + '?verNbr=202612';
       await page.getByRole('navigation', { name: en ? 'Monthly practice sets' : '월별 연습문제' })
         .locator(`a[href="${setPath}"]`).click();
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      await expect(guideLink).toHaveAttribute('href', guidePath);
       const questions = authoredQuestions(exam.id, locale, 202612);
       await expect(page.getByRole('progressbar')).toHaveAttribute('max', '20');
       const radioName = await page.getByRole('radio').first().getAttribute('name');

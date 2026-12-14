@@ -1,5 +1,5 @@
 import { immigrationPracticeSets } from '@/lib/immigration-practice-data';
-import { residenceGuides } from '@/lib/blog';
+import { franceSpainGuides, germanyNewZealandGuides, residenceGuides } from '@/lib/blog';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { headers, cookies } from 'next/headers';
@@ -31,6 +31,13 @@ import { Icon } from "./Icon";
 import { canonicalPath,searchMetadata,pageStructuredData,serializeStructuredData } from '@/lib/seo';
 import { Monetization,AdSlot } from './Monetization';
 import { cookingAvailabilityDescription, koreanCookingPath, unavailableCookingExam } from '@/lib/cooking-availability';
+
+const immigrationGuidesByExam: Partial<Record<string, typeof residenceGuides>> = {
+  '273': germanyNewZealandGuides,
+  '274': germanyNewZealandGuides,
+  '275': franceSpainGuides,
+  '276': franceSpainGuides,
+};
 
 export type Query = Record<string, string | string[] | undefined>;
 export function queryParams(query: Query) {
@@ -136,6 +143,16 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const immigration = examPath.includes('/immigration-practice/')
     ? immigrationPracticeSets.find(set => examPath.endsWith('/' + set.slug))
     : undefined;
+  const immigrationGuide = (immigrationGuidesByExam[exam.testId ?? ''] ?? residenceGuides)[locale];
+  let examDescription = exam.headings.slice(1);
+  if (exam.testId === '239' && locale === 'en') {
+    const version = input.verNbr || (input.questId ? publicBatch[0]?.version : undefined);
+    const set = version ? authoredSetSummary(exam.testId, locale, version) : undefined;
+    const topics = 'Practise CLF-C02 cloud concepts, security and compliance, AWS services, and billing and pricing.';
+    examDescription = set
+      ? [`The ${set.name} set contains ${set.count} original English practice questions with explanations. ${topics}`]
+      : [topics + ' Open a monthly set to see how many questions it contains.'];
+  }
   const alternateLanguagePath = immigration
     ? (locale === 'en' ? examPath.slice(3) : '/en' + examPath) + (input.questId ? `?questId=${input.questId}&verNbr=202612` : input.verNbr ? `?verNbr=${input.verNbr}` : '')
     : locale === 'en' ? '/?lang=ko' : '/en?lang=en';
@@ -155,7 +172,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
               <ul>{immigration.sources.map(source => <li key={source.url}><a href={source.url}>{source.label}</a></li>)}</ul>
               <p>{locale === 'ko' ? '자료 확인일' : 'Sources checked'} · {immigration.checkedOn}</p>
             </details>
-            <p><a href={residenceGuides[locale].path}>{residenceGuides[locale].title}</a></p>
+            <p><a href={immigrationGuide.path}>{immigrationGuide.title}</a></p>
           </section>}
           {locale === 'en' && <CertificationNotice examId={exam.testId} />}
           {ontarioSet && (input.verNbr !== ontarioSet.version || publicBatch.length < ontarioSet.count) && <a className="button-link" data-google-vignette="false" href={`${examPath}?verNbr=${ontarioSet.version}&count=${ontarioSet.count}`}>
@@ -223,9 +240,9 @@ export async function RouteView({ path, query }: { path: string; query: Query })
         </details>
         {locale === 'en' && <details className="exam-directory retired-directory"><summary>Retired exam archives</summary><p>Original URLs and questions remain available. Open an archive for retirement information and related study paths.</p><nav aria-label="Retired exam links"><ul>{examRoutes.filter(r => isRetiredExam(r.testId)).map(r => <li key={r.path}><ExamLink href={r.path}>{examName(r)} — Retired</ExamLink></li>)}</ul></nav></details>}
         </> : exam.testId && commentsEnabled ?
-        <ExamComments key={`${exam.testId}:${locale}`} examId={exam.testId} locale={locale} title={examName(exam)} description={exam.headings.slice(1)}>{pageContent}</ExamComments> : <>
+        <ExamComments key={`${exam.testId}:${locale}`} examId={exam.testId} locale={locale} title={examName(exam)} description={examDescription}>{pageContent}</ExamComments> : <>
         {!exam.testId && <a className="back-link" href={home}><Icon name="back" />{m.home}</a>}
-        {exam.testId ? <ExamHeading title={examName(exam)} locale={locale} description={exam.headings.slice(1)} /> : <div className="page-heading"><h1>{exam.headings[0] || exam.title || "Quizeey"}</h1></div>}
+        {exam.testId ? <ExamHeading title={examName(exam)} locale={locale} description={examDescription} /> : <div className="page-heading"><h1>{exam.headings[0] || exam.title || "Quizeey"}</h1></div>}
         {pageContent}
       </>}
     </main>

@@ -151,7 +151,7 @@ export const cloudPost: BlogPost = {
   slug: 'iaas-paas-saas-shared-responsibility', path: '/en/blog/iaas-paas-saas-shared-responsibility', locale: 'en',
   title: 'IaaS vs PaaS vs SaaS: Shared Responsibility Practice',
   description: 'Who patches the OS, fixes the code or manages user access? Work through three cloud responsibility scenarios, then practise with AZ-900 questions and explanations.',
-  date: '2026-11-04', modified: '2026-11-04', category: 'Cloud fundamentals · Worked examples', practicePath: '/en/az-900',
+  date: '2026-11-04', modified: '2026-11-04', category: 'Cloud fundamentals · Worked examples', practicePath: '/en/az-900?verNbr=202611',
 };
 export const californiaDisclosurePost: BlogPost = {
   slug: 'california-transfer-disclosure-statement', path: '/en/blog/california-transfer-disclosure-statement', locale: 'en',

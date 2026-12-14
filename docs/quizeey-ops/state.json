@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-10-france-spain-content",
-  "mode": "content",
-  "status": "france_spain_verified_locally_pending_production",
-  "last_report": "reports/2026-12-10-france-spain-content.md",
+  "run_id": "2026-12-14-daily",
+  "mode": "daily",
+  "status": "daily_20261214_locally_verified_pending_production",
+  "last_report": "reports/2026-12-14-daily.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master_for_requested_release",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "previous_de_nz_e579909_READY_fr_es_pending",
+  "release": "previous_fr_es_ca0f5cc_READY_current_change_pending",
   "schedule": "not_registered",
   "active_items": [
     "OPS-01",
@@ -17,7 +17,7 @@
     "OPS-05",
     "OPS-06"
   ],
-  "last_journal": "journal/2026-12-10.md",
+  "last_journal": "journal/2026-12-14.md",
   "google_connection": {
     "ga4": "public_tag_present_api_unverified",
     "gsc": "public_domain_verification_present_api_unverified",
@@ -29,7 +29,7 @@
     "cadence": "weekly_core_monthly_financial",
     "status": "nov24_six_core_categories_present_partial_validated_GA4_anomalies_timezone_finality_test_id_landing_scope_unresolved"
   },
-  "next": "Verify the production commit and affected URLs, then observe the first 28 complete days.",
+  "next": "Confirm Git-triggered production release and affected pages. Observe verified GSC paths and GA4 first answers after release.",
   "manual_skill_check": "Independent raw workbook/official SQL semantics/content/code review; actual local SQLD route and nine PostgreSQL query boundaries; final hashes approved_local_only",
   "automated_skill_validation": "2026-11-24_final_check_local_exit0_typecheck_lint_unit190_build_browser153_DB_Auth_included_skip0_monetization6_passed",
   "write_receipts": [
@@ -327,7 +327,7 @@
     "deployment": "dpl_BcnyiEH4BfsHQF91DUBUL6gG8WK9"
   },
   "france_spain_practice": {
-    "status": "verified_locally_pending_production",
+    "status": "verified_live",
     "version": 202612,
     "exam_ids": [
       "275",
@@ -350,6 +350,25 @@
       "focused_unit_final_content_pass": 15,
       "mock_ads": 7,
       "db_auth_fixtures": true
+    },
+    "commit": "ca0f5ccd51c7872105796ec2f7d65abc0505c217",
+    "deployment": "dpl_F1HaQWhxvDz9qeV2th1fN68VpHet"
+  },
+  "daily_20261214": {
+    "status": "verified_locally_pending_production",
+    "scope": [
+      "AZ-900 article CTA to November set",
+      "AWS English selected-set copy",
+      "localized immigration guides"
+    ],
+    "growth_and_first_answer_effect": "unmeasured",
+    "question_report_outcome": "reviewed_existing_explanation_correct_no_content_change",
+    "checks": {
+      "unit": 195,
+      "browser_initial": "198/200",
+      "browser_final_focused": "9/9",
+      "mock_ads": 7,
+      "db_auth": true
     }
   }
 }
