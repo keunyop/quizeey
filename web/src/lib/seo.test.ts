@@ -1,3 +1,4 @@
+import { irelandSpsvGuidePost } from './blog';
 import {expect,it} from 'vitest';
 import {canonicalPath,seoAlternates,publicSitemap,searchCopy,searchMetadata,pageStructuredData,serializeStructuredData} from './seo';
 import {findRoute} from './contracts';
@@ -40,6 +41,8 @@ it('publishes only verified equivalents and unique canonical sitemap URLs',()=>{
       const pair = pairedBlogGuides(new URL(entry.url).pathname.split('/').at(-1));
       if (pair) {
         expect(entry.alternates?.languages).toEqual({ ko: origin + pair.ko.path, en: origin + pair.en.path });
+      } else if (entry.url === origin + irelandSpsvGuidePost.path) {
+        expect(entry.alternates?.languages).toEqual({ 'en-IE': entry.url });
       } else {
         expect(entry.alternates).toBeUndefined();
       }

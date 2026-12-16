@@ -1429,5 +1429,20 @@
     ],
     "description": "Study Spain’s long-term residence route, nationality by residence and the CCSE and DELE requirements with 20 original English and Korean questions.",
     "descriptionKo": "스페인 장기체류, 거주에 의한 국적 취득, CCSE·DELE 요건을 영어·한국어 자체 문항 20개로 연습하세요."
+  },
+  {
+    "id": "277",
+    "slug": "ireland-spsv-industry-knowledge",
+    "name": "Ireland SPSV Industry Knowledge",
+    "locale": "en",
+    "questionCount": 108,
+    "seoTitle": "Free Ireland SPSV Industry Knowledge Practice Tests",
+    "searchTerms": [
+      "Ireland SPSV driver entry test Industry Knowledge NTA taxi hackney limousine",
+      "Irish taxi licence driver entry practice"
+    ],
+    "description": "Practise for Ireland’s SPSV Industry Knowledge test with two free sets of 54 original questions and explained answers. No sign-up. County Area Knowledge is not included.",
+    "practiceScope": "Two independent 54-question practice sets covering national Industry Knowledge only.",
+    "firstVersion": 20261201
   }
 ]

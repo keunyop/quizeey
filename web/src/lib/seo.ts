@@ -6,6 +6,7 @@ import { authoredSetSummary, authoredSetSummaries, isAuthoredVersion, authoredVe
 import { studyGuideSitemap } from './study-guides';
 import { blogSitemap } from './blog';
 import { certificationFor } from './certifications';
+import { irelandSpsvPath, irelandSpsvForm } from './ireland-spsv';
 import { unavailableCookingExam } from './cooking-availability';
 
 export const searchMarkets = {
@@ -57,9 +58,10 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
       description = certification.note;
     }
     const versionLabel = isAuthoredVersion(input.verNbr) ? authoredVersionLabel(input.verNbr) : String(input.verNbr);
+    const spsvForm = base === irelandSpsvPath ? irelandSpsvForm(input.verNbr) : undefined;
     const qualifiers = locale === 'ko'
       ? [input.verNbr ? `${versionLabel} 회차` : '', input.page > 1 ? `${input.page}페이지` : '']
-      : [input.verNbr ? `Set ${versionLabel}` : '', input.page > 1 ? `Page ${input.page}` : ''];
+      : [input.verNbr ? spsvForm?.label ?? `Set ${versionLabel}` : '', input.page > 1 ? `Page ${input.page}` : ''];
     const detail = qualifiers.filter(Boolean).join(' · ');
     if (detail) {
       title = `${title.replace(/\s*[-|]\s*Quizeey\s*$/i, '')} · ${detail} - Quizeey`;
@@ -85,6 +87,7 @@ export function canonicalPath(path:string,query:URLSearchParams){
 export function seoAlternates(path:string,query:URLSearchParams,origin:string):Metadata['alternates']{
   const canonical=canonicalPath(path,query);
   const base=canonical.split('?')[0];const suffix=canonical.slice(base.length);
+  if (base === irelandSpsvPath) return { canonical: origin + canonical, languages: { 'en-IE': origin + canonical } };
   const route=findRoute(base);
   const languages:Record<string,string>={};
   const add=(locale:Locale,url:string)=>{
@@ -110,7 +113,7 @@ export function seoAlternates(path:string,query:URLSearchParams,origin:string):M
 
 export function searchMetadata(path: string, query: URLSearchParams, exam: LegacyRoute, origin: string, publicProduction: boolean): Metadata {
   const { title, description } = searchCopy(path, query, exam);
-  const market = searchMarkets[exam.locale as Locale];
+  const market = path === irelandSpsvPath ? { openGraph: 'en_IE', alternateOpenGraph: [] } : searchMarkets[exam.locale as Locale];
   const input = parseQuery(query, path.endsWith('/test'));
   return {
     title: { absolute: title }, description,
@@ -150,7 +153,7 @@ export function pageStructuredData(path: string, query: URLSearchParams, exam: L
     '@graph': [website, {
       '@type': isHome ? 'CollectionPage' : 'WebPage', '@id': url + '#webpage', url,
       name: copy.title, description: copy.description,
-      inLanguage: locale === 'ko' ? 'ko-KR' : ['en-US', 'en-CA'],
+      inLanguage: path === irelandSpsvPath ? 'en-IE' : locale === 'ko' ? 'ko-KR' : ['en-US', 'en-CA'],
       isPartOf: { '@id': website['@id'] },
       ...(authored ? { mainEntity: {
         '@type': ['CreativeWork', 'LearningResource'], name: `${examName(exam)} · ${authored.name}`,

@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "A01",
+    "topic": "Licensing",
+    "prompt": "Róisín has applied for both a driver licence and a vehicle licence. Who decides on the driver licence?",
+    "choices": [
+      "The National Transport Authority",
+      "The test centre",
+      "An Garda Síochána",
+      "The vehicle insurer"
+    ],
+    "answer": 2,
+    "explanation": "Gardaí issue the driver licence with NTA support.",
+    "explanations": [
+      "NTA issues the separate vehicle licence.",
+      "The centre administers the entry test, not the licence.",
+      "Gardaí issue the driver licence with NTA support.",
+      "Insurance does not authorise someone to drive an SPSV."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=19",
+    "sourceSection": "Edition 8.1, §1.3 Licensing vehicles, drivers and dispatch operators (p. 19)"
+  },
+  {
+    "id": "A02",
+    "topic": "Licensing",
+    "prompt": "Marek has a valid SPSV driver licence. Can he use his unlicensed private car for a paid airport trip?",
+    "choices": [
+      "Yes, if he does not use a taximeter.",
+      "Yes, if he issues a receipt.",
+      "Yes, if he accepts only advance bookings.",
+      "No, the car needs its own SPSV vehicle licence."
+    ],
+    "answer": 3,
+    "explanation": "The driver's credential does not license the car.",
+    "explanations": [
+      "Leaving the meter off does not license the car.",
+      "A receipt does not replace a vehicle licence.",
+      "An advance booking does not change the vehicle requirement.",
+      "The driver's credential does not license the car."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=20",
+    "sourceSection": "Edition 8.1, §1.3 SPSV licences (p. 20)"
+  },
+  {
+    "id": "A03",
+    "topic": "Licensing",
+    "prompt": "Aoife wants to convert her standard taxi into a wheelchair-accessible taxi. Which licensing step should she take?",
+    "choices": [
+      "Ask her dispatcher to change her profile to wheelchair-accessible.",
+      "Apply to NTA to exchange the vehicle licence category.",
+      "Keep the same category and add the accessibility emblem.",
+      "Replace her personal driver display card."
+    ],
+    "answer": 1,
+    "explanation": "An eligible conversion goes through the NTA vehicle licence exchange process.",
+    "explanations": [
+      "The dispatch profile does not control the licence.",
+      "An eligible conversion goes through the NTA vehicle licence exchange process.",
+      "Fitting an emblem does not change a licence category.",
+      "The driver's card does not reclassify the vehicle."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=78",
+    "sourceSection": "Edition 8.1, §4.7 Changing to another licence category (p. 78)"
+  },
+  {
+    "id": "A04",
+    "topic": "Licensing",
+    "prompt": "A first-time standard applicant passes the entry test. What training is still needed before putting in the licence application?",
+    "choices": [
+      "Complete the Safeguarding and Disability Awareness course.",
+      "Repeat the test using a wheelchair-accessible vehicle.",
+      "Pass a second Area Knowledge module for the same county.",
+      "Take an NCT exam as the driver."
+    ],
+    "answer": 0,
+    "explanation": "The required safeguarding and awareness course is separate from the entry test.",
+    "explanations": [
+      "The required safeguarding and awareness course is separate from the entry test.",
+      "Wheelchair access does not require a duplicate entry test.",
+      "The same county module does not need to be passed twice.",
+      "An NCT tests a vehicle, not an applicant."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=29",
+    "sourceSection": "Edition 8.1, §2.2 Requirements to get an SPSV driver licence (p. 29)"
+  },
+  {
+    "id": "A05",
+    "topic": "Licensing",
+    "prompt": "During a shift, a passenger cannot see the driver's identification. Where should the driver display card be?",
+    "choices": [
+      "On the rear window, beside the vehicle licence disc.",
+      "On the dashboard, clearly visible.",
+      "In the driver's wallet, with the small smart card.",
+      "In the glovebox, beside the insurance details."
+    ],
+    "answer": 1,
+    "explanation": "The large driver display card belongs on the dashboard while working.",
+    "explanations": [
+      "The licence discs identify the vehicle, not the driver.",
+      "The large driver display card belongs on the dashboard while working.",
+      "Carrying the smart card is separate from displaying the large card.",
+      "Storing the card out of sight is not displaying it."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=34",
+    "sourceSection": "Edition 8.1, §2.3 Driver display cards (p. 34)"
+  },
+  {
+    "id": "A06",
+    "topic": "Licensing",
+    "prompt": "An operator had tax clearance when they first got their licence. What should they do for the rest of the licence period?",
+    "choices": [
+      "Check again only after changing the car.",
+      "Wait until the licence expires to check their tax status.",
+      "Leave tax clearance to anyone who rents the vehicle.",
+      "Keep their tax affairs in order throughout the period."
+    ],
+    "answer": 3,
+    "explanation": "Tax clearance must be maintained, not just shown at application.",
+    "explanations": [
+      "A vehicle change is not what triggers the ongoing requirement.",
+      "Waiting until expiration can leave them without clearance while licensed.",
+      "The operator's obligation does not pass to a renter.",
+      "Tax clearance must be maintained, not just shown at application."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=23",
+    "sourceSection": "Edition 8.1, §1.5 Getting an SPSV on the road (p. 23)"
+  },
+  {
+    "id": "A07",
+    "topic": "Vehicle suitability",
+    "prompt": "A car has passed its NCT. What is still needed to show that it is fit to be licensed for SPSV service?",
+    "choices": [
+      "Use the NCT as proof of the vehicle's SPSV suitability.",
+      "Ask the insurer to certify it as a taxi.",
+      "Pass the separate SPSV suitability inspection.",
+      "Pass the entry test in that car."
+    ],
+    "answer": 2,
+    "explanation": "Roadworthiness and SPSV suitability are different checks.",
+    "explanations": [
+      "The NCT alone does not check every SPSV requirement.",
+      "Insuring the car is not the same as passing the suitability inspection.",
+      "Roadworthiness and SPSV suitability are different checks.",
+      "The entry test assesses the candidate, not the car."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=45",
+    "sourceSection": "Edition 8.1, §3.2 Roadworthiness and §3.3 SPSV suitability (pp. 45–46)"
+  },
+  {
+    "id": "A08",
+    "topic": "Vehicle suitability",
+    "prompt": "A buyer plans to use a crew-cab pickup for fares because it has rear seats. What is the problem?",
+    "choices": [
+      "An SPSV must be designed primarily to carry passengers, not goods.",
+      "The pickup can serve passengers if booked rather than hailed.",
+      "Converting card payments to cash would make it suitable.",
+      "A pickup can be used only for short journeys."
+    ],
+    "answer": 0,
+    "explanation": "Having extra seats does not make a goods-oriented vehicle suitable.",
+    "explanations": [
+      "Having extra seats does not make a goods-oriented vehicle suitable.",
+      "A booking does not waive suitability rules.",
+      "Payment method is unrelated to vehicle suitability.",
+      "Trip length does not change the vehicle's design."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=46",
+    "sourceSection": "Edition 8.1, §3.3 General requirements (p. 46)"
+  },
+  {
+    "id": "A09",
+    "topic": "Vehicle suitability",
+    "prompt": "Before a shift, a driver notices bottles and tools rolling around in the boot. What should the driver do?",
+    "choices": [
+      "Put passengers' bags on top to hold the items down.",
+      "Remove or secure loose items and leave a clean storage area for bags.",
+      "Move the loose items to the rear footwell.",
+      "Leave them in the boot if it still closes."
+    ],
+    "answer": 1,
+    "explanation": "The luggage space must be clean and free of unsecured items.",
+    "explanations": [
+      "Passenger bags should not be relied on to restrain other items.",
+      "The luggage space must be clean and free of unsecured items.",
+      "Moving loose items into the passenger area does not secure them.",
+      "A closed boot is not a substitute for securing its contents."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=48",
+    "sourceSection": "Edition 8.1, §3.3 Luggage area (p. 48)"
+  },
+  {
+    "id": "A10",
+    "topic": "Accessible service",
+    "prompt": "A dealer says their converted vehicle is wheelchair-accessible. What is the better evidence that the conversion meets SPSV standards?",
+    "choices": [
+      "The dealer's description in the advertisement.",
+      "The driver's display card.",
+      "Certification by a qualified Technical Assessor.",
+      "A photo showing someone using the ramp."
+    ],
+    "answer": 2,
+    "explanation": "A qualified assessor verifies the relevant vehicle and conversion standards.",
+    "explanations": [
+      "An advertisement is a claim, not an assessment.",
+      "A driver card does not certify the vehicle.",
+      "A qualified assessor verifies the relevant vehicle and conversion standards.",
+      "A photo cannot establish technical compliance."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=50",
+    "sourceSection": "Edition 8.1, §3.4 Wheelchair accessible vehicles; qualification and approval (p. 50)"
+  },
+  {
+    "id": "A11",
+    "topic": "Licensing",
+    "prompt": "A licensed operator offers to sell a car together with its SPSV vehicle licence. What should a buyer know?",
+    "choices": [
+      "The licence transfers if the car keeps the same registration number.",
+      "The licence transfers if NTA receives the sale receipt.",
+      "The licence transfers if the buyer already has a driver licence.",
+      "Buying the car does not buy the licence."
+    ],
+    "answer": 3,
+    "explanation": "A vehicle licence cannot be sold; inheritance is a separate restricted process.",
+    "explanations": [
+      "Keeping the registration number does not transfer the licence.",
+      "A sale receipt does not make a non-transferable licence transferable.",
+      "A driver licence does not transfer a vehicle licence.",
+      "A vehicle licence cannot be sold; inheritance is a separate restricted process."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=57",
+    "sourceSection": "Edition 8.1, §4.1 About the SPSV vehicle licence (p. 57)"
+  },
+  {
+    "id": "A12",
+    "topic": "Licensing",
+    "prompt": "NTA sends a conditional offer for a vehicle licence. What should the applicant treat it as?",
+    "choices": [
+      "A step towards licensing, not permission to carry paying passengers.",
+      "Permission to use a temporary taxi rank only.",
+      "A full licence until the first renewal date.",
+      "A driver licence for the named applicant."
+    ],
+    "answer": 0,
+    "explanation": "The offer is provisional; the remaining licensing checks must be completed.",
+    "explanations": [
+      "The offer is provisional; the remaining licensing checks must be completed.",
+      "No right to work at a rank follows from a conditional vehicle offer.",
+      "A conditional offer is not an issued licence.",
+      "Driver licensing is a separate process."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=60",
+    "sourceSection": "Edition 8.1, §4.2 Applying for a vehicle licence; Conditional offer (p. 60)"
+  },
+  {
+    "id": "A13",
+    "topic": "Vehicle suitability",
+    "prompt": "The driver sees four passenger belts, but the disc appears to allow fewer passengers. Which number sets the licensed limit?",
+    "choices": [
+      "The number of belts the passengers find.",
+      "The driver's own estimate for the group.",
+      "The capacity shown on the vehicle licence disc.",
+      "The number entered in the booking app."
+    ],
+    "answer": 2,
+    "explanation": "The discs state the approved passenger capacity for that vehicle.",
+    "explanations": [
+      "Belts do not override a lower licensed limit.",
+      "A driver's estimate cannot change the vehicle licence.",
+      "The discs state the approved passenger capacity for that vehicle.",
+      "A booking app does not determine legal capacity."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=82",
+    "sourceSection": "Edition 8.1, §5.1 Tamper-proof licence discs (p. 82)"
+  },
+  {
+    "id": "A14",
+    "topic": "Operations",
+    "prompt": "A licensed driver takes over a rented vehicle for the afternoon. Which check belongs to the driver?",
+    "choices": [
+      "Confirm that the vehicle licence is valid and its insurance covers SPSV use.",
+      "Check only the vehicle licence and leave the insurance unchecked.",
+      "Use the vehicle first and check its status at the end of the shift.",
+      "Assume the rental paperwork replaces the vehicle licence."
+    ],
+    "answer": 0,
+    "explanation": "A driver using someone else's vehicle must check both licensing and insurance.",
+    "explanations": [
+      "A driver using someone else's vehicle must check both licensing and insurance.",
+      "Valid licensing does not prove appropriate insurance.",
+      "The checks belong before taking paying passengers.",
+      "A rental deal is not a vehicle authorisation."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=86",
+    "sourceSection": "Edition 8.1, §5.2 Operating an SPSV owned by another person (p. 86)"
+  },
+  {
+    "id": "A15",
+    "topic": "Operations",
+    "prompt": "Two drivers use the same taxi on alternating shifts. Who should update NTA when the evening driver takes over?",
+    "choices": [
+      "Nobody, because the registration has not changed.",
+      "Only the owner, at the next vehicle renewal.",
+      "Only the morning driver, on their next shift.",
+      "The evening driver, before they start driving for the shift."
+    ],
+    "answer": 3,
+    "explanation": "The evening driver must make sure the driver-to-vehicle link is current before operating the taxi.",
+    "explanations": [
+      "An unchanged registration does not identify the current driver.",
+      "A renewal does not record each handover.",
+      "The new operator must make sure the link is updated for their shift.",
+      "The evening driver must make sure the driver-to-vehicle link is current before operating the taxi."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=86",
+    "sourceSection": "Edition 8.1, §5.3 Maintaining operational data (pp. 86–87)"
+  },
+  {
+    "id": "A16",
+    "topic": "Operations",
+    "prompt": "At a rank, the passenger walks past the first taxi and chooses the third. What should the first driver do?",
+    "choices": [
+      "Tell them they must take the first taxi.",
+      "Respect the passenger's choice.",
+      "Ask the chosen driver to send them back.",
+      "Charge a booking fee to change the taxi order."
+    ],
+    "answer": 1,
+    "explanation": "The customer can choose among taxis at the rank.",
+    "explanations": [
+      "Queue order does not bind the customer.",
+      "The customer can choose among taxis at the rank.",
+      "The third driver does not have to refer them back.",
+      "Choosing a taxi already at the rank is not a booking."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=91",
+    "sourceSection": "Edition 8.1, §5.6 Using taxi ranks (p. 91)"
+  },
+  {
+    "id": "A17",
+    "topic": "Operations",
+    "prompt": "A taxi driver has finished work and is driving home. May they use a bus lane just because the car is licensed as a taxi?",
+    "choices": [
+      "Yes, if the taxi has no passengers.",
+      "No, not while making a private journey off duty.",
+      "Yes, if the journey home is short.",
+      "Yes, as long as the roof sign is fitted."
+    ],
+    "answer": 1,
+    "explanation": "Taxi bus-lane rules apply when operating the SPSV, not to an off-duty trip.",
+    "explanations": [
+      "An empty vehicle can be off duty; passenger count is not the test.",
+      "Taxi bus-lane rules apply when operating the SPSV, not to an off-duty trip.",
+      "Journey length does not create an exemption.",
+      "Fitting a sign does not turn a private trip into SPSV work."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=92",
+    "sourceSection": "Edition 8.1, §5.7 Using bus lanes (p. 92)"
+  },
+  {
+    "id": "A18",
+    "topic": "Payments and fares",
+    "prompt": "The taxi’s payment terminal will not turn on. What should the driver do before taking another fare?",
+    "choices": [
+      "Continue and waive the fare on short journeys.",
+      "Accept only cash and tell customers before they get in.",
+      "Go out of service until the terminal works.",
+      "Continue if the passenger books through a dispatcher."
+    ],
+    "answer": 2,
+    "explanation": "An operational cashless facility is required for taxi service.",
+    "explanations": [
+      "Trip length and pricing do not waive the requirement.",
+      "A notice does not waive the requirement.",
+      "An operational cashless facility is required for taxi service.",
+      "A dispatcher booking does not fix the lack of a working facility."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=93",
+    "sourceSection": "Edition 8.1, §5.9 Using your cashless payment facility (p. 93)"
+  },
+  {
+    "id": "A19",
+    "topic": "Operations",
+    "prompt": "A group would exceed the taxi's licensed passenger capacity. They offer to pay extra. What may the driver do?",
+    "choices": [
+      "Decline the journey as proposed.",
+      "Take them because an agreed fare changes the limit.",
+      "Take them if one person shares a seat.",
+      "Take them if the journey is within the licensed county."
+    ],
+    "answer": 0,
+    "explanation": "The licensed capacity is a valid basis to refuse the group as proposed.",
+    "explanations": [
+      "The licensed capacity is a valid basis to refuse the group as proposed.",
+      "An agreed payment cannot increase capacity.",
+      "Sharing a seat does not create a licensed place.",
+      "The county does not change the number of passengers permitted."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=95",
+    "sourceSection": "Edition 8.1, §5.10 Refusing a passenger (p. 95)"
+  },
+  {
+    "id": "A20",
+    "topic": "Operations",
+    "prompt": "A driver wants fewer breakdowns on shift. Which routine best follows the NTA manual?",
+    "choices": [
+      "Inspect the car only after a customer complains.",
+      "Replace planned servicing with frequent car washes.",
+      "Wait for the next NCT before looking at tyres and lights.",
+      "Follow the maintenance schedule and check key items regularly."
+    ],
+    "answer": 3,
+    "explanation": "Regular checks and scheduled servicing help catch defects before journeys.",
+    "explanations": [
+      "A defect can arise before a customer reports it.",
+      "Cleaning does not replace mechanical upkeep.",
+      "An NCT does not replace ongoing maintenance.",
+      "Regular checks and scheduled servicing help catch defects before journeys."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=96",
+    "sourceSection": "Edition 8.1, §5.11 Keeping your vehicle in good condition (p. 96)"
+  },
+  {
+    "id": "A21",
+    "topic": "Navigation",
+    "prompt": "A burst water main has closed streets on the shortest route, but the sat nav still sends taxis that way. What’s the best response?",
+    "choices": [
+      "Cancel rather than check an alternative route.",
+      "Follow the sat nav because it shows the shortest mileage.",
+      "Keep the original route and see whether the closure has been lifted at each barrier.",
+      "Use a legal alternative and explain the change to the passenger."
+    ],
+    "answer": 3,
+    "explanation": "Known road closures can make the nominally shortest route unusable.",
+    "explanations": [
+      "A legal alternative may allow the trip to proceed.",
+      "Navigation directions can lag behind real conditions.",
+      "Approaching closures on purpose does not find a practical route more efficiently.",
+      "Known road closures can make the nominally shortest route unusable."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=106",
+    "sourceSection": "Edition 8.1, §6.1 The importance of route planning (pp. 106–108)"
+  },
+  {
+    "id": "A22",
+    "topic": "Navigation",
+    "prompt": "A street index lists a destination at F7. How is that reference most useful?",
+    "choices": [
+      "Look for the seventh street beginning with F.",
+      "Use F7 as the estimated fare code.",
+      "Find the square where column F and row 7 meet.",
+      "Look seven kilometres from the street named F."
+    ],
+    "answer": 2,
+    "explanation": "An indexed letter and number locate one square on the map.",
+    "explanations": [
+      "The reference is a position, not a ranking of street names.",
+      "Map references do not give fares.",
+      "An indexed letter and number locate one square on the map.",
+      "The number is a row, not a distance."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=111",
+    "sourceSection": "Edition 8.1, §6.3 Grid references and indexes (p. 111)"
+  },
+  {
+    "id": "A23",
+    "topic": "Navigation",
+    "prompt": "A driver needs to re-enter an address while the taxi is moving. What is the right action?",
+    "choices": [
+      "Hold the phone lower so it does not block the windscreen.",
+      "Park safely and legally before changing it.",
+      "Use the phone while coasting to the next junction.",
+      "Keep driving and type when traffic is light."
+    ],
+    "answer": 1,
+    "explanation": "Stop in a safe location before interacting with navigation controls.",
+    "explanations": [
+      "Holding a phone lower still diverts attention from the road.",
+      "Stop in a safe location before interacting with navigation controls.",
+      "A moving taxi still requires full attention.",
+      "Light traffic does not make typing while driving safe."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=116",
+    "sourceSection": "Edition 8.1, §6.4 How to use your GPS; During the journey (p. 116)"
+  },
+  {
+    "id": "A24",
+    "topic": "Payments and fares",
+    "prompt": "A taxi driver agrees to take a customer at a rank. The customer needs help loading bags. When may the meter be started?",
+    "choices": [
+      "Once the driver agrees to the unbooked hire.",
+      "Only when the taxi has left the rank.",
+      "Only after the vehicle begins to move.",
+      "Before the customer asks for a ride."
+    ],
+    "answer": 0,
+    "explanation": "An unbooked hire can begin when the driver accepts it, including before loading bags.",
+    "explanations": [
+      "An unbooked hire can begin when the driver accepts it, including before loading bags.",
+      "Leaving the rank does not determine the start of an accepted unbooked hire.",
+      "The meter need not wait for the vehicle to move.",
+      "Without a hire there is no journey to meter."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=119",
+    "sourceSection": "Edition 8.1, §7.1 Taxi fares; Ad hoc trip (p. 119)"
+  },
+  {
+    "id": "A25",
+    "topic": "Payments and fares",
+    "prompt": "A customer hails an available taxi from the street. Can a pre-booking charge be added?",
+    "choices": [
+      "Yes, if the trip is long enough.",
+      "No, a street hail is not a pre-booked hire.",
+      "Yes, if the passenger pays by card.",
+      "Yes, if the driver tells the passenger first."
+    ],
+    "answer": 1,
+    "explanation": "The extra is for qualifying advance bookings, not street hires.",
+    "explanations": [
+      "Distance does not convert a hail into a booking.",
+      "The extra is for qualifying advance bookings, not street hires.",
+      "Payment method does not change how the ride was hired.",
+      "Explaining a charge does not make it chargeable."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=123",
+    "sourceSection": "Edition 8.1, §7.1 Taxi fares; Booking fees (p. 123)"
+  },
+  {
+    "id": "A26",
+    "topic": "Payments and fares",
+    "prompt": "A passenger chooses a route with a toll after discussing the alternatives. How should the taxi driver handle the toll?",
+    "choices": [
+      "Include the toll without showing it on the receipt.",
+      "Treat the toll as a taxi booking fee.",
+      "Charge a flat toll supplement instead of the applicable toll.",
+      "Add the applicable toll if charging it and show it on the receipt."
+    ],
+    "answer": 3,
+    "explanation": "If the applicable toll is charged, it must appear on the taximeter receipt.",
+    "explanations": [
+      "An extra toll charge must be shown on the receipt.",
+      "A road toll and booking fee are different items.",
+      "A made-up supplement is not the actual applicable toll.",
+      "If the applicable toll is charged, it must appear on the taximeter receipt."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=123",
+    "sourceSection": "Edition 8.1, §7.1 Taxi fares; Road tolls (pp. 123–124)"
+  },
+  {
+    "id": "A27",
+    "topic": "Payments and fares",
+    "prompt": "A passenger takes a taxi, pays with a card, then asks for their receipt. Which one should be offered?",
+    "choices": [
+      "A text message with the driver's phone number instead.",
+      "A handwritten note for the total only.",
+      "The printed receipt from the taximeter.",
+      "The card terminal slip instead of the meter receipt."
+    ],
+    "answer": 2,
+    "explanation": "The taxi’s meter-generated receipt is the required fare record.",
+    "explanations": [
+      "Contact details do not provide a fare receipt.",
+      "A handwritten receipt does not replace the one from a taxi meter.",
+      "The taxi’s meter-generated receipt is the required fare record.",
+      "A payment confirmation is different from the required meter receipt."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=125",
+    "sourceSection": "Edition 8.1, §7.1 Taxi fares; Receipts (p. 125)"
+  },
+  {
+    "id": "A28",
+    "topic": "Payments and fares",
+    "prompt": "A driver agrees to charge less than the meter would show for a taxi trip. What must still happen?",
+    "choices": [
+      "Use the meter throughout the trip and offer its printed receipt.",
+      "Turn off the meter and give a handwritten receipt.",
+      "Start the meter only if the estimated charge changes.",
+      "Skip the meter if the passenger has the offer in writing."
+    ],
+    "answer": 0,
+    "explanation": "Taxi meter and receipt rules still apply when the driver offers a lower fare.",
+    "explanations": [
+      "Taxi meter and receipt rules still apply when the driver offers a lower fare.",
+      "A handwritten receipt does not replace the required printed one.",
+      "A change in price is not what triggers use of the meter.",
+      "A written quote does not waive meter use."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=125",
+    "sourceSection": "Edition 8.1, §7.1 Taxi fares; Receipts (p. 125)"
+  },
+  {
+    "id": "A29",
+    "topic": "Bookings and records",
+    "prompt": "A private customer with no payment account books an ordinary hackney trip. When should they agree on the fare?",
+    "choices": [
+      "When the taxi meter shows its first amount.",
+      "After the driver issues a receipt.",
+      "Before the journey starts.",
+      "Only once they arrive at the destination."
+    ],
+    "answer": 2,
+    "explanation": "A pre-booked hackney fare is agreed before setting off.",
+    "explanations": [
+      "The taxi metering approach does not establish a hackney fare.",
+      "A receipt records the transaction; it does not set the fare.",
+      "A pre-booked hackney fare is agreed before setting off.",
+      "Waiting until arrival leaves the fare unagreed when it should already be set."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=126",
+    "sourceSection": "Edition 8.1, §7.2 Hackney and limousine fares (p. 126)"
+  },
+  {
+    "id": "A30",
+    "topic": "Bookings and records",
+    "prompt": "A hackney driver has a contact name, phone number and agreed fare in a regular booking record. What else should be included?",
+    "choices": [
+      "The driver's expected fare for their next trip.",
+      "The planned collection and drop-off points.",
+      "The passenger's occupation and employer.",
+      "A photo of the customer's ID."
+    ],
+    "answer": 1,
+    "explanation": "Pickup and destination are required booking details.",
+    "explanations": [
+      "A different ride's forecast is unrelated.",
+      "Pickup and destination are required booking details.",
+      "The customer's job is not a booking detail required here.",
+      "The manual does not make a photo ID part of this booking document."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=126",
+    "sourceSection": "Edition 8.1, §7.2 Hackney and limousine fares; Booking documents (p. 126)"
+  },
+  {
+    "id": "A31",
+    "topic": "Bookings and records",
+    "prompt": "A limousine operator is preparing routine trip records for a possible NTA check. Which set belongs in the records?",
+    "choices": [
+      "Completed trips, fares charged and receipts given.",
+      "The driver’s schedule without actual fares.",
+      "Quotes for trips that never happened, instead of completed jobs.",
+      "Customer names with no link to a trip or charge."
+    ],
+    "answer": 0,
+    "explanation": "Records connect the journey, the amount charged and the receipt issued.",
+    "explanations": [
+      "Records connect the journey, the amount charged and the receipt issued.",
+      "A schedule alone does not show what was actually charged.",
+      "Quotes do not replace documentation of completed work.",
+      "Names alone cannot show the trip or transaction."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=126",
+    "sourceSection": "Edition 8.1, §7.2 Hackney and limousine fares; Driver records (pp. 126–127)"
+  },
+  {
+    "id": "A32",
+    "topic": "Customer service",
+    "prompt": "At a taxi rank, a polite customer asks to travel only a few streets. The taxi has room and is available. What should the driver do?",
+    "choices": [
+      "Make the passenger reserve by phone first.",
+      "Require the passenger to choose a longer destination.",
+      "Decline because a short taxi ride is optional.",
+      "Take the passenger if there is no proper reason to decline."
+    ],
+    "answer": 3,
+    "explanation": "The short distance alone is not a reasonable basis for refusal.",
+    "explanations": [
+      "A taxi at a rank can take a hire without a call.",
+      "A driver cannot require a longer route just to avoid a short trip.",
+      "The short trip is subject to the normal service obligation.",
+      "The short distance alone is not a reasonable basis for refusal."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=130",
+    "sourceSection": "Edition 8.1, §8.3 Unreasonable refusal of service (p. 130)"
+  },
+  {
+    "id": "A33",
+    "topic": "Customer service",
+    "prompt": "A customer asks for pickup after an event but mentions a large mobility aid. What should the driver check before confirming?",
+    "choices": [
+      "Whether the vehicle can meet the accessibility and space needs.",
+      "Whether the customer will accept any vehicle if it arrives early.",
+      "Whether the event usually draws enough passengers for a return fare.",
+      "Whether the customer can request a different driver upon arrival."
+    ],
+    "answer": 0,
+    "explanation": "Discuss equipment and access requirements before committing the wrong vehicle.",
+    "explanations": [
+      "Discuss equipment and access requirements before committing the wrong vehicle.",
+      "Arriving early does not compensate for an unsuitable vehicle.",
+      "Another potential fare does not answer the accessibility question.",
+      "Waiting until pickup risks leaving the customer without suitable transport."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=133",
+    "sourceSection": "Edition 8.1, §8.4 Aspects of good customer service; Advance bookings (p. 133)"
+  },
+  {
+    "id": "A34",
+    "topic": "Customer service",
+    "prompt": "A driver has two appointments at busy venues. What helps prevent delays for the second customer?",
+    "choices": [
+      "Set both pickup times to match the fastest possible journey.",
+      "Ignore meeting point details until reaching the second venue.",
+      "Allow realistic time between the two bookings.",
+      "Promise an exact arrival time without allowing for traffic."
+    ],
+    "answer": 2,
+    "explanation": "Planning a buffer helps account for pickups, travel and delays.",
+    "explanations": [
+      "Best-case travel time leaves no margin.",
+      "An unclear meeting point can compound delays.",
+      "Planning a buffer helps account for pickups, travel and delays.",
+      "Traffic makes an unsupported exact promise unreliable."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=133",
+    "sourceSection": "Edition 8.1, §8.4 Aspects of good customer service; Advance bookings (p. 133)"
+  },
+  {
+    "id": "A35",
+    "topic": "Customer service",
+    "prompt": "A taxi rider with bags reaches their destination. What should the driver do once the journey ends?",
+    "choices": [
+      "Tell the customer to unload their bags before stopping the meter.",
+      "Keep the meter on to cover time spent handing out a business card.",
+      "Keep the meter running until the driver can accept another fare.",
+      "Stop the meter and offer reasonable help with the bags."
+    ],
+    "answer": 3,
+    "explanation": "The completed journey should stop accruing fares, and the driver should offer help.",
+    "explanations": [
+      "Helping after arrival does not justify delaying the meter stop.",
+      "Marketing to the rider is not part of the fare.",
+      "The next hire is unrelated to the completed one.",
+      "The completed journey should stop accruing fares, and the driver should offer help."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=137",
+    "sourceSection": "Edition 8.1, §8.4 Assisting the customer (p. 137)"
+  },
+  {
+    "id": "A36",
+    "topic": "Accessible service",
+    "prompt": "At pickup, a customer using a wheelchair pauses by the vehicle. What should the driver do first?",
+    "choices": [
+      "Assume the customer wants no help and drive off.",
+      "Ask whether the customer wants help and how to assist.",
+      "Move the wheelchair without asking to save time.",
+      "Ask a bystander to move the chair without consulting the customer."
+    ],
+    "answer": 1,
+    "explanation": "The customer can decide whether and how to accept help.",
+    "explanations": [
+      "An offer of help is better than assuming either way.",
+      "The customer can decide whether and how to accept help.",
+      "Moving a chair without consent may be unsafe or unwelcome.",
+      "A bystander does not substitute for the customer's instructions."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=139",
+    "sourceSection": "Edition 8.1, §8.5 How to give safe and appropriate help (p. 139)"
+  },
+  {
+    "id": "A37",
+    "topic": "Accessible service",
+    "prompt": "A customer arrives with a guide dog and asks whether there is an extra fare for the dog. What should the driver say?",
+    "choices": [
+      "There is a surcharge if the dog takes up footwell space.",
+      "The dog can travel free only when a second adult pays.",
+      "The customer needs to buy a separate pet booking.",
+      "There is no extra charge for the guide dog."
+    ],
+    "answer": 3,
+    "explanation": "Guide and assistance dogs travel without an additional charge.",
+    "explanations": [
+      "Space occupied by a guide dog is not a surcharge basis.",
+      "A guide dog's access does not depend on another passenger.",
+      "A guide dog is not treated as an optional pet booking.",
+      "Guide and assistance dogs travel without an additional charge."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=140",
+    "sourceSection": "Edition 8.1, §8.5 Guide dogs and assistance dogs (p. 140)"
+  },
+  {
+    "id": "A38",
+    "topic": "Accessible service",
+    "prompt": "A customer says they lip-read. How should the driver confirm the drop-off point?",
+    "choices": [
+      "Face the customer and speak clearly.",
+      "Turn away but repeat the address more loudly.",
+      "Skip confirmation and rely on guessing from the booking initials.",
+      "Speak to the windscreen so the mirror reflects some movement."
+    ],
+    "answer": 0,
+    "explanation": "Facing the passenger lets them see the driver's lips, and clear speech helps.",
+    "explanations": [
+      "Facing the passenger lets them see the driver's lips, and clear speech helps.",
+      "Volume alone does not help someone see the driver's mouth.",
+      "Checking the destination is better than guessing.",
+      "An indirect view can make lip-reading harder."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=142",
+    "sourceSection": "Edition 8.1, §8.5 How to assist customers who are deaf or hard of hearing (p. 142)"
+  },
+  {
+    "id": "A39",
+    "topic": "Accessible service",
+    "prompt": "A customer asks for help getting cash out of their wallet to pay. What should the driver do?",
+    "choices": [
+      "Remove more than the fare and settle the change later.",
+      "Ask permission first and explain the steps in the customer's view.",
+      "Take the wallet out of the customer's sight for privacy.",
+      "Decide whether help is needed based on the person's appearance."
+    ],
+    "answer": 1,
+    "explanation": "Permission and transparency let the customer stay in control of their money.",
+    "explanations": [
+      "Taking extra is not part of the help requested.",
+      "Permission and transparency let the customer stay in control of their money.",
+      "Keeping the wallet out of view removes that transparency.",
+      "The customer determines what assistance they want."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=141",
+    "sourceSection": "Edition 8.1, §8.5 Recommendations from the National Disability Authority (p. 141)"
+  },
+  {
+    "id": "A40",
+    "topic": "Customer service",
+    "prompt": "A rider still disputes the fare after a calm explanation. They ask where to complain. What response helps them?",
+    "choices": [
+      "Tell them to contact their bank without giving any identifying details.",
+      "Refer them to the motor insurer because it intercepts fare complaints.",
+      "Explain the NTA complaint route and share the driver and vehicle licence numbers.",
+      "Tell them only the dispatcher can open a complaint."
+    ],
+    "answer": 2,
+    "explanation": "NTA can handle the service complaint and identifying details help it investigate.",
+    "explanations": [
+      "A bank is not a substitute for the NTA route.",
+      "Vehicle insurers do not handle NTA fare complaints.",
+      "NTA can handle the service complaint and identifying details help it investigate.",
+      "A dispatcher is not the sole route to raise a complaint."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=153",
+    "sourceSection": "Edition 8.1, §8.8 Dealing with difficult customers; Share the problem (p. 153)"
+  },
+  {
+    "id": "A41",
+    "topic": "Customer service",
+    "prompt": "A driver outside Dublin finds a pouch after a shift and cannot get it back to its owner. Where should it go?",
+    "choices": [
+      "The vehicle insurer's office.",
+      "The business office for indefinite storage.",
+      "The local Garda station.",
+      "The next business at the taxi rank."
+    ],
+    "answer": 2,
+    "explanation": "Gardaí handle found items that cannot be returned directly.",
+    "explanations": [
+      "Vehicle insurance does not handle a passenger's unclaimed item.",
+      "Keeping the item indefinitely does not follow the lost-property procedure.",
+      "Gardaí handle found items that cannot be returned directly.",
+      "A random nearby business is not the designated route."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=153",
+    "sourceSection": "Edition 8.1, §8.9 Lost property (p. 153)"
+  },
+  {
+    "id": "A42",
+    "topic": "Business and records",
+    "prompt": "An operator uses a vehicle whose licence renews annually. Which costs should they budget for each year rather than as one-off setup costs?",
+    "choices": [
+      "The initial licence fee and first-time taximeter purchase.",
+      "The original entry test and the original vehicle purchase.",
+      "The first purchase of a roof sign and the initial suitability inspection.",
+      "Vehicle insurance and the annual licence renewal assessment."
+    ],
+    "answer": 3,
+    "explanation": "Insurance and annual assessment recur after entering the industry.",
+    "explanations": [
+      "These purchases or fees initially get the taxi on the road.",
+      "Buying the car and first sitting the entry test belong to starting up.",
+      "A first roof sign and initial inspection are setup examples.",
+      "Insurance and annual assessment recur after entering the industry."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=162",
+    "sourceSection": "Edition 8.1, §9.3 Creating a business plan; yearly costs (p. 162)"
+  },
+  {
+    "id": "A43",
+    "topic": "Business and records",
+    "prompt": "A newly self-employed driver wants a simple way to see how much money is left after fuel. Which habit helps?",
+    "choices": [
+      "Track the meter total and ignore what was spent.",
+      "Track both fares and expenses every day.",
+      "Keep one average fare and discard the real figures.",
+      "Record fuel only on months with no profits."
+    ],
+    "answer": 1,
+    "explanation": "Regular income and expense entries show the difference between takings and costs.",
+    "explanations": [
+      "Revenue by itself is not profit.",
+      "Regular income and expense entries show the difference between takings and costs.",
+      "An average does not show what actually came in or went out.",
+      "Costs need recording whether the month makes a profit or loss."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=165",
+    "sourceSection": "Edition 8.1, §9.4 Keep a diary (p. 165)"
+  },
+  {
+    "id": "A44",
+    "topic": "Business and records",
+    "prompt": "After a service incident, what record would be most useful if Gardaí or NTA ask about it later?",
+    "choices": [
+      "A dated account recorded while the details are fresh.",
+      "The shift’s total fares without a note about the event.",
+      "A public complaint that does not describe what happened.",
+      "An estimate recreated from memory at the time of a hearing."
+    ],
+    "answer": 0,
+    "explanation": "A contemporaneous note is better evidence than a later recollection.",
+    "explanations": [
+      "A contemporaneous note is better evidence than a later recollection.",
+      "The takings do not document an incident.",
+      "An unrelated public post does not establish the facts.",
+      "Waiting makes it easier to forget or mix up facts."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=165",
+    "sourceSection": "Edition 8.1, §9.4 Keep a diary (p. 165)"
+  },
+  {
+    "id": "A45",
+    "topic": "Business and records",
+    "prompt": "A driver has no advertising budget. What can still bring repeat business and referrals?",
+    "choices": [
+      "Ignoring rider feedback and relying only on a new roof sign.",
+      "Professional service that makes passengers comfortable recommending the driver.",
+      "Posting unverified discounts under another operator's name.",
+      "Offering customers fewer details about the service."
+    ],
+    "answer": 1,
+    "explanation": "A good ride can earn recommendations without paying for ads.",
+    "explanations": [
+      "A sign does not replace the actual passenger experience.",
+      "A good ride can earn recommendations without paying for ads.",
+      "Another operator's name is not a basis for truthful promotion.",
+      "Less information does not create trust or genuine recommendations."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=167",
+    "sourceSection": "Edition 8.1, §9.5 Advertising and promotion (p. 167)"
+  },
+  {
+    "id": "A46",
+    "topic": "Safety",
+    "prompt": "Halfway through a late shift, a driver notices their attention fading. What should they do before taking another fare?",
+    "choices": [
+      "Take a safe rest break and resume only if alert.",
+      "Take the shortest possible trip even if still drowsy.",
+      "Book several rides in advance to stay busy.",
+      "Rely on louder music instead of stopping."
+    ],
+    "answer": 0,
+    "explanation": "Rest and sensible scheduling reduce the fatigue risk.",
+    "explanations": [
+      "Rest and sensible scheduling reduce the fatigue risk.",
+      "A short journey still needs an alert driver.",
+      "Extra bookings add work without resolving fatigue.",
+      "Loud music is not a substitute for rest."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=178",
+    "sourceSection": "Edition 8.1, §10.2 Looking after your own safety and that of your customers; Tiredness (p. 178)"
+  },
+  {
+    "id": "A47",
+    "topic": "Safety",
+    "prompt": "At drop-off, a parked delivery van hides approaching cyclists. What should the driver prioritise?",
+    "choices": [
+      "Stop wherever requested and leave the safety check to the passenger.",
+      "Ask the passenger to watch from inside while opening the door into traffic.",
+      "Find a safe place for the passenger to get out.",
+      "Have the passenger open the door quickly before the light changes."
+    ],
+    "answer": 2,
+    "explanation": "Safe drop-off includes checking hazards for passengers and other road users.",
+    "explanations": [
+      "The driver still has a duty to take reasonable safety steps.",
+      "A passenger watching does not make a hazardous exit safe.",
+      "Safe drop-off includes checking hazards for passengers and other road users.",
+      "Saving time does not justify opening a door into a hazard."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=179",
+    "sourceSection": "Edition 8.1, §10.2 Looking after your own safety and that of your customers; Passenger safety (p. 179)"
+  },
+  {
+    "id": "A48",
+    "topic": "Safety",
+    "prompt": "A passenger lights a cigarette while riding in a hackney. How should the driver respond?",
+    "choices": [
+      "Allow smoking if nobody else is in the back seat.",
+      "Allow smoking if a window is open.",
+      "Allow smoking if the trip was pre-booked.",
+      "Ask them to stop; refuse service if they will not comply."
+    ],
+    "answer": 3,
+    "explanation": "The smoking ban applies inside the SPSV, and a refusal to stop can justify refusal of service.",
+    "explanations": [
+      "A single passenger is still covered by the rule.",
+      "An open window does not remove the ban.",
+      "The booking method does not change the ban.",
+      "The smoking ban applies inside the SPSV, and a refusal to stop can justify refusal of service."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=182",
+    "sourceSection": "Edition 8.1, §10.2 Looking after your own safety and that of your customers; Smoking (p. 182)"
+  },
+  {
+    "id": "A49",
+    "topic": "Safety",
+    "prompt": "A long box cannot be secured and would block the driver’s view. What should the driver do?",
+    "choices": [
+      "Decline to carry the box as proposed.",
+      "Put it across the cabin if the customer signs a note.",
+      "Drive slowly and ask the passenger to steady it.",
+      "Carry it if the trip is only a few blocks."
+    ],
+    "answer": 0,
+    "explanation": "An item that cannot be secured and could cause harm should not be carried that way.",
+    "explanations": [
+      "An item that cannot be secured and could cause harm should not be carried that way.",
+      "A passenger note does not remove the safety risk.",
+      "Holding a box does not guarantee a clear view or proper restraint.",
+      "Short trips do not eliminate the hazard."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=193",
+    "sourceSection": "Edition 8.1, §10.5 Handling and transporting luggage and other heavy items (p. 193)"
+  },
+  {
+    "id": "A50",
+    "topic": "Safety",
+    "prompt": "A passenger is injured in a collision. After calling for emergency help, which authority must be informed about the collision?",
+    "choices": [
+      "The authority that runs taxi ranks only.",
+      "An Garda Síochána.",
+      "The insurance company only.",
+      "The dispatcher only."
+    ],
+    "answer": 1,
+    "explanation": "A collision causing injury must be reported to Gardaí.",
+    "explanations": [
+      "Rank management is not the collision reporting authority.",
+      "A collision causing injury must be reported to Gardaí.",
+      "Insurer reporting does not replace a Garda report.",
+      "Telling a dispatcher does not meet the reporting obligation."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=192",
+    "sourceSection": "Edition 8.1, §10.4 What to do in a collision or emergency; Report the collision (p. 192)"
+  },
+  {
+    "id": "A51",
+    "topic": "Licensing",
+    "prompt": "A rural group wants a local area hackney because transport is scarce. What should its application show?",
+    "choices": [
+      "Interest from customers abroad in place of local support.",
+      "A promise to operate in every county.",
+      "An application for a standard taxi licence instead of a local service proposal.",
+      "A proposed service area and evidence of local community support."
+    ],
+    "answer": 3,
+    "explanation": "The proposed area and local support allow NTA to assess the local service.",
+    "explanations": [
+      "The requirement is for support in the proposed area.",
+      "This category is for an approved local area, not nationwide coverage.",
+      "A standard licence application does not document this local proposal.",
+      "The proposed area and local support allow NTA to assess the local service."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=216",
+    "sourceSection": "Edition 8.1, Appendix B: Applying for a local area hackney vehicle licence (p. 216)"
+  },
+  {
+    "id": "A52",
+    "topic": "Licensing",
+    "prompt": "A business will take bookings on behalf of independent taxi drivers. Which licence should it obtain?",
+    "choices": [
+      "A driver display card in the business name.",
+      "A single vehicle licence to cover every participating driver.",
+      "An NTA dispatch operator licence.",
+      "A roadworthiness certificate for the business premises."
+    ],
+    "answer": 2,
+    "explanation": "A service arranging taxi bookings for other operators needs an NTA dispatch operator licence.",
+    "explanations": [
+      "A display card is for a driver and does not authorise a booking business.",
+      "A vehicle licence is not the authorisation to operate a dispatch service.",
+      "A service arranging taxi bookings for other operators needs an NTA dispatch operator licence.",
+      "Roadworthiness checks vehicle condition, not the booking operation."
+    ],
+    "source": "https://www.nationaltransport.ie/taxi/dispatch-operator-licensing/",
+    "sourceSection": "Dispatch operator licensing"
+  },
+  {
+    "id": "A53",
+    "topic": "Bookings and records",
+    "prompt": "NTA asks a dispatcher to produce booking records. What should the dispatcher be able to do?",
+    "choices": [
+      "Give overall booking totals without the records.",
+      "Show records only if a driver already has a complaint.",
+      "Produce records of all bookings, not only disputed trips.",
+      "Provide records only for trips paid in cash."
+    ],
+    "answer": 2,
+    "explanation": "The dispatch service must keep booking records and provide them to NTA on request.",
+    "explanations": [
+      "Totals cannot substitute for the records behind them.",
+      "An NTA request does not depend on a prior complaint.",
+      "The dispatch service must keep booking records and provide them to NTA on request.",
+      "The recordkeeping duty is not limited to one payment method."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=220",
+    "sourceSection": "Edition 8.1, Appendix C: Booking services (p. 220)"
+  },
+  {
+    "id": "A54",
+    "topic": "Accessible service",
+    "prompt": "A wheelchair-accessible taxi has two new booking requests for the same time and has accepted neither. Who has booking priority?",
+    "choices": [
+      "The customer booking on behalf of a hotel.",
+      "A customer who needs the accessible service because of a disability.",
+      "The customer planning the longer trip.",
+      "The customer offering a higher price."
+    ],
+    "answer": 1,
+    "explanation": "Accessible taxis must give booking priority to people with disabilities.",
+    "explanations": [
+      "Booking through a business does not receive that priority.",
+      "Accessible taxis must give booking priority to people with disabilities.",
+      "Journey length is not the priority rule.",
+      "A higher proposed fare does not override accessibility priority."
+    ],
+    "source": "https://www.nationaltransport.ie/wp-content/uploads/2026/10/NTA_SPSV_OfficialManual_v8.1-FINAL.pdf#page=88",
+    "sourceSection": "Edition 8.1, §5.4 Rules of operation; Wheelchair accessible taxis (p. 88)"
+  }
+]

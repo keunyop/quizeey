@@ -31,7 +31,7 @@ export function examCategory(route: LegacyRoute): Exclude<Category, "all"> {
   if (certificationCategory) return certificationCategory;
   const name = route.path + " " + examName(route);
   if (/\/(sat-|ged-)/i.test(route.path)) return "academic";
-  if (/\/(california-dmv-permit|ontario-g1|bc-class-7-knowledge)$/.test(route.path)) return "driving";
+  if (/\/(california-dmv-permit|ontario-g1|bc-class-7-knowledge|ireland-spsv-industry-knowledge)$/.test(route.path)) return "driving";
   if (route.path.includes("/immigration-practice/")) return "citizenship";
   if (/\/(canadian-citizenship|life-in-the-uk-test|australian-citizenship-test)$/.test(route.path)) return "citizenship";
   if (/nclex|llqp/i.test(name)) return "service";

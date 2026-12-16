@@ -1,6 +1,7 @@
 import type { Metadata, MetadataRoute } from 'next';
 
 import type { Locale } from './contracts';
+import { irelandSpsvGuideSlug, irelandSpsvForms, irelandSpsvFormPath } from './ireland-spsv';
 
 export type BlogPost = { slug: string; path: string; title: string; description: string; date: string; modified: string; category: string; practicePath: string; locale: Locale };
 
@@ -245,11 +246,22 @@ export const franceSpainGuides: Record<Locale, BlogPost> = {
   },
 };
 
-export const blogPosts = [franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const irelandSpsvGuidePost: BlogPost = {
+  slug: irelandSpsvGuideSlug, path: `/en/blog/${irelandSpsvGuideSlug}`, locale: 'en',
+  title: 'How to prepare for Ireland’s SPSV Industry Knowledge test',
+  description: 'Revising for the Irish taxi test? See how the two pass marks work, solve a taxi receipt question and try two 54-question Industry Knowledge practice sets.',
+  date: '2026-12-16', modified: '2026-12-16', category: 'Ireland SPSV · Revision guide',
+  practicePath: irelandSpsvFormPath(irelandSpsvForms[0].version),
+};
+
+export const blogPosts = [irelandSpsvGuidePost, franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
 export function findBlogPost(slug: string, locale: Locale) { return blogPosts.find(post => post.slug === slug && post.locale === locale); }
+export function visibleBlogPosts(locale: Locale) {
+  return blogPosts.filter(post => post.locale === locale || (locale === 'ko' && post.slug !== irelandSpsvGuideSlug && !pairedBlogGuides(post.slug)));
+}
 
 export function pairedBlogGuides(slug: string | undefined) {
   if (slug === residenceGuideSlug) return residenceGuides;
@@ -258,6 +270,7 @@ export function pairedBlogGuides(slug: string | undefined) {
   return undefined;
 }
 function blogAlternates(origin: string, post?: BlogPost) {
+  if (post?.slug === irelandSpsvGuideSlug) return { languages: { 'en-IE': origin + post.path } };
   const pair = pairedBlogGuides(post?.slug);
   return pair ? { languages: { en: origin + pair.en.path, ko: origin + pair.ko.path } } : {};
 }
@@ -270,7 +283,7 @@ export function blogMetadata(origin: string, publicProduction: boolean, post?: B
     title: { absolute: post ? `${copy.title} | Quizeey` : copy.title }, description: copy.description,
     robots: { index: publicProduction, follow: publicProduction },
     ...(publicProduction ? { alternates: { canonical: url, ...blogAlternates(origin, post) } } : {}),
-    openGraph: { title: copy.title, description: copy.description, siteName: 'Quizeey', locale: locale === 'en' ? (post?.slug === cloudPost.slug ? 'en_US' : 'en_CA') : 'ko_KR',
+    openGraph: { title: copy.title, description: copy.description, siteName: 'Quizeey', locale: locale === 'en' ? (post?.slug === irelandSpsvGuideSlug ? 'en_IE' : post?.slug === cloudPost.slug ? 'en_US' : 'en_CA') : 'ko_KR',
       ...(publicProduction ? { url } : {}),
       ...(post ? { type: 'article', publishedTime: post.date, modifiedTime: post.modified } : { type: 'website' }),
     },
@@ -281,7 +294,7 @@ export function blogMetadata(origin: string, publicProduction: boolean, post?: B
 export function blogSitemap(origin: string): MetadataRoute.Sitemap {
   const indexEntries = (['ko', 'en'] as const).map(locale => ({
     url: origin + blogIndexPath(locale),
-    lastModified: blogPosts.filter(post => locale === 'ko' || post.locale === locale).map(post => post.modified).sort().at(-1)!,
+    lastModified: visibleBlogPosts(locale).map(post => post.modified).sort().at(-1)!,
   }));
   return [...indexEntries,
     ...blogPosts.map(post => {
@@ -304,7 +317,7 @@ export function blogStructuredData(origin: string, post?: BlogPost, locale: Loca
           mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Quizeey', url: origin + (locale === 'en' ? '/en/about' : '/about') },
           publisher: { '@type': 'Organization', name: 'Quizeey', url: origin },
         } : { name: copy.title }),
-        description: copy.description, inLanguage: locale === 'en' ? 'en' : 'ko-KR', isAccessibleForFree: true,
+        description: copy.description, inLanguage: post?.slug === irelandSpsvGuideSlug ? 'en-IE' : locale === 'en' ? 'en' : 'ko-KR', isAccessibleForFree: true,
         breadcrumb: { '@id': url + '#breadcrumb' },
       },
       { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [

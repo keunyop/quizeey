@@ -1,3 +1,5 @@
+import { irelandSpsvExamId, irelandSpsvForm, irelandSpsvForms, irelandSpsvQuestionId } from './ireland-spsv';
+import { findIrelandSpsvQuestion, irelandSpsvQuestions, irelandSpsvSummary } from './ireland-spsv-content';
 import { immigrationPracticeSets } from './immigration-practice-data';
 import { koreanCivicExams } from './korean-civic-exams';
 import content from "@/data/practice-2026-10.json" with { type: "json" };
@@ -9,9 +11,9 @@ import { practiceDisplayCopy } from "./practice-display-copy";
 
 export const authoredVersion = 202610;
 export const authoredVersionName = "2026-10";
-export const authoredVersions = [202610, 202611, 202612] as const;
+export const authoredVersions = [202610, 202611, 202612, irelandSpsvForms[1].version, irelandSpsvForms[0].version] as const;
 export function isAuthoredVersion(version: number) { return authoredVersions.some(value => value === version); }
-export function authoredVersionLabel(version: number) { return `${Math.floor(version / 100)}-${String(version % 100).padStart(2, '0')}`; }
+export function authoredVersionLabel(version: number) { return irelandSpsvForm(version)?.label ?? `${Math.floor(version / 100)}-${String(version % 100).padStart(2, '0')}`; }
 export const authoredCatalog = catalog;
 const catalogById = new Map(catalog.map(exam => [exam.id, exam]));
 const immigrationById = new Map(immigrationPracticeSets.map(set => {
@@ -39,16 +41,23 @@ function escape(value: string) { return value.replaceAll("&", "&amp;").replaceAl
 // Larger sets opt into a separate namespace; existing IDs and saved progress stay stable.
 function extendedIds(examId: string) { return catalogById.get(examId)?.idBlockSize === 1000; }
 export function authoredQuestionId(examId: string, index: number, version = authoredVersion) {
+  if (examId === irelandSpsvExamId) {
+    const id = irelandSpsvQuestionId(index, version);
+    if (id) return id;
+  }
   if (version === 202612) return String(8_500_000_000 + Number(examId) * 1000 + index + 1);
   if (version === 202611) return String(8_300_000_000 + Number(examId) * 1000 + index + 1);
   return String((extendedIds(examId) ? 8_200_000_000 + Number(examId) * 1000 : 8_000_000_000 + Number(examId) * 100) + index + 1);
 }
 export function authoredVersionId(examId: string, version = authoredVersion) {
+  const spsv = examId === irelandSpsvExamId && irelandSpsvForm(version);
+  if (spsv) return spsv.versionId;
   const base = { 202610: 8_100_000_000, 202611: 8_400_000_000, 202612: 8_600_000_000 }[version] ?? 8_100_000_000;
   return String(base + Number(examId));
 }
 
 export function authoredSetSummary(examId: string, locale: Locale, version = authoredVersion) {
+  if (examId === irelandSpsvExamId) return irelandSpsvSummary(locale, version);
   if (version === 202612) {
     const set = immigrationById.get(examId);
     if (!set) return undefined;
@@ -79,6 +88,7 @@ export function allAuthoredQuestions(examId: string, locale: Locale): Question[]
 }
 
 export function authoredQuestions(examId: string, locale: Locale, version = authoredVersion): Question[] {
+  if (examId === irelandSpsvExamId) return irelandSpsvQuestions(locale, version);
   if (version === 202612) {
     const set = immigrationById.get(examId);
     return set?.questions.map((item, index) => ({
@@ -119,6 +129,7 @@ export function authoredQuestions(examId: string, locale: Locale, version = auth
 }
 
 export function findAuthoredQuestion(questionId: string, locale?: Locale) {
+  if (/^8[78]\d{8}$/.test(questionId)) return findIrelandSpsvQuestion(questionId, locale);
   if (/^8500\d{6}$/.test(questionId)) {
     const examId = String(Math.floor((Number(questionId) - 8_500_000_000) / 1000));
     return authoredQuestions(examId, locale ?? authoredDefaultLocale(examId), 202612).find(question => question.id === questionId);

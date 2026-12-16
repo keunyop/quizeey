@@ -31,15 +31,24 @@ test("North American exams appear in the English API catalog and every new quest
 
 test("search aliases and the new academic, driving and citizenship filters find the right exams", async ({ page }) => {
   await page.goto("/en");
-  for (const [category, count] of [["School & equivalency", 6], ["Driving", 3], ["Immigration & citizenship", 12]] as const) {
+  for (const [category, count] of [["School & equivalency", 6], ["Driving", 4], ["Immigration & citizenship", 12]] as const) {
     await page.getByRole("button", { name: category, exact: true }).click();
     await expect(page.locator(".exam-list a")).toHaveCount(count);
+    if (category === "Driving") {
+      for (const slug of ["california-dmv-permit", "ontario-g1", "bc-class-7-knowledge", "ireland-spsv-industry-knowledge"]) {
+        await expect(page.locator(`.exam-list a[href="/en/${slug}"]`)).toHaveCount(1);
+      }
+    }
   }
   await page.getByRole("button", { name: "All", exact: true }).click();
   for (const exam of exams) {
     await page.getByRole("searchbox").fill(exam.searchTerms![0]);
     await expect(page.locator(`.exam-list a[href="/en/${exam.slug}"]`)).toHaveCount(1);
   }
+  await page.goto("/?lang=ko");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+  await page.getByRole("searchbox").fill("SPSV taxi");
+  await expect(page.locator('.exam-list a[href$="/ireland-spsv-industry-knowledge"]')).toHaveCount(0);
 });
 
 test("new exam links, set summaries, all prompts and targeted metadata are server-rendered", async ({ browser }) => {

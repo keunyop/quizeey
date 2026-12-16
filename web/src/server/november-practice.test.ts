@@ -24,7 +24,8 @@ it('preserves the complete October catalog and payloads while isolating November
   expect(questions.filter(question => question.version === 202612)).toHaveLength(180);
   expect(new Set(questions.map(q => q.id)).size).toBe(questions.length);
   const choiceIds = questions.flatMap(question => question.choices.map(choice => choice.id));
-  expect(choiceIds).toHaveLength(2803 * 4 + 180 * 3);
+  const preservedChoices = questions.filter(question => question.version <= 202612).flatMap(question => question.choices);
+  expect(preservedChoices).toHaveLength(2803 * 4 + 180 * 3);
   expect(new Set(choiceIds).size).toBe(choiceIds.length);
   // Later additions have separate review and coverage from the original November release.
   const laterAdditions = new Set([

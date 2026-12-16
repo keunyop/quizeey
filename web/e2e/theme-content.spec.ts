@@ -57,17 +57,23 @@ test("both themes remain accessible at mobile and desktop sizes", async ({ page 
 
 test("all catalog exams offer the new set and native question identities through legacy APIs", async ({ request }) => {
   for (const exam of authoredCatalog) {
-    const version = exam.firstVersion ?? 202610;
-    const name = String(version).replace(/^(\d{4})(\d{2})$/, '$1-$2');
+    const firstVersion = exam.firstVersion ?? 202610;
+    const expectedForms: readonly (readonly [number, string])[] = exam.slug === "ireland-spsv-industry-knowledge"
+      ? [[20261201, "Set A"], [20261202, "Set B"]]
+      : [[firstVersion, String(firstVersion).replace(/^(\d{4})(\d{2})$/, '$1-$2')]];
     const versions = await request.post("/versions", { data: { testId: exam.id } });
     expect(versions.status(), exam.slug).toBe(200);
-    expect(await versions.json(), exam.slug).toEqual(expect.arrayContaining([expect.objectContaining({ verNm: name, verNbr: version })]));
-    const question = authoredQuestions(exam.id, authoredDefaultLocale(exam.id), version)[0];
-    const response = await request.post("/question", { data: { testId: exam.id, questId: question.id, verNbr: version } });
-    expect(response.status(), exam.slug).toBe(200);
-    const value = await response.json();
-    expect(value).toMatchObject({ questId: Number(question.id), testId: Number(exam.id), verName: name });
-    expect(value.examples.filter((choice: { answer: boolean }) => choice.answer)).toHaveLength(1);
+    expect(await versions.json(), exam.slug).toEqual(expect.arrayContaining(expectedForms.map(([version, name]) =>
+      expect.objectContaining({ verNm: name, verNbr: version }),
+    )));
+    for (const [version, name] of expectedForms) {
+      const question = authoredQuestions(exam.id, authoredDefaultLocale(exam.id), version)[0];
+      const response = await request.post("/question", { data: { testId: exam.id, questId: question.id, verNbr: version } });
+      expect(response.status(), exam.slug).toBe(200);
+      const value = await response.json();
+      expect(value).toMatchObject({ questId: Number(question.id), testId: Number(exam.id), verName: name });
+      expect(value.examples.filter((choice: { answer: boolean }) => choice.answer)).toHaveLength(1);
+    }
   }
 });
 

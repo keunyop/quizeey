@@ -1,5 +1,5 @@
 import { immigrationPracticeSets } from '@/lib/immigration-practice-data';
-import { franceSpainGuides, germanyNewZealandGuides, residenceGuides } from '@/lib/blog';
+import { franceSpainGuides, germanyNewZealandGuides, irelandSpsvGuidePost, residenceGuides } from '@/lib/blog';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { headers, cookies } from 'next/headers';
@@ -28,6 +28,7 @@ import { environment } from "@/lib/environment";
 import { examName } from "@/lib/exam-catalog";
 import { isAuthoredVersion, authoredSetSummaries, authoredSetSummary } from "@/lib/authored-practice";
 import { Icon } from "./Icon";
+import { irelandSpsvExamId, irelandSpsvForms, irelandSpsvFormPath, irelandSpsvQuestionCount } from '@/lib/ireland-spsv';
 import { canonicalPath,searchMetadata,pageStructuredData,serializeStructuredData } from '@/lib/seo';
 import { Monetization,AdSlot } from './Monetization';
 import { cookingAvailabilityDescription, koreanCookingPath, unavailableCookingExam } from '@/lib/cooking-availability';
@@ -100,11 +101,14 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const isHome = ["/", "/kr", "/en", "/app"].includes(path);
   const examRoutes = legacy.routes.filter((r) => r.testId && r.locale === locale && !r.path.startsWith("/kr/"));
   const cookieStore = exam.testId ? await cookies() : undefined;
+  const spsv = exam.testId === irelandSpsvExamId && locale === 'en';
+  const defaultVersion = spsv && !input.questId ? irelandSpsvForms[0].version : 0;
+  const defaultCount = spsv ? irelandSpsvQuestionCount : 20;
   const implicitSet = !!exam.testId && query.verNbr === undefined && !input.questId && input.page === 1;
-  if (implicitSet) input.verNbr = readLastSet(cookieStore?.get(lastSetCookie(locale, exam.testId!))?.value);
+  if (implicitSet) input.verNbr = readLastSet(cookieStore?.get(lastSetCookie(locale, exam.testId!))?.value) || defaultVersion;
   let cookieName = exam.testId ? sessionCookie(locale, exam.testId, input.verNbr) : '';
   let savedSettings = cookieName ? readSessionSettings(cookieStore?.get(cookieName)?.value) : undefined;
-  let count = input.count ?? savedSettings?.count ?? 20;
+  let count = input.count ?? savedSettings?.count ?? defaultCount;
   let session = exam.testId && !input.questId && input.page === 1
     ? { seed: savedSettings?.count === count ? savedSettings.seed : randomUUID(), count } : undefined;
   const [initialStore, popularity, initialPreviousStore] = await Promise.all([
@@ -116,12 +120,12 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   let previousStore = initialPreviousStore;
   // A stale or edited preference must not turn a valid exam URL into a 404.
   if (implicitSet && input.verNbr && !store.versions(exam.testId!, locale).some(version => version.number === input.verNbr)) {
-    input.verNbr = 0;
-    cookieName = sessionCookie(locale, exam.testId!, 0);
+    input.verNbr = defaultVersion;
+    cookieName = sessionCookie(locale, exam.testId!, input.verNbr);
     savedSettings = readSessionSettings(cookieStore?.get(cookieName)?.value);
-    count = input.count ?? savedSettings?.count ?? 20;
+    count = input.count ?? savedSettings?.count ?? defaultCount;
     session = { seed: savedSettings?.count === count ? savedSettings.seed : randomUUID(), count };
-    store = await loadLearningStore({examId:exam.testId!,session:session.seed === 'legacy' ? undefined : session});
+    store = await loadLearningStore({examId:exam.testId!,version:input.verNbr,session:session.seed === 'legacy' ? undefined : session});
     previousStore = undefined;
   }
   const previewSamples=environment(process.env).stage==='preview'&&store.source==='fixture';
@@ -178,6 +182,13 @@ export async function RouteView({ path, query }: { path: string; query: Query })
           {ontarioSet && (input.verNbr !== ontarioSet.version || publicBatch.length < ontarioSet.count) && <a className="button-link" data-google-vignette="false" href={`${examPath}?verNbr=${ontarioSet.version}&count=${ontarioSet.count}`}>
             Practise all {ontarioSet.count} Ontario G1 questions<Icon name="arrow" />
           </a>}
+          {spsv && !input.questId && <section className="exam-intro" aria-label="Ireland SPSV practice sets">
+            <p>Two independent practice sets for the national Industry Knowledge module. The separate county Area Knowledge test is not included. Each practice question has one best answer; some official questions ask for two.</p>
+            <ul>{irelandSpsvForms.filter(form => versions.some(version => version.number === form.version)).map(form => <li key={form.version}>
+              <a href={irelandSpsvFormPath(form.version)} data-google-vignette="false">{form.label}: {irelandSpsvQuestionCount} questions</a>
+            </li>)}</ul>
+            <p><a href={irelandSpsvGuidePost.path}>{irelandSpsvGuidePost.title}</a></p>
+          </section>}
           {versions.length > 0 && <PracticeSettings locale={locale} versions={versions} version={input.verNbr} testId={exam.testId} includeTestId={path.endsWith('/test')} count={count} />}
           {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
           {isAuthoredVersion(input.verNbr) && !input.questId && publicBatch.length > 0 && <details className="practice-outline">
@@ -186,11 +197,11 @@ export async function RouteView({ path, query }: { path: string; query: Query })
               <a lang={question.contentLocale ?? locale} data-google-vignette="false" href={`${examPath}?questId=${question.id}&verNbr=${question.version}`} dangerouslySetInnerHTML={{ __html: question.text }} />
             </li>)}</ol>
           </details>}
-          <nav className="legacy-links" aria-label={locale === 'ko' ? '월별 연습문제' : 'Monthly practice sets'}>
+          {!spsv && <nav className="legacy-links" aria-label={locale === 'ko' ? '월별 연습문제' : 'Monthly practice sets'}>
             <ul>{authoredSetSummaries(exam.testId!, locale).map(set => <li key={set.version}>
               <a href={`${examPath}?verNbr=${set.version}`}>{locale === 'ko' ? `${set.name} 연습문제 ${set.count}개` : `${set.name}: ${set.count} practice questions`}</a>
             </li>)}</ul>
-          </nav>
+          </nav>}
           {locale === 'en' && <RelatedStudyGuide examPath={examPath} />}
           {locale === 'en' && examPath === '/en/comptia-n10-009' && <SubnetDiscovery />}
           {locale === 'en' && examPath === '/en/az-900' && <CloudDiscovery />}
