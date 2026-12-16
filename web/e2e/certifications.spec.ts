@@ -65,3 +65,22 @@ test('new certification questions can be fetched, graded and followed through re
     await expect(page.locator('.certification-practice-links a')).not.toHaveCount(0);
   }
 });
+
+test('PMP exam info distinguishes original practice from the archive without changing the default set', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/en/pmi-pmp');
+  await expect(page.getByLabel('Exam set')).toHaveValue('0');
+  await page.getByRole('button', { name: 'Exam info', exact: true }).click();
+  const info = page.locator('.exam-info-description');
+  await expect(info).toContainText('Choose 2026-10');
+  await expect(info).toContainText('archived questions');
+  await expect(info).toContainText('not an official PMI exam');
+  await page.getByLabel('Exam set').selectOption('202610');
+  await expect(page).toHaveURL(/\/en\/pmi-pmp\?verNbr=202610/);
+  const [first] = authoredQuestions('185', 'en', 202610);
+  await expect(page.locator('.question-prompt')).toContainText(first.text.replace(/<[^>]*>/g, ''));
+  await page.locator(`input[value="${first.choices.find(c => c.correct)!.id}"]`).check();
+  await page.getByRole('button', { name: 'Check answer', exact: true }).click();
+  await expect(page.locator('.answer-feedback')).toHaveText('Correct.');
+  await expect(page.locator('.explanation-region .learning-content').first()).toContainText(first.explanation!.replace(/<[^>]*>/g, ''));
+});

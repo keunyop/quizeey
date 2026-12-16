@@ -30,6 +30,10 @@ const existingRoutes = contract.routes.map((source): LegacyRoute => {
   if (replacement && route.locale === 'ko') return authoredRoute(replacement, 'ko');
   const copy = siteCopy[route.path as keyof typeof siteCopy];
   if (copy) return { ...route, title: copy.title, description: copy.description, headings: [copy.heading] };
+  if (route.path === '/en/pmi-pmp') {
+    const description = 'Choose 2026-10 under Exam set for original PMP practice questions with explanations. The “All” option also includes archived questions. These are study aids, not an official PMI exam.';
+    return { ...route, description, headings: [route.headings[0], description] };
+  }
   const certification = certificationFor(route.testId);
   if (route.locale === 'en' && certification?.status === 'retired') return {
     ...route, title: `${certification.code} Retired Exam Archive & Next Steps - Quizeey`,
