@@ -82,6 +82,26 @@ function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, 
   const multiple = question.choices.filter((choice) => choice.correct).length > 1;
   const answerLetters = question.choices.flatMap((choice, index) => choice.correct ? [String.fromCharCode(65 + index)] : []);
   const analytics=useAnalytics();
+  const feedback = useRef<HTMLDivElement>(null);
+  const primaryAction = useRef<HTMLButtonElement>(null);
+  const versionLabel = versionDisplayName(question.versionName, question.version, locale, question.testId);
+
+  function checkAnswer() {
+    onGrade(selected);
+    // A sticky Next can appear before the result is visible on a long question.
+    // Reveal feedback on submission, not on resume, cross-tab sync or review.
+    requestAnimationFrame(() => {
+      const region = feedback.current;
+      const button = primaryAction.current;
+      if (!region?.firstElementChild || !button) return;
+      const answer = region.getBoundingClientRect();
+      const action = button.getBoundingClientRect();
+      if (answer.top < 0 || answer.bottom > action.top - 12 || action.bottom > window.innerHeight) {
+        region.scrollIntoView({ block: "center" });
+      }
+    });
+  }
+
   useEffect(() => {
     if (!interactive) return;
     function onKeyDown(event: KeyboardEvent) {
@@ -95,15 +115,14 @@ function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, 
         setDraft(current => multiple ? current.includes(choice.id) ? current.filter(id => id !== choice.id) : [...current, choice.id] : [choice.id]);
       } else if (event.key === 'Enter') {
         event.preventDefault();
-        if (attempt) onNext();
-        else if (selected.length) onGrade(selected);
+        primaryAction.current?.click();
       }
     }
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [interactive, attempt, multiple, onGrade, onNext, question.choices, selected]);
+  }, [interactive, attempt, multiple, question.choices]);
   return <section className="question-card" aria-label={locale === "ko" ? "문제" : "Question"}>
-    <p className="question-version">{locale === "ko" ? "회차" : "Set"} · {versionDisplayName(question.versionName, question.version, locale, question.testId)}</p>
+    <p className="question-version">{locale === "ko" ? "회차 · " : /^Set\s/i.test(versionLabel) ? "" : "Set · "}{versionLabel}</p>
     <div id="question-content" lang={question.contentLocale ?? locale} tabIndex={-1} className="learning-content question-prompt" dangerouslySetInnerHTML={{ __html: question.text }} />
     <fieldset disabled={!interactive || !!attempt}>
       <legend>{multiple ? m.multiple : m.single}</legend>
@@ -117,14 +136,14 @@ function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, 
         {attempt && (choice.correct || attempt.selected.includes(choice.id)) && <span className="choice-result"><Icon name={choice.correct ? "check" : "close"} /><span className="sr-only">{choice.correct ? locale === "ko" ? "정답" : "Correct answer" : locale === "ko" ? "선택한 오답" : "Your incorrect answer"}</span></span>}
       </label>)}
     </fieldset>
-    <div className="answer-region" aria-live="polite">
+    <div ref={feedback} className="answer-region" aria-live="polite">
       {attempt && <>
         <p className={`answer-feedback ${attempt.correct ? "correct" : "error"}`}><Icon name={attempt.correct ? "check" : "close"} />{attempt.correct ? m.correct : m.incorrect}</p>
         <p className="answer-key">{locale === "ko" ? "정답" : "Answer"} <strong>{answerLetters.join(", ")}</strong></p>
       </>}
     </div>
     <div className="practice-controls">
-      <button className="primary practice-primary" disabled={!interactive || (!attempt && !selected.length)} onClick={() => attempt ? onNext() : onGrade(selected)}>
+      <button ref={primaryAction} className="primary practice-primary" disabled={!interactive || (!attempt && !selected.length)} onClick={attempt ? onNext : checkAnswer}>
         {attempt ? m.next : m.grade}{attempt && <Icon name="arrow" />}
       </button>
       <div className="practice-secondary">
@@ -242,8 +261,12 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
   function focusQuestion(hasQuestion = true) {
     requestAnimationFrame(() => {
       const element = document.getElementById(hasQuestion ? "question-content" : "practice-result");
-      element?.focus({ preventScroll: true });
-      if (window.matchMedia("(max-width: 760px)").matches) element?.scrollIntoView({ block: "start" });
+      if (!element) return;
+      element.focus({ preventScroll: true });
+      const top = element.getBoundingClientRect().top;
+      if (window.matchMedia("(max-width: 760px)").matches || top < 0 || top >= window.innerHeight - 48) {
+        element.scrollIntoView({ block: "start" });
+      }
     });
   }
   function review(mode: NonNullable<Progress["reviewMode"]>) {

@@ -32,6 +32,8 @@ function snapshot() { try { return localStorage.getItem(favoriteKey); } catch { 
 export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute[]; locale: Locale; popularity: ExamPopularity }) {
   const en = locale === "en";
   const searchInput = useRef<HTMLInputElement>(null);
+  const results = useRef<HTMLUListElement>(null);
+  const emptyTitle = useRef<HTMLHeadingElement>(null);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<Category>("all");
   const [savedOnly, setSavedOnly] = useState(false);
@@ -50,6 +52,12 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
   const inFeedEligible = !search.trim() && category === "all" && !savedOnly && filtered.length > defaultInFeedPosition;
   const inFeedPosition = inFeedEligible && !en && compact ? 4 : defaultInFeedPosition;
   const visibleCategories = categories.filter((c) => c === "all" || routes.some((r) => examCategory(r) === c));
+  function showResults() {
+    // Never start practice or record a click until the learner picks an exam.
+    const target = results.current?.querySelector<HTMLAnchorElement>(".exam-card a") ?? emptyTitle.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "center" });
+  }
   function reset() {
     setSearch("");
     setCategory("all");
@@ -78,9 +86,18 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
     <section className="catalog-hero" aria-labelledby="catalog-heading">
       <h1 id="catalog-heading">{homeSearchCopy[locale].heading}</h1>
       <p className="catalog-description">{homeSearchCopy[locale].intro}</p>
-      <div className="search-field"><Icon name="search" /><label className="sr-only" htmlFor="exam-search">{en ? "Search exams" : "자격증 검색"}</label>
-        <input ref={searchInput} id="exam-search" type="search" autoComplete="off" placeholder={en ? "Search by exam name" : "시험 이름 또는 초성 검색"} value={search} onChange={(e) => { setSearch(e.target.value); setLimit(18); }} />
+      <div className="search-field"><label className="sr-only" htmlFor="exam-search">{en ? "Search exams" : "자격증 검색"}</label>
+        <input ref={searchInput} id="exam-search" type="search" autoComplete="off" enterKeyHint="search"
+          onKeyDown={event => {
+            if (event.key !== "Enter" || event.repeat || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+            event.preventDefault();
+            showResults();
+          }}
+          placeholder={en ? "Search by exam name" : "시험 이름 또는 초성 검색"} value={search} onChange={(e) => { setSearch(e.target.value); setLimit(18); }} />
         {search && <button className="icon-button" aria-label={en ? "Clear search" : "검색어 지우기"} onClick={() => { setSearch(""); setLimit(18); searchInput.current?.focus(); }}><Icon name="close" /></button>}
+        <button className="primary search-action" aria-label={en ? "Show results" : "검색 결과 보기"} onClick={showResults}>
+          <Icon name="search" />
+        </button>
       </div>
       <details className="catalog-guides">
         <summary>{en ? 'Find a study guide' : '시험별 학습 가이드'}<Icon name="arrow" /></summary>
@@ -102,18 +119,21 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
           {visibleCategories.map(c => <option key={c} value={c}>{names[c]}</option>)}
         </select>
       </div>
-      {en && <label className="archive-filter"><input type="checkbox" checked={includeRetired} onChange={event => { setIncludeRetired(event.target.checked); setLimit(18); }} /> Include retired exam archives</label>}
       {en && !includeRetired && !savedOnly && search && routes.some(r => isRetiredExam(r.testId) && matchesExam(r, search)) && <p className="archive-hint">Retired exams match this search. Select “Include retired exam archives” to find their original pages and updated study paths.</p>}
-      <div className="results-line"><p role="status">{en ? `${filtered.length} exams` : `${filtered.length}개의 시험`}{search && <span> · “{search}”</span>}</p><div className="catalog-controls">
-        {(search || category !== "all" || savedOnly || includeRetired) && <button className="text-button" onClick={reset}>{en ? "Reset filters" : "필터 초기화"}<Icon name="refresh" /></button>}
-        <label className="sr-only" htmlFor="exam-sort">{en ? "Sort exams" : "시험 정렬"}</label>
-        <select id="exam-sort" value={sort} onChange={(event) => { setSort(event.target.value as ExamSort); setLimit(18); }}>
-          <option value="popular">{en ? "Most popular" : "인기도순"}</option>
-          <option value="name">{en ? "Alphabetical" : "가나다순"}</option>
-        </select>
-      </div></div>
-      <ul className="exam-list">{catalogItems}</ul>
-      {!filtered.length && <div className="empty-state"><div className="empty-icon"><Icon name={savedOnly ? "bookmark" : "search"} /></div><h3>{savedOnly && !savedCount ? en ? "Your favorites, all in one place" : "자주 찾는 시험을 모아보세요" : en ? "No matching exams" : "검색 결과가 없습니다"}</h3><p>{savedOnly && !savedCount ? en ? "Use the bookmark on an exam to save it here." : "시험 카드의 북마크를 누르면 여기에 모아볼 수 있어요." : en ? "Try another name or category." : "다른 검색어나 분야로 찾아보세요."}</p><button onClick={reset}>{en ? "View all exams" : "전체 시험 보기"}<Icon name="arrow" /></button></div>}
+      <div className="results-line">
+        <p role="status">{en ? `${filtered.length} ${filtered.length === 1 ? "exam" : "exams"}` : `시험 ${filtered.length}개`}</p>
+        {en && <label className="archive-filter"><input type="checkbox" checked={includeRetired} onChange={event => { setIncludeRetired(event.target.checked); setLimit(18); }} /> Include retired exam archives</label>}
+        <div className="catalog-controls">
+          {(search || category !== "all" || savedOnly || includeRetired) && <button className="text-button" onClick={reset}>{en ? "Reset filters" : "필터 초기화"}<Icon name="refresh" /></button>}
+          <label className="sr-only" htmlFor="exam-sort">{en ? "Sort exams" : "시험 정렬"}</label>
+          <select id="exam-sort" value={sort} onChange={(event) => { setSort(event.target.value as ExamSort); setLimit(18); }}>
+            <option value="popular">{en ? "Most popular" : "인기도순"}</option>
+            <option value="name">{en ? "Alphabetical" : "가나다순"}</option>
+          </select>
+        </div>
+      </div>
+      <ul ref={results} className="exam-list">{catalogItems}</ul>
+      {!filtered.length && <div className="empty-state"><div className="empty-icon"><Icon name={savedOnly ? "bookmark" : "search"} /></div><h3 ref={emptyTitle} tabIndex={-1}>{savedOnly && !savedCount ? en ? "Your favorites, all in one place" : "자주 찾는 시험을 모아보세요" : en ? "No matching exams" : "검색 결과가 없습니다"}</h3><p>{savedOnly && !savedCount ? en ? "Use the bookmark on an exam to save it here." : "시험 카드의 북마크를 누르면 여기에 모아볼 수 있어요." : en ? "Try another name or category." : "다른 검색어나 분야로 찾아보세요."}</p><button onClick={reset}>{en ? "View all exams" : "전체 시험 보기"}<Icon name="arrow" /></button></div>}
       {filtered.length > limit && <div className="load-more"><button onClick={() => setLimit((value) => value + 18)}>{en ? "Show more" : "시험 더 보기"}<span>{Math.min(limit, filtered.length)} / {filtered.length}</span></button></div>}
       {storageError && <p role="status" className="error">{en ? "Favorites cannot be saved in this browser." : "이 브라우저에 즐겨찾기를 저장할 수 없습니다."}</p>}
     </section>
