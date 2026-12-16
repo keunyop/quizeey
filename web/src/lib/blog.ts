@@ -151,8 +151,32 @@ export const cloudPost: BlogPost = {
   slug: 'iaas-paas-saas-shared-responsibility', path: '/en/blog/iaas-paas-saas-shared-responsibility', locale: 'en',
   title: 'IaaS vs PaaS vs SaaS: Shared Responsibility Practice',
   description: 'Who patches the OS, fixes the code or manages user access? Work through three cloud responsibility scenarios, then practise with AZ-900 questions and explanations.',
-  date: '2026-11-04', modified: '2026-11-04', category: 'Cloud fundamentals · Worked examples', practicePath: '/en/az-900',
+  date: '2026-11-04', modified: '2026-11-04', category: 'Cloud fundamentals · Worked examples', practicePath: '/en/az-900?verNbr=202611',
 };
+export const californiaDisclosurePost: BlogPost = {
+  slug: 'california-transfer-disclosure-statement', path: '/en/blog/california-transfer-disclosure-statement', locale: 'en',
+  title: 'Which California form discloses the condition of a home?',
+  description: 'Study the Transfer Disclosure Statement for the California real estate salesperson exam. Work through a leaking window example and try a disclosure practice question.',
+  date: '2026-12-03', modified: '2026-12-03', category: 'California real estate · Seller disclosures',
+  practicePath: '/en/california-real-estate-salesperson?questId=8200236121&verNbr=202610',
+};
+
+export const foodsafeCrossContaminationPost: BlogPost = {
+  slug: 'foodsafe-level-1-cross-contamination', path: '/en/blog/foodsafe-level-1-cross-contamination', locale: 'en',
+  title: 'FOODSAFE Level 1 Practice: Preventing Cross-Contamination',
+  description: 'Work through two kitchen scenarios about raw chicken, storage and clean equipment, then try 20 free FOODSAFE Level 1 practice questions with explanations.',
+  date: '2026-12-02', modified: '2026-12-02', category: 'FOODSAFE Level 1 · Food handling',
+  practicePath: '/en/foodsafe-level-1?verNbr=202611&count=20',
+};
+
+export const bcTrafficLightsPost: BlogPost = {
+  slug: 'bc-class-7-flashing-traffic-lights', path: '/en/blog/bc-class-7-flashing-traffic-lights', locale: 'en',
+  title: 'BC Class 7 practice: What does a flashing green light mean?',
+  description: 'Read a flashing green circle and a left arrow at a BC intersection, then try the full 30-question BC Class 7 learner knowledge set on Quizeey.',
+  date: '2026-11-30', modified: '2026-11-30', category: 'BC Class 7 · Traffic signals',
+  practicePath: '/en/bc-class-7-knowledge?verNbr=202610&count=30',
+};
+
 export const citizenshipPracticePost: BlogPost = {
   slug: 'citizenship-practice-canada-uk-australia', path: '/en/blog/citizenship-practice-canada-uk-australia', locale: 'en',
   title: 'Citizenship test practice for Canada, the UK and Australia',
@@ -167,11 +191,76 @@ export const roadSignsPost: BlogPost = {
   description: 'Learn Ontario road sign shapes and colours, separate stop from yield, and try five explained questions before practising with the G1 study set.',
   date: '2026-11-08', modified: '2026-11-08', category: 'Ontario G1 · Road sign practice', practicePath: '/en/ontario-g1',
 };
-export const blogPosts = [citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const residenceGuideSlug = 'permanent-residence-citizenship-study-guide';
+export const residenceGuides: Record<Locale, BlogPost> = {
+  ko: {
+    slug: residenceGuideSlug, path: `/blog/${residenceGuideSlug}`, locale: 'ko',
+    title: '캐나다·미국 영주권 준비와 영국·호주 시민권 시험, 무엇을 공부할까?',
+    description: '캐나다 Express Entry 영어 독해, 미국 그린카드 절차와 귀화시험, 영국 정착 시험, 호주 시민권 시험을 신청 단계별 사례로 구분하고 연습해 보세요.',
+    date: '2026-12-09', modified: '2026-12-09', category: '이민 · 영주권과 시민권',
+    practicePath: '/immigration-practice/canada-express-entry-reading',
+  },
+  en: {
+    slug: residenceGuideSlug, path: `/en/blog/${residenceGuideSlug}`, locale: 'en',
+    title: 'Which test should I study for permanent residence or citizenship?',
+    description: 'Choose a study path for Express Entry, a US Green Card or naturalization, Life in the UK, or Australian citizenship. Try worked examples and free practice.',
+    date: '2026-12-09', modified: '2026-12-09', category: 'Immigration · Study guide',
+    practicePath: '/en/immigration-practice/canada-express-entry-reading',
+  },
+};
+
+export const germanyNewZealandGuideSlug = 'germany-new-zealand-permanent-residence-citizenship-test';
+export const germanyNewZealandGuides: Record<Locale, BlogPost> = {
+  ko: {
+    slug: germanyNewZealandGuideSlug, path: `/blog/${germanyNewZealandGuideSlug}`, locale: 'ko',
+    title: '독일·뉴질랜드 영주권과 시민권 시험: 요건 차이와 연습문제',
+    description: '독일 정착 허가와 귀화시험, 뉴질랜드 영주권 비자와 2027년 말 도입 예정 시민권 시험을 비교하세요. 나라별 영한 20문항.',
+    date: '2026-12-10', modified: '2026-12-10', category: '이민 · 독일과 뉴질랜드',
+    practicePath: '/immigration-practice/germany-residence-citizenship',
+  },
+  en: {
+    slug: germanyNewZealandGuideSlug, path: `/en/blog/${germanyNewZealandGuideSlug}`, locale: 'en',
+    title: 'Germany and New Zealand: Permanent Residence vs Citizenship Tests',
+    description: 'Compare German settlement and naturalisation with New Zealand PRV and the planned citizenship test. Try 20 practice questions per country in English or Korean.',
+    date: '2026-12-10', modified: '2026-12-10', category: 'Immigration · Germany and New Zealand',
+    practicePath: '/en/immigration-practice/germany-residence-citizenship',
+  },
+};
+
+export const franceSpainGuideSlug = 'france-spain-permanent-residence-citizenship-test';
+export const franceSpainGuides: Record<Locale, BlogPost> = {
+  ko: {
+    slug: franceSpainGuideSlug, path: `/blog/${franceSpainGuideSlug}`, locale: 'ko',
+    title: '프랑스·스페인 영주권 요건과 시민권 시험 | 시민시험·CCSE·DELE',
+    description: '프랑스 EU 장기거주자 카드와 귀화용 시민시험, 스페인 장기체류와 시민권 시험 CCSE·DELE 요건을 비교하고 나라별 20문항을 풀어보세요.',
+    date: '2026-12-10', modified: '2026-12-10', category: '이민 · 프랑스와 스페인',
+    practicePath: '/immigration-practice/france-residence-citizenship',
+  },
+  en: {
+    slug: franceSpainGuideSlug, path: `/en/blog/${franceSpainGuideSlug}`, locale: 'en',
+    title: 'France and Spain: Residence Rules and Citizenship Tests',
+    description: 'Compare France’s civic exams and residence rules with Spain’s long-term residence, CCSE and DELE. Practise 20 questions per country in English or Korean.',
+    date: '2026-12-10', modified: '2026-12-10', category: 'Immigration · France and Spain',
+    practicePath: '/en/immigration-practice/france-residence-citizenship',
+  },
+};
+
+export const blogPosts = [franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
 export function findBlogPost(slug: string, locale: Locale) { return blogPosts.find(post => post.slug === slug && post.locale === locale); }
+
+export function pairedBlogGuides(slug: string | undefined) {
+  if (slug === residenceGuideSlug) return residenceGuides;
+  if (slug === germanyNewZealandGuideSlug) return germanyNewZealandGuides;
+  if (slug === franceSpainGuideSlug) return franceSpainGuides;
+  return undefined;
+}
+function blogAlternates(origin: string, post?: BlogPost) {
+  const pair = pairedBlogGuides(post?.slug);
+  return pair ? { languages: { en: origin + pair.en.path, ko: origin + pair.ko.path } } : {};
+}
 
 export function blogMetadata(origin: string, publicProduction: boolean, post?: BlogPost, locale: Locale = 'ko'): Metadata {
   locale = post?.locale ?? locale;
@@ -180,7 +269,7 @@ export function blogMetadata(origin: string, publicProduction: boolean, post?: B
   return {
     title: { absolute: post ? `${copy.title} | Quizeey` : copy.title }, description: copy.description,
     robots: { index: publicProduction, follow: publicProduction },
-    ...(publicProduction ? { alternates: { canonical: url } } : {}),
+    ...(publicProduction ? { alternates: { canonical: url, ...blogAlternates(origin, post) } } : {}),
     openGraph: { title: copy.title, description: copy.description, siteName: 'Quizeey', locale: locale === 'en' ? (post?.slug === cloudPost.slug ? 'en_US' : 'en_CA') : 'ko_KR',
       ...(publicProduction ? { url } : {}),
       ...(post ? { type: 'article', publishedTime: post.date, modifiedTime: post.modified } : { type: 'website' }),
@@ -195,7 +284,13 @@ export function blogSitemap(origin: string): MetadataRoute.Sitemap {
     lastModified: blogPosts.filter(post => locale === 'ko' || post.locale === locale).map(post => post.modified).sort().at(-1)!,
   }));
   return [...indexEntries,
-    ...blogPosts.map(post => ({ url: origin + post.path, lastModified: post.modified }))];
+    ...blogPosts.map(post => {
+      const alternates = blogAlternates(origin, post);
+      return {
+        url: origin + post.path, lastModified: post.modified,
+        ...(alternates.languages ? { alternates } : {}),
+      };
+    })];
 }
 
 export function blogStructuredData(origin: string, post?: BlogPost, locale: Locale = 'ko') {

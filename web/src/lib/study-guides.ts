@@ -6,7 +6,7 @@ export type StudyGuide = {
   title: string;
   description: string;
   introduction: string;
-  exams: { path: string; focus: string }[];
+  exams: { path: string; focus: string; sample?: { questionId: string; version: number; label: string } }[];
   sections: GuideSection[];
   resources: { title: string; url: string }[];
 };
@@ -129,7 +129,11 @@ export const studyGuides: StudyGuide[] = [
     description: 'Choose U.S. ServSafe Food Handler or Manager practice, or BC FOODSAFE Level 1. Review food safety scenarios with answers, explanations and a practical study plan.',
     introduction: 'Food safety preparation works best when the questions match your role and location. Use U.S. ServSafe practice for the relevant U.S. program, or FOODSAFE Level 1 practice for British Columbia. Then organize your review around the decisions you make while handling food.',
     exams: [
-      { path: '/en/servsafe-food-handler', focus: 'U.S. food handler practice: hygiene, contamination prevention, allergens, time and temperature, and sanitation.' },
+      {
+        path: '/en/servsafe-food-handler',
+        focus: 'U.S. food handler practice: hygiene, contamination prevention, allergens, time and temperature, and sanitation.',
+        sample: { questionId: '8000023421', version: 202610, label: 'Try a question about an allergy order made with the wrong ingredient' },
+      },
       { path: '/en/servsafe-food-protection-manager', focus: 'U.S. manager practice: foodborne hazards, employee health, storage, preparation, HACCP, facilities and sanitation.' },
       { path: '/en/foodsafe-level-1', focus: 'British Columbia, Canada: food handling, contamination prevention, sanitation, time and temperature, and worker safety.' },
     ],

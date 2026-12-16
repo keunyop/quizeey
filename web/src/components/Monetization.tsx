@@ -118,5 +118,6 @@ export function AdSlot({kind,locale,eligible=true}:{kind:AdKind;locale:'ko'|'en'
     return()=>{observer.disconnect();mutations.disconnect();lifecycle.updatePolicy({...policy,consent:false});};
   },[ads,kind,failed,eligible,claimAd]);
   if(!ads||!eligible||failed)return null;
-  return <aside className="ad-placement" aria-label={locale==='ko'?'광고':'Advertisement'}><span>{locale==='ko'?'광고':'Advertisement'}</span><ins ref={node} className="adsbygoogle" style={{display:'block',minHeight:250}} data-ad-client={PUBLISHER} data-ad-slot={kind==='display'?'1033140566':'8990988805'} data-ad-format={kind==='display'?'auto':'fluid'} data-full-width-responsive={kind==='display'?'true':undefined} data-ad-layout-key={kind==='infeed'?'-f9+5v+4m-d8+7b':undefined}/></aside>;
+  const placement = <aside className="ad-placement" aria-label={locale==='ko'?'광고':'Advertisement'}><span>{locale==='ko'?'광고':'Advertisement'}</span><ins ref={node} className="adsbygoogle" style={{display:'block',minHeight:250}} data-ad-client={PUBLISHER} data-ad-slot={kind==='display'?'1033140566':'8990988805'} data-ad-format={kind==='display'?'auto':'fluid'} data-full-width-responsive={kind==='display'?'true':undefined} data-ad-layout-key={kind==='infeed'?'-f9+5v+4m-d8+7b':undefined}/></aside>;
+  return kind === 'infeed' ? <li className="catalog-infeed">{placement}</li> : placement;
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import type { LegacyRoute, Locale } from "@/lib/contracts";
 import { categories, categoryNames, examCategory, examName, matchesExam, readFavorites, sortExams, type Category, type ExamPopularity, type ExamSort } from "@/lib/exam-catalog";
 import { Icon } from "./Icon";
@@ -9,6 +9,19 @@ import { homeSearchCopy } from '@/lib/home-copy';
 import { isRetiredExam } from '@/lib/certifications';
 
 const favoriteKey = "quizeey:favorite-exams:v1";
+const compactCatalog = "(max-width: 480px)";
+const defaultInFeedPosition = 6;
+
+function subscribeCatalogWidth() { return () => {}; }
+
+function initialCatalogWidth() {
+  // Keep a mounted ad frame in place if the visitor rotates or resizes.
+  let compact: boolean | undefined;
+  return () => compact ??= window.matchMedia(compactCatalog).matches;
+}
+
+function defaultCatalogWidth() { return false; }
+
 function subscribe(listener: () => void) {
   const onStorage = (event: StorageEvent) => { if (event.key === favoriteKey || event.key === null) listener(); };
   window.addEventListener("storage", onStorage);
@@ -18,6 +31,7 @@ function snapshot() { try { return localStorage.getItem(favoriteKey); } catch { 
 
 export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute[]; locale: Locale; popularity: ExamPopularity }) {
   const en = locale === "en";
+  const searchInput = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<Category>("all");
   const [savedOnly, setSavedOnly] = useState(false);
@@ -27,12 +41,23 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
   const [storageError, setStorageError] = useState(false);
   const [fallback, setFallback] = useState<string[] | null>(null);
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);
+  const [catalogWidth] = useState(initialCatalogWidth);
+  const compact = useSyncExternalStore(subscribeCatalogWidth, catalogWidth, defaultCatalogWidth);
   const favorites = fallback ?? readFavorites(raw);
   const names = categoryNames[locale];
   const savedCount = routes.filter((r) => favorites.includes(r.path)).length;
   const filtered = sortExams(routes.filter((r) => (!en || includeRetired || savedOnly || !isRetiredExam(r.testId)) && matchesExam(r, search) && (category === "all" || examCategory(r) === category) && (!savedOnly || favorites.includes(r.path))), locale, sort, popularity);
+  const inFeedEligible = !search.trim() && category === "all" && !savedOnly && filtered.length > defaultInFeedPosition;
+  const inFeedPosition = inFeedEligible && !en && compact ? 4 : defaultInFeedPosition;
   const visibleCategories = categories.filter((c) => c === "all" || routes.some((r) => examCategory(r) === c));
-  function reset() { setSearch(""); setCategory("all"); setSavedOnly(false); setIncludeRetired(false); setLimit(18); }
+  function reset() {
+    setSearch("");
+    setCategory("all");
+    setSavedOnly(false);
+    setIncludeRetired(false);
+    setLimit(18);
+    searchInput.current?.focus();
+  }
   function toggleFavorite(path: string) {
     const paths = favorites.includes(path) ? favorites.filter((value) => value !== path) : [...favorites, path];
     try {
@@ -47,13 +72,15 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
       <button className="icon-button favorite-button" aria-label={`${name} ${saved?en?'Remove favorite':'즐겨찾기 해제':en?'Add favorite':'즐겨찾기'}`} aria-pressed={saved} onClick={()=>toggleFavorite(r.path)}><Icon name="bookmark"/></button>
     </li>;
   });}
+  const catalogItems = cards(filtered.slice(0, limit));
+  catalogItems.splice(inFeedPosition, 0, <AdSlot key="catalog-infeed" kind="infeed" locale={locale} eligible={inFeedEligible} />);
   return <>
     <section className="catalog-hero" aria-labelledby="catalog-heading">
       <h1 id="catalog-heading">{homeSearchCopy[locale].heading}</h1>
       <p className="catalog-description">{homeSearchCopy[locale].intro}</p>
       <div className="search-field"><Icon name="search" /><label className="sr-only" htmlFor="exam-search">{en ? "Search exams" : "자격증 검색"}</label>
-        <input id="exam-search" type="search" autoComplete="off" placeholder={en ? "Search by exam name" : "시험 이름 또는 초성 검색"} value={search} onChange={(e) => { setSearch(e.target.value); setLimit(18); }} />
-        {search && <button className="icon-button" aria-label={en ? "Clear search" : "검색어 지우기"} onClick={() => { setSearch(""); setLimit(18); document.getElementById("exam-search")?.focus(); }}><Icon name="close" /></button>}
+        <input ref={searchInput} id="exam-search" type="search" autoComplete="off" placeholder={en ? "Search by exam name" : "시험 이름 또는 초성 검색"} value={search} onChange={(e) => { setSearch(e.target.value); setLimit(18); }} />
+        {search && <button className="icon-button" aria-label={en ? "Clear search" : "검색어 지우기"} onClick={() => { setSearch(""); setLimit(18); searchInput.current?.focus(); }}><Icon name="close" /></button>}
       </div>
       <details className="catalog-guides">
         <summary>{en ? 'Find a study guide' : '시험별 학습 가이드'}<Icon name="arrow" /></summary>
@@ -85,9 +112,7 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
           <option value="name">{en ? "Alphabetical" : "가나다순"}</option>
         </select>
       </div></div>
-      <ul className="exam-list">{cards(filtered.slice(0,6))}</ul>
-      <AdSlot kind="infeed" locale={locale} eligible={!search.trim() && category === "all" && !savedOnly && filtered.length > 6} />
-      {filtered.length>6&&<ul className="exam-list exam-list-continuation">{cards(filtered.slice(6,limit))}</ul>}
+      <ul className="exam-list">{catalogItems}</ul>
       {!filtered.length && <div className="empty-state"><div className="empty-icon"><Icon name={savedOnly ? "bookmark" : "search"} /></div><h3>{savedOnly && !savedCount ? en ? "Your favorites, all in one place" : "자주 찾는 시험을 모아보세요" : en ? "No matching exams" : "검색 결과가 없습니다"}</h3><p>{savedOnly && !savedCount ? en ? "Use the bookmark on an exam to save it here." : "시험 카드의 북마크를 누르면 여기에 모아볼 수 있어요." : en ? "Try another name or category." : "다른 검색어나 분야로 찾아보세요."}</p><button onClick={reset}>{en ? "View all exams" : "전체 시험 보기"}<Icon name="arrow" /></button></div>}
       {filtered.length > limit && <div className="load-more"><button onClick={() => setLimit((value) => value + 18)}>{en ? "Show more" : "시험 더 보기"}<span>{Math.min(limit, filtered.length)} / {filtered.length}</span></button></div>}
       {storageError && <p role="status" className="error">{en ? "Favorites cannot be saved in this browser." : "이 브라우저에 즐겨찾기를 저장할 수 없습니다."}</p>}

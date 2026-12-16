@@ -6,8 +6,8 @@ import { certificationCategories } from './certifications';
 export const categories = ["all", "cloud", "security", "networking", "data", "it-support", "business", "it", "electrical", "safety", "engineering", "service", "academic", "driving", "citizenship", "other"] as const;
 export type Category = typeof categories[number];
 export const categoryNames: Record<Locale, Record<Category, string>> = {
-  ko: { all: "전체", cloud: "클라우드", security: "보안", networking: "네트워크", data: "데이터", 'it-support': "IT 지원", business: "프로젝트·서비스 관리", it: "IT·데이터", electrical: "전기·전자", safety: "안전·환경", engineering: "건설·기계", service: "생활·서비스", academic: "진학·학력", driving: "운전", citizenship: "시민권", other: "기타" },
-  en: { all: "All", cloud: "Cloud", security: "Cybersecurity", networking: "Networking", data: "Data & databases", 'it-support': "IT support", business: "Project & service management", it: "IT & data", electrical: "Electrical", safety: "Safety & environment", engineering: "Engineering", service: "Life & services", academic: "School & equivalency", driving: "Driving", citizenship: "Citizenship", other: "Other" },
+  ko: { all: "전체", cloud: "클라우드", security: "보안", networking: "네트워크", data: "데이터", 'it-support': "IT 지원", business: "프로젝트·서비스 관리", it: "IT·데이터", electrical: "전기·전자", safety: "안전·환경", engineering: "건설·기계", service: "생활·서비스", academic: "진학·학력", driving: "운전", citizenship: "영주권·시민권", other: "기타" },
+  en: { all: "All", cloud: "Cloud", security: "Cybersecurity", networking: "Networking", data: "Data & databases", 'it-support': "IT support", business: "Project & service management", it: "IT & data", electrical: "Electrical", safety: "Safety & environment", engineering: "Engineering", service: "Life & services", academic: "School & equivalency", driving: "Driving", citizenship: "Immigration & citizenship", other: "Other" },
 };
 export function examName(route: LegacyRoute) {
   return (route.headings[0] || route.title || "Quizeey").replace(/\s*(기출문제|연습문제|Practice Questions)\s*$/i, "").trim();
@@ -32,6 +32,7 @@ export function examCategory(route: LegacyRoute): Exclude<Category, "all"> {
   const name = route.path + " " + examName(route);
   if (/\/(sat-|ged-)/i.test(route.path)) return "academic";
   if (/\/(california-dmv-permit|ontario-g1|bc-class-7-knowledge)$/.test(route.path)) return "driving";
+  if (route.path.includes("/immigration-practice/")) return "citizenship";
   if (/\/(canadian-citizenship|life-in-the-uk-test|australian-citizenship-test)$/.test(route.path)) return "citizenship";
   if (/nclex|llqp/i.test(name)) return "service";
   if (/sql|aws|azure|microsoft|ms-\d|az-\d|정보처리|정보보안|정보기기|정보관리|컴퓨터|컴활|컴퓨터활용|워드프로세서|사무자동화|웹디자인|게임|멀티미디어|네트워크|리눅스|전자계산|빅데이터|데이터|network|linux|comptia/i.test(name)) return "it";
@@ -58,6 +59,6 @@ export function readFavorites(raw: string | null): string[] {
   if (!raw || raw.length > 10000) return [];
   try {
     const value = JSON.parse(raw);
-    return value?.schema === 1 && Array.isArray(value.paths) && value.paths.length <= 250 && value.paths.every((path: unknown) => typeof path === "string" && /^\/(?:en\/)?[a-z0-9-]+$/.test(path)) ? [...new Set<string>(value.paths)] : [];
+    return value?.schema === 1 && Array.isArray(value.paths) && value.paths.length <= 250 && value.paths.every((path: unknown) => typeof path === "string" && /^\/(?:en\/)?(?:immigration-practice\/)?[a-z0-9-]+$/.test(path)) ? [...new Set<string>(value.paths)] : [];
   } catch { return []; }
 }

@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test';
+import { authoredQuestions } from '../src/lib/authored-practice';
+import { bcTrafficLightsPost } from '../src/lib/blog';
+import october from '../src/data/practice-2026-10.json' with { type: 'json' };
+
+test('BC traffic light guide connects both English entry points to a graded Class 7 answer', async ({ page }) => {
+  const post = bcTrafficLightsPost;
+  const examPath = '/en/bc-class-7-knowledge';
+  await page.goto('/en/blog');
+  await page.getByRole('link', { name: post.title, exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(post.title);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', post.description);
+  await expect(page.getByRole('link', { name: /ICBC/ })).toHaveAttribute('href', /icbc\.com\/assets\/.+drivers3\.pdf#page=9$/);
+  await page.getByText('Check your reasoning', { exact: true }).click();
+  await expect(page.getByText(/An empty intersection still requires a stop/)).toBeVisible();
+  await page.goto(examPath);
+  await page.getByRole('link', { name: post.title, exact: true }).click();
+  await page.getByRole('link', { name: 'Start the 30-question BC Class 7 practice set on Quizeey' }).click();
+  await expect(page).toHaveURL(new URL(post.practicePath, 'http://127.0.0.1:3100').href);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('BC Class 7 Learner Knowledge Test');
+  await expect(page.getByRole('progressbar', { name: 'Practice progress' })).toHaveAttribute('max', '30');
+  const firstChoice = await page.getByRole('radio').first().getAttribute('name');
+  const questions = authoredQuestions('251', 'en', 202610);
+  const question = questions.find(item => firstChoice === `answer-${item.id}`);
+  expect(question).toBeDefined();
+  await page.locator(`input[value="${question!.choices.find(choice => choice.correct)!.id}"]`).check();
+  await page.getByRole('button', { name: 'Check answer', exact: true }).click();
+  await expect(page.getByText('Correct.', { exact: true })).toBeVisible();
+  const original = october.groups.find(group => group.examIds.includes('251'))!.questions[questions.indexOf(question!)];
+  await expect(page.locator('.explanation-region .learning-content').first()).toHaveText(original.explanation);
+});

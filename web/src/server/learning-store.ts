@@ -28,7 +28,7 @@ export class LearningStore {
       const global = authoredCatalog.find(entry => entry.id === exam.id && entry.locale === "all");
       return global ? { ...exam, nameKo: global.name, nameEn: global.name } : exam;
     }), ...authoredCatalog.filter(exam => !existing.has(exam.id)).map(exam => ({
-      id: exam.id, nameKo: koreanCivicExams[exam.id]?.name ?? (exam.locale === "en" ? null : exam.name), nameEn: legacy.routes.find(route => route.testId === exam.id && route.locale === "en")?.headings[0] ?? null,
+      id: exam.id, nameKo: exam.nameKo ?? koreanCivicExams[exam.id]?.name ?? (exam.locale === "en" ? null : exam.name), nameEn: legacy.routes.find(route => route.testId === exam.id && route.locale === "en")?.headings[0] ?? null,
       slug: exam.slug, priority: 1000,
     }))];
   }

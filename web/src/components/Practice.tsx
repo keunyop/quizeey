@@ -152,7 +152,7 @@ function QuestionNavigator({ questions, question, locale, testId, progress, onNa
   return <details className="question-map" open>
     <summary><span><Icon name="grid" />{en ? "Questions & review" : "문제 목록·복습"}</span><span className="map-accuracy">{en ? 'Accuracy' : '정답률'} <strong>{stats.answered ? `${Math.round(stats.correct / stats.answered * 100)}%` : '—'}</strong></span></summary>
     <div className="map-content">
-      <div className="map-legend"><span><i className="dot-correct" />{en ? "Correct" : "정답"}</span><span><i className="dot-incorrect" />{en ? "Incorrect" : "오답"}</span><span><i />{en ? "Unanswered" : "미응답"}</span></div>
+      <div className="map-legend"><span><Icon className="map-status-correct" name="check" />{en ? "Correct" : "정답"}</span><span><Icon className="map-status-incorrect" name="close" />{en ? "Incorrect" : "오답"}</span><span><i />{en ? "Unanswered" : "미응답"}</span></div>
       <div className="question-grid">{questions.map((q, index) => {
         const answered = progress.attempts[q.id];
         const saved = progress.bookmarks.includes(q.id);
@@ -160,7 +160,10 @@ function QuestionNavigator({ questions, question, locale, testId, progress, onNa
         return <button key={q.id} className={answered ? answered.correct ? "map-correct" : "map-incorrect" : ""}
           aria-current={index === progress.index ? "step" : undefined}
           aria-label={`${en ? "Question" : "문제"} ${index + 1}, ${status}${saved ? en ? ", Bookmarked" : ", 북마크" : ""}`}
-          onClick={() => onNavigate(index)}>{index + 1}{saved && <Icon name="bookmark" />}</button>;
+          onClick={() => onNavigate(index)}>{index + 1}
+            {answered && <Icon className="map-status" name={answered.correct ? "check" : "close"} />}
+            {saved && <Icon className="map-bookmark" name="bookmark" />}
+          </button>;
       })}</div>
       <div className="question-meta"><a className="question-link" data-google-vignette="false" href={`?testId=${testId}&questId=${question.id}&verNbr=${question.version}`}><Icon name="link" />{en ? "Question link" : "문제 링크"}</a></div>
     </div>
@@ -275,7 +278,7 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
 
   if (!question) return <section className="panel result-panel" id="practice-result" tabIndex={-1}>
     {resumeDialog}
-    <div className="result-icon"><Icon name={stats.unanswered ? "book" : "check"} /></div>
+    <div className={stats.unanswered ? "result-icon result-pending" : "result-icon"}><Icon name={stats.unanswered ? "book" : "check"} /></div>
     {progress.reviewIds && <p className="eyebrow">{reviewLabel}</p>}
     <h2>{stats.unanswered ? en ? "Your practice results" : "학습 결과" : m.complete}</h2>
     <p className="result-score"><strong>{stats.correct}</strong><span> / {activeIds.length}</span></p>

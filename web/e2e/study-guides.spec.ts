@@ -33,6 +33,20 @@ test('English home, guides and practice sets form a usable path without JavaScri
   await context.close();
 });
 
+test('a mobile learner can open and grade the allergy-order example from the food safety guide', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/en/study-guides/servsafe-foodsafe-practice');
+  const sample = page.getByRole('link', { name: 'Try a question about an allergy order made with the wrong ingredient' });
+  await sample.focus();
+  await sample.press('Enter');
+  await expect(page).toHaveURL('/en/servsafe-food-handler?questId=8000023421&verNbr=202610');
+  await expect(page.locator('.question-prompt')).toContainText('A salad for a guest with a wheat allergy');
+  await page.getByRole('radio', { name: /Prepare a new salad with verified ingredients and clean equipment/ }).check();
+  await page.getByRole('button', { name: 'Check answer', exact: true }).click();
+  await expect(page.getByText('Correct.', { exact: true })).toBeVisible();
+  await expect(page.locator('.explanation-region .learning-content').first()).toContainText(/allergen/i);
+});
+
 test('unknown study guide returns 404', async ({ request }) => {
   expect((await request.get('/en/study-guides/not-a-guide')).status()).toBe(404);
 });

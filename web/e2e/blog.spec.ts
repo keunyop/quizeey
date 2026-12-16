@@ -274,7 +274,13 @@ test('cloud article leads from the guide to an answered Azure question', async (
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `../docs/seo/previews/cloud-responsibility-${width}.png`, fullPage: true });
   }
-  await page.getByRole('link', { name: 'Practise AZ-900 questions →', exact: true }).click();
+  const practiceLink = page.getByRole('link', { name: 'Practise AZ-900 questions →', exact: true });
+  await expect(practiceLink).toHaveAttribute('href', '/en/az-900?verNbr=202611');
+  await practiceLink.click();
+  await expect(page).toHaveURL(/\/en\/az-900\?verNbr=202611$/);
+  await expect(page.getByLabel('Exam set')).toHaveValue('202611');
+  await expect(page.getByRole('progressbar')).toHaveAttribute('max', '20');
+  await expect(page.locator('.practice-outline a').first()).toHaveAttribute('href', /questId=8300170001&verNbr=202611/);
   await page.locator('input[type="radio"]').first().check();
   await page.getByRole('button', { name: 'Check answer', exact: true }).click();
   await expect(page.locator('.answer-feedback')).toBeVisible();

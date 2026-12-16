@@ -58,7 +58,7 @@ test("both themes remain accessible at mobile and desktop sizes", async ({ page 
 test("all catalog exams offer the new set and native question identities through legacy APIs", async ({ request }) => {
   for (const exam of authoredCatalog) {
     const version = exam.firstVersion ?? 202610;
-    const name = version === 202611 ? '2026-11' : '2026-10';
+    const name = String(version).replace(/^(\d{4})(\d{2})$/, '$1-$2');
     const versions = await request.post("/versions", { data: { testId: exam.id } });
     expect(versions.status(), exam.slug).toBe(200);
     expect(await versions.json(), exam.slug).toEqual(expect.arrayContaining([expect.objectContaining({ verNm: name, verNbr: version })]));

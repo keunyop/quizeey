@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blogMetadata, blogPost, blogPostPath, blogPosts, findBlogPost, blogSitemap, blogStructuredData, printingPost, ccnaPost, sqldHavingPost, sqldLeftJoinPost, cookingInfectionPost, ccnaTroubleshootingPost } from './blog';
+import { franceSpainGuides, pairedBlogGuides, blogMetadata, blogPost, blogPostPath, blogPosts, findBlogPost, blogSitemap, blogStructuredData, printingPost, ccnaPost, sqldHavingPost, sqldLeftJoinPost, cookingInfectionPost, ccnaTroubleshootingPost } from './blog';
 import { publicSitemap } from './seo';
 
 describe('blog search publishing', () => {
@@ -7,10 +7,14 @@ describe('blog search publishing', () => {
     expect(new Set(blogPosts.map(post => post.path)).size).toBe(blogPosts.length);
     for (const post of blogPosts) {
       const url = 'https://quizeey.com' + post.path;
-      expect(blogMetadata('https://quizeey.com', true, post).alternates).toEqual({ canonical: url });
+      const paired = pairedBlogGuides(post.slug);
+      const languages = paired && { en: 'https://quizeey.com' + paired.en.path, ko: 'https://quizeey.com' + paired.ko.path };
+      expect(blogMetadata('https://quizeey.com', true, post).alternates).toEqual(paired ? { canonical: url, languages } : { canonical: url });
+      expect(blogSitemap('https://quizeey.com').find(entry => entry.url === url)?.alternates?.languages).toEqual(paired ? languages : undefined);
       expect(blogStructuredData('https://quizeey.com', post)['@graph'][0]).toMatchObject({ url, datePublished: post.date, dateModified: post.modified, inLanguage: post.locale === 'en' ? 'en' : 'ko-KR' });
       expect(findBlogPost(post.slug, post.locale)).toBe(post);
-      expect(findBlogPost(post.slug, post.locale === 'en' ? 'ko' : 'en')).toBeUndefined();
+      const otherLocale = post.locale === 'en' ? 'ko' : 'en';
+      expect(findBlogPost(post.slug, otherLocale)).toBe(paired?.[otherLocale]);
     }
   });
   it('publishes canonical Korean articles without advertising missing translations', () => {
@@ -19,9 +23,9 @@ describe('blog search publishing', () => {
     expect(metadata.alternates).toEqual({ canonical: origin + blogPostPath });
     expect(metadata.robots).toEqual({ index: true, follow: true });
     expect(publicSitemap(origin)).toEqual(expect.arrayContaining(blogSitemap(origin)));
-    for (const post of blogPosts) expect(blogSitemap(origin)).toContainEqual({ url: origin + post.path, lastModified: post.modified });
-    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe('2026-11-28');
-    expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe('2026-11-28');
+    for (const post of blogPosts) expect(blogSitemap(origin)).toContainEqual(expect.objectContaining({ url: origin + post.path, lastModified: post.modified }));
+    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(franceSpainGuides.ko.modified);
+    expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe(franceSpainGuides.en.modified);
     expect(findBlogPost(printingPost.slug, 'ko')).toBe(printingPost);
     expect(findBlogPost(printingPost.slug, 'en')).toBeUndefined();
     expect(findBlogPost(ccnaPost.slug, 'ko')).toBe(ccnaPost);

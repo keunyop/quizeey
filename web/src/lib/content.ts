@@ -25,6 +25,7 @@ export function learningHtml(input: string): string {
   return sanitizeHtml(preserveTechnicalTokens(input), {
     allowedTags: ["p", "br", "strong", "em", "b", "i", "u", "s", "sub", "sup", "ul", "ol", "li", "blockquote", "pre", "code", "table", "caption", "thead", "tbody", "tfoot", "tr", "th", "td", "img", "a", "span", "div"],
     allowedAttributes: {
+      p: [{ name: "lang", values: ["en", "ko"] }],
       a: ["href", "title", "rel"], img: ["src", "alt", "width", "height", "loading"],
       th: ["scope", "colspan", "rowspan"], td: ["colspan", "rowspan"],
     },

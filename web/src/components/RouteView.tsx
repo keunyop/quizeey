@@ -1,3 +1,5 @@
+import { immigrationPracticeSets } from '@/lib/immigration-practice-data';
+import { franceSpainGuides, germanyNewZealandGuides, residenceGuides } from '@/lib/blog';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { headers, cookies } from 'next/headers';
@@ -6,6 +8,7 @@ import { ExamSearch } from "./ExamSearch";
 import { RelatedStudyGuide, StudyGuideCards } from './StudyGuides';
 import { BlogDiscovery, SubnetDiscovery, CloudDiscovery, PrintingDiscovery, RoadSignsDiscovery, CcnaDiscovery, KoreanCookingDiscovery } from './Blog';
 import { ExamLink } from "./ExamLink";
+import { californiaDisclosurePost, bcTrafficLightsPost, foodsafeCrossContaminationPost } from '@/lib/blog';
 import { ExamHeading } from "./ExamHeading";
 import { CertificationNotice, CertificationPracticeLinks } from './CertificationContext';
 import { isRetiredExam } from '@/lib/certifications';
@@ -28,6 +31,13 @@ import { Icon } from "./Icon";
 import { canonicalPath,searchMetadata,pageStructuredData,serializeStructuredData } from '@/lib/seo';
 import { Monetization,AdSlot } from './Monetization';
 import { cookingAvailabilityDescription, koreanCookingPath, unavailableCookingExam } from '@/lib/cooking-availability';
+
+const immigrationGuidesByExam: Partial<Record<string, typeof residenceGuides>> = {
+  '273': germanyNewZealandGuides,
+  '274': germanyNewZealandGuides,
+  '275': franceSpainGuides,
+  '276': franceSpainGuides,
+};
 
 export type Query = Record<string, string | string[] | undefined>;
 export function queryParams(query: Query) {
@@ -130,6 +140,22 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const versions = exam.testId ? store.versions(exam.testId,locale) : [];
   if (exam.testId && input.verNbr && !versions.some(version => version.number === input.verNbr)) notFound();
   const examPath = exam.testId ? routesForExam(exam.testId, locale).find(route => !route.path.endsWith('/test'))?.path ?? path : path;
+  const immigration = examPath.includes('/immigration-practice/')
+    ? immigrationPracticeSets.find(set => examPath.endsWith('/' + set.slug))
+    : undefined;
+  const immigrationGuide = (immigrationGuidesByExam[exam.testId ?? ''] ?? residenceGuides)[locale];
+  let examDescription = exam.headings.slice(1);
+  if (exam.testId === '239' && locale === 'en') {
+    const version = input.verNbr || (input.questId ? publicBatch[0]?.version : undefined);
+    const set = version ? authoredSetSummary(exam.testId, locale, version) : undefined;
+    const topics = 'Practise CLF-C02 cloud concepts, security and compliance, AWS services, and billing and pricing.';
+    examDescription = set
+      ? [`The ${set.name} set contains ${set.count} original English practice questions with explanations. ${topics}`]
+      : [topics + ' Open a monthly set to see how many questions it contains.'];
+  }
+  const alternateLanguagePath = immigration
+    ? (locale === 'en' ? examPath.slice(3) : '/en' + examPath) + (input.questId ? `?questId=${input.questId}&verNbr=202612` : input.verNbr ? `?verNbr=${input.verNbr}` : '')
+    : locale === 'en' ? '/?lang=ko' : '/en?lang=en';
   const ontarioSet = path === '/en/ontario-g1' && exam.testId && implicitSet && input.count === undefined && publicBatch.length
     ? authoredSetSummary(exam.testId, locale)
     : undefined;
@@ -140,6 +166,14 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const pageContent = <>
         {copy ? <article className="static-copy" lang={copy.lang} dangerouslySetInnerHTML={{__html:copy.html}}/> : !exam.testId && exam.headings.length > 1 && <details className="exam-intro"><summary>{locale === "ko" ? "시험 소개" : "About this exam"}</summary>{exam.headings.slice(1).map((copy, i) => <p key={i}>{copy}</p>)}</details>}
         {exam.testId && <>
+          {immigration && <section className="exam-intro" aria-label={locale === 'ko' ? '연습 안내' : 'About this practice'}>
+            <p>{immigration.description[locale]}</p>
+            <details><summary>{locale === 'ko' ? '공식 학습 자료' : 'Official study resources'}</summary>
+              <ul>{immigration.sources.map(source => <li key={source.url}><a href={source.url}>{source.label}</a></li>)}</ul>
+              <p>{locale === 'ko' ? '자료 확인일' : 'Sources checked'} · {immigration.checkedOn}</p>
+            </details>
+            <p><a href={immigrationGuide.path}>{immigrationGuide.title}</a></p>
+          </section>}
           {locale === 'en' && <CertificationNotice examId={exam.testId} />}
           {ontarioSet && (input.verNbr !== ontarioSet.version || publicBatch.length < ontarioSet.count) && <a className="button-link" data-google-vignette="false" href={`${examPath}?verNbr=${ontarioSet.version}&count=${ontarioSet.count}`}>
             Practise all {ontarioSet.count} Ontario G1 questions<Icon name="arrow" />
@@ -161,6 +195,12 @@ export async function RouteView({ path, query }: { path: string; query: Query })
           {locale === 'en' && examPath === '/en/comptia-n10-009' && <SubnetDiscovery />}
           {locale === 'en' && examPath === '/en/az-900' && <CloudDiscovery />}
           {locale === 'en' && examPath === '/en/ontario-g1' && <RoadSignsDiscovery />}
+          {locale === 'en' && examPath === '/en/bc-class-7-knowledge' &&
+            <p><a href={bcTrafficLightsPost.path}>{bcTrafficLightsPost.title}</a></p>}
+          {locale === 'en' && examPath === '/en/california-real-estate-salesperson' &&
+            <p><a href={californiaDisclosurePost.path}>{californiaDisclosurePost.title}</a></p>}
+          {locale === 'en' && examPath === '/en/foodsafe-level-1' &&
+            <p><a href={foodsafeCrossContaminationPost.path}>{foodsafeCrossContaminationPost.title}</a></p>}
           {locale === 'ko' && examPath === '/sqlp-developer' && <BlogDiscovery />}
           {locale === 'ko' && examPath === '/craftsman-3D-printer-operation' && <PrintingDiscovery />}
           {locale === 'ko' && path === '/craftsman-cook-korean-food' && <KoreanCookingDiscovery />}
@@ -175,8 +215,9 @@ export async function RouteView({ path, query }: { path: string; query: Query })
     <a className="skip-link" href="#main">{m.main}</a>
     <header className="site-header"><a className="brand" href={home} translate="no"><img src="/img/letter-q.svg" width="30" height="30" alt="" />Quizeey</a>
       <nav aria-label={locale === "ko" ? "메인 메뉴" : "Main navigation"}>
+        <a href={locale === "en" ? "/en/blog" : "/blog"}>{locale === "en" ? "Blog" : "블로그"}</a>
         <ThemeToggle locale={locale} />
-        <a className="language-link" href={locale === "en" ? "/?lang=ko" : "/en?lang=en"} lang={locale === "en" ? "ko" : "en"}><Icon name="globe" />{locale === "en" ? "한국어" : "English"}</a>
+        <a className="language-link" href={alternateLanguagePath} lang={locale === "en" ? "ko" : "en"}><Icon name="globe" />{locale === "en" ? "한국어" : "English"}</a>
       </nav>
     </header>
     <main id="main" className={`container ${isHome ? "home-container" : exam.testId ? `study-container google-anno-skip${commentsEnabled ? " study-with-comments" : ""}` : ""}`}>
@@ -199,12 +240,12 @@ export async function RouteView({ path, query }: { path: string; query: Query })
         </details>
         {locale === 'en' && <details className="exam-directory retired-directory"><summary>Retired exam archives</summary><p>Original URLs and questions remain available. Open an archive for retirement information and related study paths.</p><nav aria-label="Retired exam links"><ul>{examRoutes.filter(r => isRetiredExam(r.testId)).map(r => <li key={r.path}><ExamLink href={r.path}>{examName(r)} — Retired</ExamLink></li>)}</ul></nav></details>}
         </> : exam.testId && commentsEnabled ?
-        <ExamComments key={`${exam.testId}:${locale}`} examId={exam.testId} locale={locale} title={examName(exam)} description={exam.headings.slice(1)}>{pageContent}</ExamComments> : <>
+        <ExamComments key={`${exam.testId}:${locale}`} examId={exam.testId} locale={locale} title={examName(exam)} description={examDescription}>{pageContent}</ExamComments> : <>
         {!exam.testId && <a className="back-link" href={home}><Icon name="back" />{m.home}</a>}
-        {exam.testId ? <ExamHeading title={examName(exam)} locale={locale} description={exam.headings.slice(1)} /> : <div className="page-heading"><h1>{exam.headings[0] || exam.title || "Quizeey"}</h1></div>}
+        {exam.testId ? <ExamHeading title={examName(exam)} locale={locale} description={examDescription} /> : <div className="page-heading"><h1>{exam.headings[0] || exam.title || "Quizeey"}</h1></div>}
         {pageContent}
       </>}
     </main>
-    <footer className="site-footer"><div><a className="brand footer-brand" href={home} translate="no"><img src="/img/letter-q.svg" width="22" height="22" alt="" />Quizeey</a><span className="footer-note">{locale === "ko" ? "한 문제씩, 더 가까이." : "One question closer."}</span></div><nav aria-label={locale === "ko" ? "사이트 정보" : "Site information"}>{locale === 'ko' && <a href="/blog">블로그</a>}<a href={locale === "en" ? "/en/about" : "/about"}>{locale === "ko" ? "소개" : "About"}</a><a href={locale === "en" ? "/en/privacy" : "/privacy"}>{locale === "ko" ? "개인정보처리방침" : "Privacy"}</a><SubmissionDialog locale={locale}/></nav></footer>
+    <footer className="site-footer"><div><a className="brand footer-brand" href={home} translate="no"><img src="/img/letter-q.svg" width="22" height="22" alt="" />Quizeey</a><span className="footer-note">{locale === "ko" ? "한 문제씩, 더 가까이." : "One question closer."}</span></div><nav aria-label={locale === "ko" ? "사이트 정보" : "Site information"}><a href={locale === 'ko' ? '/blog' : '/en/blog'}>{locale === 'ko' ? '블로그' : 'Blog'}</a><a href={locale === "en" ? "/en/about" : "/about"}>{locale === "ko" ? "소개" : "About"}</a><a href={locale === "en" ? "/en/privacy" : "/privacy"}>{locale === "ko" ? "개인정보처리방침" : "Privacy"}</a><SubmissionDialog locale={locale}/></nav></footer>
   </Monetization>;
 }

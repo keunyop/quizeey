@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-09-daily",
+  "run_id": "2026-12-14-daily",
   "mode": "daily",
-  "status": "immigration_practice_verified_live",
-  "last_report": "reports/2026-12-09-daily.md",
+  "status": "daily_20261214_locally_verified_pending_production",
+  "last_report": "reports/2026-12-14-daily.md",
   "private_state": ".modernization/quizeey-ops/state.json",
-  "branch": "docs/20261124-release-readback",
+  "branch": "master_for_requested_release",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "master_b1f87f1_production_READY",
+  "release": "previous_fr_es_ca0f5cc_READY_current_change_pending",
   "foodsafe_first_answer_entry": {
     "release_sha": "a70746c02a94f79146d501153a3d5b974117d798",
     "article": "/en/blog/foodsafe-level-1-cross-contamination",
@@ -43,7 +43,7 @@
     "OPS-05",
     "OPS-06"
   ],
-  "last_journal": "journal/2026-12-09.md",
+  "last_journal": "journal/2026-12-14.md",
   "google_connection": {
     "ga4": "public_tag_present_api_unverified",
     "gsc": "public_domain_verification_present_api_unverified",
@@ -55,9 +55,9 @@
     "cadence": "weekly_core_monthly_financial",
     "status": "nov24_six_core_categories_present_partial_validated_GA4_anomalies_timezone_finality_test_id_landing_scope_unresolved"
   },
-  "next": "Observe organic landings to first answers across five immigration paths and await post-change catalog ad data.",
-  "manual_skill_check": "Independent cross-language content, government-source and integration review passed.",
-  "automated_skill_validation": "타입 검사, 린트, 빌드, 단위 검사 195개와 브라우저 검사 188개가 통과했다. 브라우저 검사는 최초 186개 통과 후 새 분류와 12월판을 반영한 기존 검사 2개를 재실행했다. 격리 DB와 Auth를 켰고, 합성 광고 7개 시나리오의 실제 광고 요청은 0건이었다.",
+  "next": "Confirm the Git-triggered production release and affected pages for the December 14 changes. Observe verified GSC paths and GA4 first answers after release, continue monitoring the five immigration practice paths, and await post-change catalog ad data.",
+  "manual_skill_check": "Independent review confirmed the AZ-900 and AWS practice-set behavior, the localized immigration links, and preservation of the existing default paths and locales.",
+  "automated_skill_validation": "?? ??, ??, ?? ?? 195?? ??? ????. ?? ?? ???? ??? 198/200???, ?? ??? ?? ???? ??? 9/9?? ????. ?? PostgreSQL?Auth? ???? ?? ?? 7?? ?? ?? ?? ?? ????.",
   "write_receipts": [
     {
       "kind": "git_documentation_release",
@@ -403,7 +403,7 @@
     "core_six_categories": "present",
     "remaining": "GA4 session/detail discrepancy and ad-event users/count anomaly; timezone/finality; test_id reception; landing exhaustiveness; optional country cross-dimensions; monthly finalized earnings/costs"
   },
-  "release_scope": "explicit_followup_for_reviewed_barista_steaming_guide_only",
+  "release_scope": "AZ-900 November practice link, English AWS selected-set copy, and localized immigration guide links.",
   "revenue_review": {
     "date": "2026-11-25",
     "status": "provisional_adsense_recomputed_cost_and_margin_unmeasured"
@@ -416,7 +416,8 @@
     "article": "/blog/barista-2-milk-steaming-microfoam",
     "window": "2026-11-26..2026-12-23",
     "status": "unmeasured",
-    "signals": "GSC page/query and GA4 Barista practice starts separately when attribution is verified"
+    "signals": "GSC page/query and GA4 Barista practice starts separately when attribution is verified",
+    "release_scope": "explicit_followup_for_reviewed_barista_steaming_guide_only"
   },
   "report_inbox_status_2026_11_27": "weekly_partial_scopes_validated_matching_landing_breakdown_missing",
   "sqlp_ranking_observation": {
@@ -544,5 +545,63 @@
     "impact": "unmeasured",
     "question_count_per_path": 20,
     "expansion_report": "reports/2026-12-09-immigration-20.md"
+  },
+  "germany_new_zealand_followup": {
+    "vancouver_run_date": "2026-12-10",
+    "source_check_date_utc": "2026-12-11",
+    "status": "verified_live",
+    "sets": {
+      "273": "Germany settlement and citizenship",
+      "274": "New Zealand permanent residence and citizenship"
+    },
+    "article": "/blog/germany-new-zealand-permanent-residence-citizenship-test",
+    "next": "Observe search landings and first answers during the first 28 full days after release.",
+    "commit": "e579909b51c5c1cf12d5a00842160030405c038b",
+    "deployment": "dpl_BcnyiEH4BfsHQF91DUBUL6gG8WK9"
+  },
+  "france_spain_practice": {
+    "status": "verified_live",
+    "version": 202612,
+    "exam_ids": [
+      "275",
+      "276"
+    ],
+    "questions_per_country": 20,
+    "locales": [
+      "en",
+      "ko"
+    ],
+    "guide": "/blog/france-spain-permanent-residence-citizenship-test",
+    "demand_source": "OECD International Migration Outlook 2026, 2025 permanent-type inflows",
+    "impact": "unmeasured",
+    "evaluation": "Observe GSC page impressions and clicks, and GA4 first answers separately when available, for 28 full days following release.",
+    "local_verification": {
+      "unit": 195,
+      "browser_first_pass": 198,
+      "browser_total": 199,
+      "browser_focused_final_build_pass": 18,
+      "focused_unit_final_content_pass": 15,
+      "mock_ads": 7,
+      "db_auth_fixtures": true
+    },
+    "commit": "ca0f5ccd51c7872105796ec2f7d65abc0505c217",
+    "deployment": "dpl_F1HaQWhxvDz9qeV2th1fN68VpHet"
+  },
+  "daily_20261214": {
+    "status": "verified_locally_pending_production",
+    "scope": [
+      "AZ-900 article CTA to November set",
+      "AWS English selected-set copy",
+      "localized immigration guides"
+    ],
+    "growth_and_first_answer_effect": "unmeasured",
+    "question_report_outcome": "reviewed_existing_explanation_correct_no_content_change",
+    "checks": {
+      "unit": 195,
+      "browser_initial": "198/200",
+      "browser_final_focused": "9/9",
+      "mock_ads": 7,
+      "db_auth": true
+    }
   }
 }

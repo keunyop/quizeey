@@ -8,7 +8,7 @@ export interface AdPort<T extends object> {
   initialize: (slot: T, slotId: string) => void;
 }
 export const PUBLISHER = "ca-pub-8362228066874729";
-export const AD_POLICY_VERSION = "balanced_v1";
+export const AD_POLICY_VERSION = "balanced_v2";
 const SLOTS = new Set(["1033140566", "8990988805"]);
 export class AdLifecycle<T extends object> {
   private script: Promise<void> | undefined;

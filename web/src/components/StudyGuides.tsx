@@ -44,6 +44,7 @@ function GuidePracticeLinks({ guide }: { guide: StudyGuide }) {
       return <li key={item.path}>
         <h3><ExamLink href={item.path}>{examName(exam)} practice</ExamLink></h3>
         <p>{item.focus}</p>
+        {item.sample && <p><a data-google-vignette="false" href={`${item.path}?questId=${item.sample.questionId}&verNbr=${item.sample.version}`}>{item.sample.label}</a></p>}
         {set && <p className="guide-question-count"><a data-google-vignette="false" href={`${item.path}?verNbr=${set.version}`}>{set.count} questions with answers and explanations</a></p>}
       </li>;
     })}</ul>
