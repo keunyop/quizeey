@@ -4,6 +4,7 @@ import { findRoute,legacy,parseQuery,routesForExam,type LegacyRoute,type Locale 
 import { examName } from './exam-catalog';
 import { authoredSetSummary, authoredSetSummaries, isAuthoredVersion, authoredVersionLabel } from './authored-practice';
 import { studyGuideSitemap } from './study-guides';
+import { mathSet } from './math-practice';
 import { blogSitemap } from './blog';
 import { certificationFor } from './certifications';
 import { irelandSpsvPath, irelandSpsvForm } from './ireland-spsv';
@@ -42,6 +43,11 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
         ? `${name} ${authored.name} 회차: 정답과 해설이 있는 연습문제 ${authored.count}개.`
         : `${name}, ${authored.name}: ${authored.count} practice questions with answers and explanations.`;
       if (authored.scope && exam.template !== 'authored-practice') description += ` ${authored.scope}`;
+      const math = mathSet(exam.testId, input.verNbr);
+      if (math) {
+        title = `${math.name} Practice on Ratios, Rates and Percentages - Quizeey`;
+        description = `${math.scope} Try ${authored.count} free questions with worked explanations and a score by topic.`;
+      }
       if (locale === 'ko' && koreanCivicExams[exam.testId]) {
         description = `${name}의 영어 연습문제 ${authored.count}개를 풀고 정답과 영어 해설을 확인하세요.`;
       }

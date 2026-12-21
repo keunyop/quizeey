@@ -1,13 +1,24 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-14-daily",
-  "mode": "daily",
-  "status": "daily_20261214_locally_verified_pending_production",
-  "last_report": "reports/2026-12-14-daily.md",
+  "run_id": "2026-12-21-math",
+  "mode": "content",
+  "status": "math_verified_locally_pending_production_readback",
+  "last_report": "reports/2026-12-21-math.md",
   "private_state": ".modernization/quizeey-ops/state.json",
-  "branch": "master_for_requested_release",
+  "branch": "growth/math-practice",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "previous_fr_es_ca0f5cc_READY_current_change_pending",
+  "release": "previous_f31e352_READY_math_pending",
+  "math_practice": {
+    "exam_ids": ["243", "245"],
+    "version": 202612,
+    "questions_per_exam": 20,
+    "locale": "en",
+    "review": "independent_content_and_code_passed",
+    "checks": { "unit": 200, "browser": 210, "mock_ads": 7, "db_auth": true, "skipped": 0 },
+    "monetization": "classroom_license_inquiries_via_feedback",
+    "impact": "unmeasured",
+    "next": "Check verified production revision before the next 20-question batch. Observe 28 complete days after release."
+  },
   "foodsafe_first_answer_entry": {
     "release_sha": "a70746c02a94f79146d501153a3d5b974117d798",
     "article": "/en/blog/foodsafe-level-1-cross-contamination",
@@ -34,7 +45,7 @@
     "pre_window": "2026-11-02..2026-11-29",
     "post_window": "2026-12-01..2026-12-28"
   },
-  "schedule": "not_registered",
+  "schedule": "English practice, 20 original questions each Monday and Thursday. First scheduled run 2026-12-24.",
   "active_items": [
     "OPS-01",
     "OPS-02",
@@ -43,7 +54,7 @@
     "OPS-05",
     "OPS-06"
   ],
-  "last_journal": "journal/2026-12-14.md",
+  "last_journal": "journal/2026-12-21.md",
   "google_connection": {
     "ga4": "public_tag_present_api_unverified",
     "gsc": "public_domain_verification_present_api_unverified",

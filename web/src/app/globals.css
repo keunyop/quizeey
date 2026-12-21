@@ -262,6 +262,12 @@ fieldset:disabled .choice { cursor:default; }
 .result-stats strong { font-size:21px; }
 .result-stats span { color:var(--muted); font-size:12px; }
 .result-panel .actions { justify-content:center; }
+.topic-results { max-width:480px; margin:0 auto 24px; text-align:left; }
+.topic-results h3 { margin:0 0 8px; font-size:17px; }
+.topic-results > div { padding:10px 0; border-top:1px solid var(--line); }
+.topic-results p { margin:0; }
+.topic-results p:first-child { display:flex; justify-content:space-between; gap:4px 12px; flex-wrap:wrap; font-variant-numeric:tabular-nums; }
+.topic-results p + p,.topic-results small { margin-top:4px; color:var(--muted); font-size:14px; }
 .result-panel > .text-button { margin-top:12px; }
 .preview-notice { margin:0 0 24px; padding:14px 18px; border:1px solid var(--line); border-radius:10px; background:var(--blue-soft); font-size:13px; }
 .preview-notice p { margin:6px 0; }
@@ -295,6 +301,7 @@ fieldset:disabled .choice { cursor:default; }
 .submission-heading button { font-size:24px; }
 .submission-dialog label { display:block;margin:12px 0 6px;font-size:14px; }
 .submission-dialog textarea,.submission-dialog select { width:100%; }
+.submission-dialog input { width:100%; padding:8px 10px; min-height:44px; border-radius:8px; border:1px solid var(--control-line); background:var(--surface); color:var(--ink); }
 .submission-dialog textarea { padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical; }
 .admin-dashboard { margin:24px 0 40px; }
 .admin-stats { display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px; }
@@ -509,6 +516,28 @@ input::placeholder,textarea::placeholder { color:var(--muted); opacity:1; }
 .guide-practice-links { padding:0; list-style:none; }
 .guide-practice-links li { border:1px solid var(--line); border-radius:10px; background:var(--surface); padding:18px; margin:14px 0; }
 .guide-practice-links h3 { margin:0 0 8px; font-size:17px; }
+.math-options { display:grid; line-height:1.5; gap:4px; padding:12px 0 8px; border-block:1px solid var(--line); }
+.math-options > div { display:flex; flex-wrap:wrap; gap:0 24px; }
+.math-options a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; }
+.math-options a:first-child { font-weight:600; }
+.worksheet-options { display:flex; flex-wrap:wrap; gap:12px; }
+.worksheets h3 { margin:24px 0 8px; font-size:17px; }
+.worksheet { display:none; }
+@media print {
+  body:has(.worksheet[data-printing]) { background:white; color:black; color-scheme:light; }
+  body:has(.worksheet[data-printing]) :is(.site-header,.site-footer,.skip-link,.guide-breadcrumb,.guide-related,.privacy-controls),
+  .study-guide-article:has(.worksheet[data-printing]) > :not(.worksheets),
+  .worksheets:has(.worksheet[data-printing]) > :not(.worksheet-options),
+  .worksheet-options:has(.worksheet[data-printing]) > button { display:none; }
+  .guide-container:has(.worksheet[data-printing]),.study-guide-article:has(.worksheet[data-printing]),
+  .study-guide-article > .worksheets:has(.worksheet[data-printing]),.worksheet-options { display:block; max-width:none; margin:0; padding:0; }
+  .worksheet[data-printing] { display:block; font:11pt/1.45 Arial,sans-serif; color:black; }
+  .worksheet h2 { margin:0; font-size:16pt; }
+  .worksheet ol { list-style:decimal; padding-left:22px; }
+  .worksheet li { break-inside:avoid; margin:0 0 16pt; }
+  .worksheet li div { display:flex; flex-wrap:wrap; gap:4pt 22pt; margin:6pt 0 20pt; }
+  .worksheet-key { break-before:page; }
+}
 .guide-practice-links p { margin:8px 0 0; }
 .guide-question-count { font-size:14px; }
 @media(max-width:760px) { .study-guide-cards { grid-template-columns:1fr; } .study-guide-discovery { padding:18px; } }

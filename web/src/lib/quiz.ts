@@ -1,5 +1,6 @@
 export type Choice = { id: string; text: string; correct: boolean; position: number };
 export type Question = {
+  topic?: string;
   id: string; testId: string; locale: "ko" | "en"; version: number; versionName: string;
   text: string; explanation: string|null; choices: Choice[]; preserveOrder: boolean;
   questionNumber?: number; reference?: string | null; authored?: boolean; contentLocale?: "ko" | "en";

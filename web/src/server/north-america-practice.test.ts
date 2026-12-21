@@ -67,7 +67,9 @@ it("serves both pages and direct IDs from the hosted-content overlay and keeps E
     const octoberVersion = { id: String(8_100_000_000 + Number(exam.id)), number: 202610, name: "2026-10" };
     expect(learning.versions(exam.id, "en")).toEqual(exam.id === "252"
       ? [{ id: "8400000252", number: 202611, name: "2026-11" }, octoberVersion]
-      : [octoberVersion]);
+      : ['243', '245'].includes(exam.id)
+        ? [{ id: String(8_600_000_000 + Number(exam.id)), number: 202612, name: '2026-12' }, octoberVersion]
+        : [octoberVersion]);
     const koreanRoute = findRoute(`/${exam.slug}`);
     const koreanName = learning.exams.find(item => item.id === exam.id)?.nameKo;
     if (exam.id === '252') {

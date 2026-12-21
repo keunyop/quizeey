@@ -48,12 +48,13 @@ export class LearningStore {
     const total = (isAuthoredVersion(version) ? 0 : this.base.pagination(id, locale, version, page).total) + additional;
     return { page, total, pages: Math.max(1, Math.ceil(total / 20)) };
   }
-  sessionQuestions(id: string, locale: Locale, version: number, count: number, seed: string) {
+  sessionQuestions(id: string, locale: Locale, version: number, count: number, seed: string, beforeDecember = false) {
     const archived = isAuthoredVersion(version) ? [] : this.base.sessionQuestions(id, locale, version);
     const authored = !version ? allAuthoredQuestions(id, locale) : authoredQuestions(id, locale, version);
     const pool = [...archived, ...authored];
     if (version) return pool.slice(0, count);
-    const savedPrefix = savedRandomPrefixes.get(id);
+    // Keep the old pool only when resuming a pre-expansion math session.
+    const savedPrefix = beforeDecember && (id === '243' || id === '245') ? 30 : savedRandomPrefixes.get(id);
     if (!savedPrefix) return sampleQuestions(pool, count, seed);
     // Keep the old seeded pool at the front so saved answer order still matches.
     return [

@@ -1,6 +1,8 @@
 import { SubnetDiscovery, CloudDiscovery } from './Blog';
 import { headers } from 'next/headers';
 import { authoredSetSummary } from '@/lib/authored-practice';
+import { mathSets, mathVersion, mathGuide } from '@/lib/math-practice';
+import { MathWorksheets } from './MathWorksheets';
 import { findRoute } from '@/lib/contracts';
 import { examName } from '@/lib/exam-catalog';
 import { environment } from '@/lib/environment';
@@ -41,8 +43,17 @@ function GuidePracticeLinks({ guide }: { guide: StudyGuide }) {
       const exam = findRoute(item.path);
       if (!exam?.testId) return null;
       const set = authoredSetSummary(exam.testId, 'en');
+      const math = mathSets.find(entry => entry.id === exam.testId);
       return <li key={item.path}>
         <h3><ExamLink href={item.path}>{examName(exam)} practice</ExamLink></h3>
+        {math && <div className="math-options">
+          <strong>Ratios, rates and percentages</strong>
+          <span>Check your score by topic and revisit missed questions.</span>
+          <div>
+            <ExamLink href={`${math.path}?verNbr=${mathVersion}&count=5`}>Try 5 {math.name} questions</ExamLink>
+            <ExamLink href={`${math.path}?verNbr=${mathVersion}&count=${math.questions.length}`}>Practice all {math.questions.length}</ExamLink>
+          </div>
+        </div>}
         <p>{item.focus}</p>
         {item.sample && <p><a data-google-vignette="false" href={`${item.path}?questId=${item.sample.questionId}&verNbr=${item.sample.version}`}>{item.sample.label}</a></p>}
         {set && <p className="guide-question-count"><a data-google-vignette="false" href={`${item.path}?verNbr=${set.version}`}>{set.count} questions with answers and explanations</a></p>}
@@ -83,6 +94,7 @@ export async function StudyGuideView({ guide }: { guide?: StudyGuide }) {
         <p className="guide-introduction">{guide?.introduction ?? 'Choose a subject below to find practice questions, a review method and official resources. Each guide connects a study goal to the English question sets available on Quizeey.'}</p>
         {guide ? <>
           <GuidePracticeLinks guide={guide} />
+          {guide.slug === mathGuide && <MathWorksheets />}
           {guide.slug === 'current-certification-exam-versions' && <SubnetDiscovery />}
           {guide.slug === 'aws-azure-certification-practice' && <CloudDiscovery />}
           {guide.sections.map(section => <section key={section.heading}>

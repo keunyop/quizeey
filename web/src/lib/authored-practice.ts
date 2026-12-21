@@ -8,6 +8,7 @@ import catalog from "@/data/exam-catalog.json" with { type: "json" };
 import type { Locale } from "./contracts";
 import type { Question } from "./quiz";
 import { practiceDisplayCopy } from "./practice-display-copy";
+import { mathSet, mathSets, mathVersion } from "./math-practice";
 
 export const authoredVersion = 202610;
 export const authoredVersionName = "2026-10";
@@ -26,8 +27,11 @@ export function authoredDefaultLocale(examId: string): Locale {
   const locale = catalogById.get(examId)?.locale;
   return locale === "en" || locale === "all" ? "en" : "ko";
 }
-type AuthoredItem = (typeof content.groups)[number]["questions"][number] & { source: string; locale?: string };
+type AuthoredItem = (typeof content.groups)[number]["questions"][number] & { source: string; locale?: string; topic?: string };
 const bySet = new Map<number, Map<string, AuthoredItem[]>>();
+bySet.set(mathVersion, new Map(mathSets.map(set => [
+  set.id, set.questions.map(item => ({ ...item, source: set.source, locale: "en" })),
+])));
 for (const [version, data] of [[202610, content], [202611, november]] as const) {
   const byExam = new Map<string, AuthoredItem[]>();
   bySet.set(version, byExam);
@@ -58,7 +62,7 @@ export function authoredVersionId(examId: string, version = authoredVersion) {
 
 export function authoredSetSummary(examId: string, locale: Locale, version = authoredVersion) {
   if (examId === irelandSpsvExamId) return irelandSpsvSummary(locale, version);
-  if (version === 202612) {
+  if (version === 202612 && immigrationById.has(examId)) {
     const set = immigrationById.get(examId);
     if (!set) return undefined;
     return { count: set.questions.length, version, name: authoredVersionLabel(version), scope: set.description[locale], languages: [locale] };
@@ -71,7 +75,7 @@ export function authoredSetSummary(examId: string, locale: Locale, version = aut
   if (!items.length) return undefined;
   return {
     count: items.length, version, name: authoredVersionLabel(version),
-    scope: koreanCopy?.description ?? (version === 202611 && !exam.firstVersion ? undefined : practiceDisplayCopy(exam.practiceScope)),
+    scope: mathSet(examId, version)?.scope ?? koreanCopy?.description ?? (version === 202611 && !exam.firstVersion ? undefined : practiceDisplayCopy(exam.practiceScope)),
     languages: [...new Set(items.map(item => /[\uac00-\ud7a3]/.test(item.prompt) ? "ko" as const : "en" as const))],
   };
 }
@@ -89,7 +93,7 @@ export function allAuthoredQuestions(examId: string, locale: Locale): Question[]
 
 export function authoredQuestions(examId: string, locale: Locale, version = authoredVersion): Question[] {
   if (examId === irelandSpsvExamId) return irelandSpsvQuestions(locale, version);
-  if (version === 202612) {
+  if (version === 202612 && immigrationById.has(examId)) {
     const set = immigrationById.get(examId);
     return set?.questions.map((item, index) => ({
       id: authoredQuestionId(examId, index, version), testId: examId, locale, version,
@@ -113,6 +117,7 @@ export function authoredQuestions(examId: string, locale: Locale, version = auth
     if (item.locale && item.locale !== sourceLocale) return [];
     const rotation = (Number(examId) + index) % 4;
     return [{
+      ...(item.topic ? { topic: item.topic } : {}),
       id: authoredQuestionId(examId, index, version), testId: examId, locale, version,
       versionName: authoredVersionLabel(version), questionNumber: index + 1, authored: true,
       contentLocale: /[\uac00-\ud7a3]/.test(item.prompt) ? "ko" : "en",
@@ -121,7 +126,8 @@ export function authoredQuestions(examId: string, locale: Locale, version = auth
       preserveOrder: true,
       choices: item.choices.map((_, position) => {
         const original = (position + rotation) % 4;
-        const choiceBase = version === 202611 ? 9_200_000_000 + Number(examId) * 10_000 : extendedIds(examId) ? 9_100_000_000 + Number(examId) * 10_000 : 9_000_000_000 + Number(examId) * 1000;
+        const choiceBase = version === 202612 ? 9_300_000_000 + Number(examId) * 10_000 :
+          version === 202611 ? 9_200_000_000 + Number(examId) * 10_000 : extendedIds(examId) ? 9_100_000_000 + Number(examId) * 10_000 : 9_000_000_000 + Number(examId) * 1000;
         return { id: String(choiceBase + index * 10 + original), position: position + 1, text: escape(item.choices[original]), correct: original === 0 };
       }),
     }];

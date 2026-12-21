@@ -1,0 +1,486 @@
+{
+  "243": [
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "easy",
+      "prompt": "A mosaic contains 48 tiles, all blue or gold. The ratio of blue tiles to gold tiles is 5 to 3. How many blue tiles are there?",
+      "choices": [
+        "30",
+        "6",
+        "18",
+        "40"
+      ],
+      "explanation": "The 8 equal parts contain 48 ÷ 8 = 6 tiles each. Blue accounts for 5 parts, so 5 × 6 = 30 tiles. The value 6 counts one part, 18 counts the gold tiles, and 40 would leave only 8 gold tiles, a ratio of 5 to 1."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "easy",
+      "prompt": "Of the 240 submissions to a film festival, 35% were documentaries. How many documentaries did the festival receive?",
+      "choices": [
+        "84",
+        "35",
+        "72",
+        "156"
+      ],
+      "explanation": "Multiply 240 by 0.35 to get 84 documentaries. The number 35 describes a group of 100 submissions, 72 is only 30% of 240, and 156 counts the films in other categories."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "easy",
+      "prompt": "A sensor records 180 readings every 12 seconds at a constant rate. For a positive integer t, which expression gives the number of readings recorded in t seconds?",
+      "choices": [
+        "15t",
+        "180t",
+        "12t",
+        "t/15"
+      ],
+      "explanation": "Divide 180 by 12 to find the rate of 15 readings per second. Multiplying by t gives 15t. Using 180t assigns a full batch to each second, 12t treats the batch duration as a rate, and t/15 assumes one reading every 15 seconds."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "easy",
+      "prompt": "The number of seats in a workshop grew from 30 to 36. By what percentage did the number of seats increase?",
+      "choices": [
+        "20%",
+        "6%",
+        "16.7%",
+        "120%"
+      ],
+      "explanation": "The gain was 6 seats. Divide by the starting 30 and multiply by 100 to get 20%. The value 6 is a count, 16.7% uses the final 36 as the base, and 120% describes the entire new capacity relative to the old one."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "easy",
+      "prompt": "An escalator moves at 0.6 meter per second. At this rate, how many meters does a step travel in 1.5 minutes?",
+      "choices": [
+        "54",
+        "0.9",
+        "36",
+        "90"
+      ],
+      "explanation": "Convert 1.5 minutes to 90 seconds, then multiply by 0.6 to get 54 meters. The value 0.9 treats minutes as seconds, 36 covers only one minute, and 90 is the elapsed time in seconds."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "After a 12% reduction in file size, a video occupies 308 megabytes. How many megabytes did it occupy before the reduction?",
+      "choices": [
+        "350",
+        "271.04",
+        "344.96",
+        "320"
+      ],
+      "explanation": "The remaining 88% equals 308 megabytes, so the original size was 308 ÷ 0.88 = 350. Multiplying by 0.88 again gives 271.04. Adding 12% of the smaller file gives 344.96, while 320 treats the reduction as 12 megabytes."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "medium",
+      "prompt": "A park covers 2.5 square kilometers and has 15,000 trees. What is its average tree density per hectare? Use 1 square kilometer = 100 hectares.",
+      "choices": [
+        "60",
+        "150",
+        "600",
+        "6,000"
+      ],
+      "explanation": "The park covers 2.5 × 100 = 250 hectares. Divide 15,000 by 250 to get 60 trees per hectare. The value 150 uses only 100 hectares, 600 uses 25 hectares, and 6,000 is the density per square kilometer."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "A rectangle has a fixed width. Its length increases by 15% and its new area is 92 square centimeters. What was its original area in square centimeters?",
+      "choices": [
+        "80",
+        "78.2",
+        "77",
+        "105.8"
+      ],
+      "explanation": "With width fixed, area increases by the same factor as length. The original area was 92 ÷ 1.15 = 80. Subtracting 15% of the new area gives 78.2, subtracting 15 square centimeters gives 77, and applying another increase gives 105.8."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "medium",
+      "prompt": "An orchestra has 24 string players and 16 wind players. Only wind players join. How many must join for the ratio of string players to wind players to be 6 to 5?",
+      "choices": [
+        "4",
+        "5",
+        "8",
+        "20"
+      ],
+      "explanation": "The 24 string players represent 6 groups of 4, so the orchestra needs 5 × 4 = 20 wind players. Subtract the existing 16 to get 4 new players. Adding 5 would give 21 wind players, adding 8 would make the sections equal, and 20 is the target total."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "The share of commuters who cycle rose from 20% to 26%. What was the relative percent increase in that share?",
+      "choices": [
+        "30%",
+        "6%",
+        "23.1%",
+        "130%"
+      ],
+      "explanation": "The gain was 6 percentage points. Relative to the initial share, 6 ÷ 20 = 0.30, or 30%. The 6% choice confuses points with relative change. Dividing by the new share gives about 23.1%, while 130% expresses the entire new share as a percentage of the old share."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "medium",
+      "prompt": "On a map, 2 centimeters represent 5 kilometers. A lake covers 12 square centimeters on the map. What is the actual area of the lake in square kilometers?",
+      "choices": [
+        "75",
+        "30",
+        "60",
+        "300"
+      ],
+      "explanation": "Each centimeter represents 2.5 kilometers, so each square centimeter represents 2.5 × 2.5 = 6.25 square kilometers. The lake covers 12 × 6.25 = 75 square kilometers. The value 30 scales only one dimension. Using 5 as the area factor gives 60, and using 5 as the length factor gives 300."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "A student scored 18% more points in a second round than in a first round. If the student scored p points in the second round, which expression gives the increase in points?",
+      "choices": [
+        "0.18p/1.18",
+        "0.18p",
+        "p/1.18",
+        "1.18p"
+      ],
+      "explanation": "The first score was p/1.18, so the increase was 18% of that score, or 0.18p/1.18. The expression 0.18p uses the second score as the base. The expression p/1.18 gives the first score itself, and 1.18p gives a further 18% increase on the second score."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "medium",
+      "prompt": "A printer uses 3/8 of a cartridge for every 150 posters. At this rate, how many full cartridges are needed to print exactly 1,200 posters?",
+      "choices": [
+        "3",
+        "8",
+        "5",
+        "24"
+      ],
+      "explanation": "There are 1,200 ÷ 150 = 8 batches. They use 8 × 3/8 = 3 cartridges. The value 8 counts batches, 5 uses the unused fraction of a cartridge per batch, and 24 counts eighths of a cartridge."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "A 400-gram metal sample is 30% copper by mass. How many grams of pure copper must be added so that the resulting mixture is 50% copper by mass?",
+      "choices": [
+        "160",
+        "80",
+        "120",
+        "280"
+      ],
+      "explanation": "The sample contains 120 grams of copper and 280 grams of other metals. A 50% mixture needs equal masses of both, so add 280 − 120 = 160 grams. Adding 80 ignores the growing total mass. The value 120 is the starting copper mass and 280 is the target copper mass."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "hard",
+      "prompt": "A cyclist travels 24 miles at 12 miles per hour and returns along the same route at 8 miles per hour without stopping. What is the average speed for the entire trip, in miles per hour?",
+      "choices": [
+        "9.6",
+        "10",
+        "4.8",
+        "20"
+      ],
+      "explanation": "The two legs take 24 ÷ 12 = 2 hours and 24 ÷ 8 = 3 hours. The average is 48 ÷ 5 = 9.6 miles per hour. The arithmetic mean of 10 assumes equal times. Using only 24 miles gives 4.8, and adding the speeds gives 20 without accounting for time."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "hard",
+      "prompt": "A lab reports that the mass of a sample increased by 25% in the first hour. By what percentage of its new mass must it decrease in the second hour to return to its initial mass?",
+      "choices": [
+        "20%",
+        "25%",
+        "5%",
+        "80%"
+      ],
+      "explanation": "Start with 100 grams. After the increase there are 125 grams, so the required loss is 25 ÷ 125 = 20%. A 25% loss would leave 93.75 grams. A 5% loss would leave 118.75 grams. The 80% figure is the proportion that must remain."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "hard",
+      "prompt": "In a survey, each respondent chose exactly one of three designs, A, B, or C. The ratio of votes for A to B was 2 to 3, and the ratio for B to C was 5 to 7. If 184 people responded, how many chose C?",
+      "choices": [
+        "84",
+        "28",
+        "60",
+        "40"
+      ],
+      "explanation": "Match the B terms at 15. The ratio A to B to C becomes 10 to 15 to 21. Each of the 46 parts represents 184 ÷ 46 = 4 votes, so C received 21 × 4 = 84 votes. The value 28 uses 7 unscaled parts, 60 counts votes for B, and 40 counts votes for A."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "hard",
+      "prompt": "For positive numbers x and y, 40% of x equals 25% of y. By what percent is y greater than x?",
+      "choices": [
+        "60%",
+        "15%",
+        "37.5%",
+        "160%"
+      ],
+      "explanation": "From 0.40x = 0.25y, divide by 0.25 to get y = 1.6x. The excess is 0.6x, or 60% of x. Subtracting the given percentages gives 15 percentage points. The value 37.5% measures the shortfall of x relative to y, and 160% includes the original x."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "hard",
+      "prompt": "One scanner can digitize a collection in 6 hours and a second scanner can digitize the same collection in 9 hours. The first runs alone for 1 hour, then both work on separate portions at their constant rates. How many more hours are needed?",
+      "choices": [
+        "3",
+        "3.6",
+        "4",
+        "5"
+      ],
+      "explanation": "After the first hour, 5/6 of the collection remains. Together the scanners process 1/6 + 1/9 = 5/18 per hour, so they need (5/6) ÷ (5/18) = 3 more hours. The value 3.6 assumes the full collection remains. The total elapsed time is 4 hours, and 5 hours would be needed by the first scanner alone."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "hard",
+      "prompt": "At a conference, 50% of the local attendees and 80% of the visiting attendees joined a workshop. Overall, 68% of the 300 attendees joined. If every attendee was either local or visiting, how many were visiting?",
+      "choices": [
+        "180",
+        "120",
+        "150",
+        "204"
+      ],
+      "explanation": "At the local rate, 0.50 × 300 = 150 would join. The actual total was 204, an extra 54. Each visitor adds 0.80 − 0.50 = 0.30 to the model, so there were 54 ÷ 0.30 = 180 visitors. The 120 remaining attendees were local. An even split of 150 each would give 65%, while 204 counts workshop participants."
+    }
+  ],
+  "245": [
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "easy",
+      "prompt": "A case of 12 juice bottles costs $9.60. What is the cost per bottle?",
+      "choices": [
+        "$0.80",
+        "$0.08",
+        "$1.25",
+        "$4.80"
+      ],
+      "explanation": "Divide $9.60 by 12 to get $0.80 per bottle. At $0.08 each, the case would cost only $0.96. Dividing 12 by 9.60 gives 1.25 bottles per dollar. The amount $4.80 buys half the case."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "easy",
+      "prompt": "A food pantry needs 600 cans for a drive. It has collected 450 cans. What percentage of the goal has it reached?",
+      "choices": [
+        "75%",
+        "25%",
+        "45%",
+        "150%"
+      ],
+      "explanation": "Divide the 450 collected by the goal of 600. The result is 0.75, or 75%. The remaining share is 25%. Collecting 45% would mean 270 cans. The number 150 counts the cans still needed, while 150% of the goal would be 900 cans."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "easy",
+      "prompt": "A batch of trail mix uses 2 cups of raisins for every 7 cups of cereal. How many cups of raisins go with 21 cups of cereal?",
+      "choices": [
+        "6",
+        "3",
+        "7",
+        "10.5"
+      ],
+      "explanation": "The cereal amount triples from 7 to 21 cups, so the raisins must triple from 2 to 6 cups. The value 3 counts batches, 7 is the cereal in one batch, and 10.5 comes from halving the cereal instead of using the ratio 2 to 7."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "easy",
+      "prompt": "A restaurant bill comes to $46 before the tip. A customer leaves a 15% tip on that amount. How much is the tip alone?",
+      "choices": [
+        "$6.90",
+        "$4.60",
+        "$9.20",
+        "$52.90"
+      ],
+      "explanation": "Ten percent of $46 is $4.60 and 5% is $2.30. Add them to get a 15% tip of $6.90. The $4.60 choice covers only 10%, $9.20 is a 20% tip, and $52.90 includes both the bill and the tip."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "easy",
+      "prompt": "On a floor plan, 1 inch represents 8 feet. A hallway measures 3.5 inches on the plan. How long is the actual hallway in feet?",
+      "choices": [
+        "28",
+        "24",
+        "32",
+        "11.5"
+      ],
+      "explanation": "Each of the 3 full inches represents 8 feet, giving 24 feet. The extra half inch adds 4 feet for a total of 28. The value 24 omits the half inch, 32 rounds up to 4 inches, and 11.5 adds the scale to the drawing length instead of multiplying."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "A store pays $45 for a lamp and marks it up by 40% of its cost. What is the selling price before tax?",
+      "choices": [
+        "$63",
+        "$18",
+        "$27",
+        "$85"
+      ],
+      "explanation": "The markup is $45 × 0.40 = $18. Add it to $45 to get $63. The $18 amount is only the markup. Subtracting it gives $27, a discount. Adding $40 instead of 40% gives $85."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "medium",
+      "prompt": "A sign shop prints 18 signs in 45 minutes. At the same rate, how many signs can it print in 2 hours?",
+      "choices": [
+        "48",
+        "24",
+        "36",
+        "54"
+      ],
+      "explanation": "Two hours is 120 minutes. The shop prints 18 ÷ 45 = 0.4 sign per minute, so it can print 0.4 × 120 = 48 signs. It makes 24 in one hour, 36 in 90 minutes, and 54 in 135 minutes."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "A monthly transit pass drops in price from $75 to $66. What is the percent decrease?",
+      "choices": [
+        "12%",
+        "9%",
+        "13.6%",
+        "88%"
+      ],
+      "explanation": "The savings are $9. Divide $9 by the original $75 to get 0.12, or 12%. The 9% choice treats dollars as a percentage. Using the new price as the base gives about 13.6%. The new price is 88% of the old price."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "medium",
+      "prompt": "A painter needs 1 quart of primer for every 90 square feet of wall. How many gallons are needed for 1,080 square feet? Use 4 quarts = 1 gallon.",
+      "choices": [
+        "3",
+        "12",
+        "48",
+        "4"
+      ],
+      "explanation": "Divide 1,080 by 90 to get 12 quarts. Each gallon contains 4 quarts, so 12 ÷ 4 = 3 gallons. The value 12 is in quarts, 48 multiplies when converting to the larger unit, and 4 gallons would cover 1,440 square feet."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "A salesperson earns a weekly base pay of $420 plus a commission of 6% of all sales. What is the total pay for a week with $2,500 in sales?",
+      "choices": [
+        "$570",
+        "$150",
+        "$445.20",
+        "$435"
+      ],
+      "explanation": "The commission is $2,500 × 0.06 = $150. Adding the $420 base gives $570. The $150 choice omits base pay. The $445.20 choice applies 6% to base pay, and $435 uses a commission rate of 0.6%."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "medium",
+      "prompt": "A community garden has 28 plots, each either small or large. The ratio of small plots to large plots is 3 to 4. Each large plot has 2 water taps. How many taps are on the large plots in total?",
+      "choices": [
+        "32",
+        "16",
+        "24",
+        "56"
+      ],
+      "explanation": "The 7 equal parts have 28 ÷ 7 = 4 plots each. There are 4 × 4 = 16 large plots, each with 2 taps, for 32 taps. The value 16 counts plots. The value 24 uses the 12 small plots, and 56 counts two taps for every plot."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "A $900 deposit earns simple interest at 4% per year. With no other deposits or withdrawals, how much will the account contain after 3 years?",
+      "choices": [
+        "$1,008",
+        "$108",
+        "$936",
+        "$1,012.38"
+      ],
+      "explanation": "Simple interest uses the same $900 each year, earning $36 annually. After 3 years, the balance is $900 + 3 × $36 = $1,008. The $108 amount is just the interest. The balance after one year is $936. Compounding annually would give about $1,012.38."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "medium",
+      "prompt": "A van averages 24 miles per gallon. Fuel costs $3.60 per gallon. At these rates, how much will the fuel used on a 180-mile trip cost?",
+      "choices": [
+        "$27.00",
+        "$7.50",
+        "$28.80",
+        "$86.40"
+      ],
+      "explanation": "The trip uses 180 ÷ 24 = 7.5 gallons. Multiply by $3.60 per gallon to get $27.00. The number 7.50 measures gallons before pricing. Rounding up to 8 gallons costs $28.80, and $86.40 prices 24 gallons instead of using 24 as the miles per gallon."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "medium",
+      "prompt": "A repair shop charges $150 for labor and $80 for parts. It adds 7.5% sales tax only to the parts. What is the total bill?",
+      "choices": [
+        "$236.00",
+        "$86.00",
+        "$241.25",
+        "$247.25"
+      ],
+      "explanation": "The tax on the parts is $80 × 0.075 = $6. Add $150 + $80 + $6 to get $236.00. The amount $86.00 omits labor. Taxing only the labor gives $241.25, and taxing the whole bill gives $247.25."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "hard",
+      "prompt": "A kitchen uses 3/4 cup of oats for every 6 bars it makes. How many full cups of oats does it need for 96 bars?",
+      "choices": [
+        "12",
+        "16",
+        "24",
+        "72"
+      ],
+      "explanation": "Divide 96 by 6 to get 16 batches. Each takes 3/4 cup, so the total is 16 × 3/4 = 12 cups. The value 16 counts batches, 24 uses twice the stated amount per batch, and 72 applies 3/4 cup to every bar."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "hard",
+      "prompt": "A coat costs $120. A store takes 25% off, then adds 8% sales tax to the discounted price. How much does the customer pay?",
+      "choices": [
+        "$97.20",
+        "$90.00",
+        "$99.60",
+        "$129.60"
+      ],
+      "explanation": "After the discount, the coat costs $120 × 0.75 = $90. Tax is $90 × 0.08 = $7.20, giving a total of $97.20. The $90.00 price omits tax, $99.60 includes tax on the original price, and $129.60 skips the discount entirely."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "hard",
+      "prompt": "A custodian mixes 1 part cleaning concentrate with 7 parts water by volume. How many 16-fluid-ounce bottles of concentrate are needed to make 6 gallons of mixture? Use 128 fluid ounces = 1 gallon.",
+      "choices": [
+        "6",
+        "8",
+        "42",
+        "48"
+      ],
+      "explanation": "The mixture totals 6 × 128 = 768 fluid ounces. Concentrate makes up 1 of 8 parts, or 96 fluid ounces. Divide 96 by 16 to get 6 bottles. The value 8 counts parts, 42 bottle volumes would be water, and 48 bottle volumes would be the entire mixture."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "hard",
+      "prompt": "After a 15% employee discount, a bicycle costs $306 before tax. How many dollars did the employee save?",
+      "choices": [
+        "$54.00",
+        "$45.90",
+        "$260.10",
+        "$360.00"
+      ],
+      "explanation": "The discounted price is 85% of the original price, so the original was $306 ÷ 0.85 = $360. The savings were $360 − $306 = $54.00. The amount $45.90 uses 15% of the reduced price, $260.10 applies another discount, and $360.00 is the original price."
+    },
+    {
+      "topic": "Ratios and rates",
+      "difficulty": "hard",
+      "prompt": "A job requires 340 feet of cable. Cable is sold only in 25-yard rolls at $36 per roll. What is the least amount that must be spent if pieces may be joined? Use 3 feet = 1 yard.",
+      "choices": [
+        "$180",
+        "$144",
+        "$163.20",
+        "$504"
+      ],
+      "explanation": "Each roll contains 25 × 3 = 75 feet. Four rolls supply only 300 feet, so the job needs 5 rolls at $36 each, or $180. Spending $144 buys just four rolls. The cost of $163.20 assumes partial rolls are sold. The $504 choice treats 340 feet as 340 yards and buys 14 rolls."
+    },
+    {
+      "topic": "Percentages",
+      "difficulty": "hard",
+      "prompt": "A theater sold 80% of its 350 seats. Of the tickets sold, 25% were student tickets at $8 each. All other tickets sold for $12 each. How much money came from ticket sales?",
+      "choices": [
+        "$3,080",
+        "$2,520",
+        "$3,360",
+        "$3,850"
+      ],
+      "explanation": "The theater sold 350 × 0.80 = 280 tickets. Of these, 70 were student tickets and 210 were regular tickets. Revenue was 70 × $8 + 210 × $12 = $3,080. The $2,520 choice counts only regular tickets. The $3,360 choice charges everyone $12. The $3,850 choice applies the average ticket price of $11 to all 350 seats."
+    }
+  ]
+}

@@ -17,7 +17,9 @@ test("North American exams appear in the English API catalog and every new quest
     expect(versions.status()).toBe(200);
     const october = { verId: 8_100_000_000 + Number(exam.id), verNm: "2026-10", verNbr: 202610 };
     const canadaNovember = { verId: 8_400_000_252, verNm: "2026-11", verNbr: 202611 };
-    expect(await versions.json()).toEqual(exam.id === "252" ? [canadaNovember, october] : [october]);
+    const mathDecember = { verId: 8_600_000_000 + Number(exam.id), verNm: "2026-12", verNbr: 202612 };
+    expect(await versions.json()).toEqual(exam.id === "252" ? [canadaNovember, october]
+      : ["243", "245"].includes(exam.id) ? [mathDecember, october] : [october]);
     for (const question of authoredQuestions(exam.id, "en")) {
       const response = await request.post("/question", { data: { testId: exam.id, questId: question.id, verNbr: 202610 } });
       expect(response.status()).toBe(200);

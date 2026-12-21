@@ -1,4 +1,5 @@
 import { immigrationPracticeSets } from '@/lib/immigration-practice-data';
+import { mathSet, mathSets, mathVersion } from '@/lib/math-practice';
 import { franceSpainGuides, germanyNewZealandGuides, irelandSpsvGuidePost, residenceGuides } from '@/lib/blog';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -110,7 +111,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   let savedSettings = cookieName ? readSessionSettings(cookieStore?.get(cookieName)?.value) : undefined;
   let count = input.count ?? savedSettings?.count ?? defaultCount;
   let session = exam.testId && !input.questId && input.page === 1
-    ? { seed: savedSettings?.count === count ? savedSettings.seed : randomUUID(), count } : undefined;
+    ? (savedSettings?.count === count ? savedSettings : { seed: randomUUID(), count, expandedPool: true }) : undefined;
   const [initialStore, popularity, initialPreviousStore] = await Promise.all([
     loadLearningStore({examId:exam.testId??undefined,questionId:input.questId,version:input.verNbr,page:input.page,session:session?.seed === 'legacy' ? undefined : session}),
     isHome ? examPopularity(examRoutes) : Promise.resolve({}),
@@ -124,13 +125,13 @@ export async function RouteView({ path, query }: { path: string; query: Query })
     cookieName = sessionCookie(locale, exam.testId!, input.verNbr);
     savedSettings = readSessionSettings(cookieStore?.get(cookieName)?.value);
     count = input.count ?? savedSettings?.count ?? defaultCount;
-    session = { seed: savedSettings?.count === count ? savedSettings.seed : randomUUID(), count };
+    session = savedSettings?.count === count ? savedSettings : { seed: randomUUID(), count, expandedPool: true };
     store = await loadLearningStore({examId:exam.testId!,version:input.verNbr,session:session.seed === 'legacy' ? undefined : session});
     previousStore = undefined;
   }
   const previewSamples=environment(process.env).stage==='preview'&&store.source==='fixture';
   // Direct IDs are resolved before the bounded practice batch is selected.
-  const batch = exam.testId ? session && session.seed !== 'legacy' ? store.sessionQuestions(exam.testId,locale,input.verNbr,count,session.seed) : store.questions(exam.testId,locale,input.verNbr,input.questId,input.page) : [];
+  const batch = exam.testId ? session && session.seed !== 'legacy' ? store.sessionQuestions(exam.testId,locale,input.verNbr,count,session.seed, !session.expandedPool) : store.questions(exam.testId,locale,input.verNbr,input.questId,input.page) : [];
   const pagination=exam.testId&&!input.questId?store.pagination(exam.testId,locale,input.verNbr,input.page):undefined;
   if(pagination&&input.page>pagination.pages)notFound();
   const nextPage = pagination && input.verNbr && count === 20 && input.page < pagination.pages
@@ -149,6 +150,11 @@ export async function RouteView({ path, query }: { path: string; query: Query })
     : undefined;
   const immigrationGuide = (immigrationGuidesByExam[exam.testId ?? ''] ?? residenceGuides)[locale];
   let examDescription = exam.headings.slice(1);
+  const math = mathSet(exam.testId ?? '', input.verNbr || (input.questId ? publicBatch[0]?.version : 0));
+  if (math) examDescription = [`${math.scope} This set includes ${math.questions.length} original questions with worked explanations.`];
+  if (!input.verNbr && !input.questId && mathSet(exam.testId ?? '', mathVersion)) {
+    examDescription = ['The October set covers mixed math skills. The December set focuses on ratios, rates and percentages. Choose a set to work through it in order.'];
+  }
   if (exam.testId === '239' && locale === 'en') {
     const version = input.verNbr || (input.questId ? publicBatch[0]?.version : undefined);
     const set = version ? authoredSetSummary(exam.testId, locale, version) : undefined;
@@ -238,6 +244,12 @@ export async function RouteView({ path, query }: { path: string; query: Query })
         <a href="/sqlp-developer">한국어 샘플 연습</a>{' · '}<a href="/en/aws-certified-developer-associate">Try English samples</a>
       </aside>}
       {isHome ? <><ExamSearch routes={examRoutes} locale={locale} popularity={popularity} />
+        {locale === 'en' && <nav className="legacy-links" aria-label="Five-question math checks">
+          <h2>Ratios, rates and percentages</h2>
+          <ul>{mathSets.map(set => <li key={set.id}>
+            <ExamLink href={`${set.path}?verNbr=${mathVersion}&count=5`}>{set.name} · 5 questions</ExamLink>
+          </li>)}</ul>
+        </nav>}
         <nav className="legacy-links" aria-label={locale === 'ko' ? '2026-11 새 연습문제' : 'New November 2026 practice'}>
           <h2>{locale === 'ko' ? '2026-11 새 연습문제' : 'New November 2026 practice'}</h2>
           <ul>{examRoutes.filter(r => authoredSetSummaries(r.testId!, locale).some(set => set.version === 202611)).map(r => <li key={r.path}>

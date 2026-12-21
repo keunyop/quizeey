@@ -89,12 +89,12 @@ export const studyGuides: StudyGuide[] = [
   {
     slug: 'sat-ged-practice-study-plan',
     title: 'SAT and GED Practice: Choose Your Subject and Review Mistakes',
-    description: 'Find free SAT Math, SAT Reading and Writing, and U.S. GED subject practice with answer explanations. Build a study plan around the skills you need to improve.',
-    introduction: 'Start with your educational goal, then choose the appropriate exam and subject. SAT and GED preparation can share skills such as algebra and reading evidence, but they serve different purposes and have different official requirements. These practice links keep each subject separate.',
+    description: 'Try five SAT or GED math questions on ratios, rates and percentages. See scores by topic, review worked solutions or choose another subject.',
+    introduction: 'Choose your exam and subject. For a quick math check, try the first five questions or take the full 20-question set. Your results show which skills to review.',
     exams: [
-      { path: '/en/sat-math', focus: 'Algebra, nonlinear equations, data analysis, geometry and trigonometry with worked calculations.' },
+      { path: '/en/sat-math', focus: 'Mixed practice covers algebra, nonlinear equations, data analysis, geometry and trigonometry.' },
       { path: '/en/sat-reading-writing', focus: 'Evidence, vocabulary in context, transitions, sentence structure and English conventions.' },
-      { path: '/en/ged-math', focus: 'U.S. GED Mathematical Reasoning: basic calculations, algebra, graphs and geometry.' },
+      { path: '/en/ged-math', focus: 'Mixed U.S. GED practice covers basic calculations, algebra, graphs and geometry.' },
       { path: '/en/ged-language-arts', focus: 'U.S. GED RLA: reading comprehension, arguments, grammar and editing.' },
       { path: '/en/ged-science', focus: 'Scientific evidence, experiments, charts and quantitative reasoning.' },
       { path: '/en/ged-social-studies', focus: 'U.S. government, history, economics, geography and source interpretation.' },

@@ -5,6 +5,7 @@ import { messages } from "@/lib/i18n";
 import type { Locale } from "@/lib/contracts";
 import { emptyProgress, practiceStats, readProgress, regradeProgress, reviewProgress, type Progress } from "@/lib/progress";
 import { grade, shuffleChoices, type Question } from "@/lib/quiz";
+import { TopicResults } from './TopicResults';
 import { Icon } from "./Icon";
 import { Forum } from "./Forum";
 import { useAnalytics } from './Monetization';
@@ -293,7 +294,7 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
     started.current=false;viewed.current=null;
     save({ ...emptyProgress(ids, contentVersion), bookmarks: progress.bookmarks });
     if (session && !session.version) {
-      saveSessionSettings(session.cookieName, { ...session, seed: crypto.randomUUID() });
+      saveSessionSettings(session.cookieName, { ...session, seed: crypto.randomUUID(), expandedPool: true });
       window.location.reload();
     } else focusQuestion();
   }
@@ -307,6 +308,9 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
     <p className="result-score"><strong>{stats.correct}</strong><span> / {activeIds.length}</span></p>
     <p className="muted">{en ? "Correct answers" : "정답 문항"}</p>
     <div className="result-stats"><div><strong>{stats.correct}</strong><span>{en ? "Correct" : "정답"}</span></div><div><strong>{stats.incorrect}</strong><span>{en ? "Incorrect" : "오답"}</span></div><div><strong>{stats.unanswered}</strong><span>{en ? "Unanswered" : "미응답"}</span></div></div>
+    {en && !directId && !progress.reviewIds && <TopicResults questions={activeQuestions} attempts={progress.attempts} />}
+    {!progress.reviewIds && session && session.version && activeQuestions[0]?.topic && session.count < session.total
+      ? <p><a data-google-vignette="false" href={`?verNbr=${session.version}&count=${session.total}`}>Try all {session.total} questions, including these {activeQuestions.length}</a></p> : null}
     <div className="actions">
       {nextPage && !progress.reviewIds && <a className="button-link primary" data-google-vignette="false" href={nextPage}>{en ? 'Continue practice' : '이어서 풀기'}<Icon name="arrow" /></a>}
       {session && !session.version && <button className="primary" onClick={restart}>{en ? 'Try a new set' : '새 문제 풀기'}<Icon name="arrow" /></button>}
