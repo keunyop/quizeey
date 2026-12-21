@@ -8,6 +8,12 @@ Most of the time I used my smart phone to study the AWS practice questions which
 It was so hard to see the PDF file through a small phone screen and with an answer placed right under the questions make it hard to concentrate.
 So I decided to make a mobile friendly pool of quizzes to study more effectively
 
+## Try a CCNA routing problem
+
+A router has routes for `192.0.2.0/24` and `192.0.2.128/26`. Which one handles a packet for `192.0.2.190`? What if the destination changes to `192.0.2.193`?
+
+[Work through the routing table and three examples](https://quizeey.com/en/blog/ccna-longest-prefix-match?utm_source=github&utm_medium=referral&utm_campaign=ccna_routing) or [try five free CCNA practice questions](https://quizeey.com/en/ccna-200-301?verNbr=202610&count=5&utm_source=github&utm_medium=referral&utm_campaign=ccna_quiz). Quizeey includes explanations and lets you review missed answers.
+
 현재 v2 앱은 `web/`의 Next.js 앱입니다. v1 Spring Boot 소스·템플릿·Gradle·Travis 설정과 Java 빌드 결과는 제거했습니다. 이전 소스는 Git 이력에서 확인할 수 있습니다.
 
 - `web/`: v2 앱, 정적 자산, 호환 URL·본문 데이터와 테스트

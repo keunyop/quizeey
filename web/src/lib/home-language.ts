@@ -14,13 +14,17 @@ export function homeLanguageRedirect(input: {
   preference: string | undefined;
   userAgent: string | null;
 }): { destination: string; preference?: Locale } | undefined {
-  if (input.pathname !== '/' && input.pathname !== '/en') return undefined;
   const requested = input.query.get('lang');
+  // A deliberate CCNA language switch should remember the choice without
+  // sending the learner through the home page or changing a shared question.
+  const ccnaSwitch = (input.pathname === '/en/ccna-200-301' && requested === 'en')
+    || (input.pathname === '/ccna-200-301' && requested === 'ko');
+  if (!ccnaSwitch && input.pathname !== '/' && input.pathname !== '/en') return undefined;
   if (input.query.getAll('lang').length === 1 && (requested === 'ko' || requested === 'en')) {
     const query = new URLSearchParams(input.query);
     query.delete('lang');
     return {
-      destination: (requested === 'en' ? '/en' : '/') + (query.size ? '?' + query : ''),
+      destination: (ccnaSwitch ? input.pathname : requested === 'en' ? '/en' : '/') + (query.size ? '?' + query : ''),
       preference: requested,
     };
   }

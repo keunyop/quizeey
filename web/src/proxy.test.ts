@@ -128,6 +128,24 @@ it('saves explicit language choices and prevents country redirects from overridi
   expect(proxy(new NextRequest('https://quizeey.com/?lang=en', { method: 'POST' })).headers.get('location')).toBeNull();
 });
 
+it('saves CCNA language choices only on a matching explicit switch and keeps the selected question', () => {
+  for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
+  for (const [path, lang] of [['/en/ccna-200-301', 'en'], ['/ccna-200-301', 'ko']]) {
+    const base = 'https://quizeey.com' + path;
+    const question = 'questId=8000020403&verNbr=202610';
+    const response = proxy(new NextRequest(base + '?lang=' + lang + '&' + question));
+    expect(response.status).toBe(307);
+    expect(response.headers.get('location')).toBe(base + '?' + question);
+    expect(response.cookies.get(languagePreferenceCookie)?.value).toBe(lang);
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
+    for (const suffix of ['', '?' + question, '?lang=ko&lang=en', '?lang=' + (lang === 'en' ? 'ko' : 'en')]) {
+      const untouched = proxy(new NextRequest(base + suffix));
+      expect(untouched.headers.get('location')).toBeNull();
+      expect(untouched.headers.get('set-cookie')).toBeNull();
+    }
+  }
+});
+
 it('keeps stable language entry URLs available to search crawlers and preserves protection before language routing', () => {
   for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
   for (const userAgent of ['Googlebot/2.1', 'bingbot/2.0', 'Yeti/1.1', 'Google-InspectionTool/1.0']) {

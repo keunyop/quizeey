@@ -9,7 +9,7 @@ import { ExamSearch } from "./ExamSearch";
 import { RelatedStudyGuide, StudyGuideCards } from './StudyGuides';
 import { BlogDiscovery, SubnetDiscovery, CloudDiscovery, PrintingDiscovery, RoadSignsDiscovery, CcnaDiscovery, KoreanCookingDiscovery } from './Blog';
 import { ExamLink } from "./ExamLink";
-import { californiaDisclosurePost, bcTrafficLightsPost, foodsafeCrossContaminationPost } from '@/lib/blog';
+import { californiaDisclosurePost, bcTrafficLightsPost, foodsafeCrossContaminationPost, ccnaRoutingPost } from '@/lib/blog';
 import { ExamHeading } from "./ExamHeading";
 import { CertificationNotice, CertificationPracticeLinks } from './CertificationContext';
 import { isRetiredExam } from '@/lib/certifications';
@@ -110,6 +110,11 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   let cookieName = exam.testId ? sessionCookie(locale, exam.testId, input.verNbr) : '';
   let savedSettings = cookieName ? readSessionSettings(cookieStore?.get(cookieName)?.value) : undefined;
   let count = input.count ?? savedSettings?.count ?? defaultCount;
+  // The two linked CCNA drills share a fixed order. Their progress keys
+  // already include the count, so keep the seed when switching lengths.
+  if (exam.testId === '204' && input.verNbr === 202610 && savedSettings && savedSettings.seed !== 'legacy') {
+    savedSettings = { ...savedSettings, count };
+  }
   let session = exam.testId && !input.questId && input.page === 1
     ? (savedSettings?.count === count ? savedSettings : { seed: randomUUID(), count, expandedPool: true }) : undefined;
   const [initialStore, popularity, initialPreviousStore] = await Promise.all([
@@ -163,9 +168,22 @@ export async function RouteView({ path, query }: { path: string; query: Query })
       ? [`The ${set.name} set contains ${set.count} original English practice questions with explanations. ${topics}`]
       : [topics + ' Open a monthly set to see how many questions it contains.'];
   }
-  const alternateLanguagePath = immigration
+  let alternateLanguagePath = immigration
     ? (locale === 'en' ? examPath.slice(3) : '/en' + examPath) + (input.questId ? `?questId=${input.questId}&verNbr=202612` : input.verNbr ? `?verNbr=${input.verNbr}` : '')
     : locale === 'en' ? '/?lang=ko' : '/en?lang=en';
+  if (exam.testId === '204') {
+    const target = locale === 'ko' ? 'en' : 'ko';
+    const params = new URLSearchParams({ lang: target });
+    // The October bank is shared. November and legacy questions may only
+    // exist in one language, so open the other locale's own exam in that case.
+    if (input.verNbr === 202610 || (input.questId && publicBatch[0]?.version === 202610)) {
+      if (input.questId) params.set('questId', input.questId);
+      params.set('verNbr', '202610');
+      if (!input.questId && input.page > 1) params.set('page', String(input.page));
+      if (!input.questId && input.count) params.set('count', String(input.count));
+    }
+    alternateLanguagePath = (target === 'en' ? '/en' : '') + '/ccna-200-301?' + params;
+  }
   const ontarioSet = path === '/en/ontario-g1' && exam.testId && implicitSet && input.count === undefined && publicBatch.length
     ? authoredSetSummary(exam.testId, locale)
     : undefined;
@@ -210,6 +228,8 @@ export async function RouteView({ path, query }: { path: string; query: Query })
           </nav>}
           {locale === 'en' && <RelatedStudyGuide examPath={examPath} />}
           {locale === 'en' && examPath === '/en/comptia-n10-009' && <SubnetDiscovery />}
+          {locale === 'en' && examPath === '/en/ccna-200-301' &&
+            <p><a href={ccnaRoutingPost.path}>{ccnaRoutingPost.title}</a></p>}
           {locale === 'en' && examPath === '/en/az-900' && <CloudDiscovery />}
           {locale === 'en' && examPath === '/en/ontario-g1' && <RoadSignsDiscovery />}
           {locale === 'en' && examPath === '/en/bc-class-7-knowledge' &&

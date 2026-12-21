@@ -58,6 +58,10 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
     if (canonical === '/en/ontario-g1') {
       description = 'Practise for the Ontario G1 knowledge test with 30 free questions and explanations on road signs, rules of the road and G1 licence restrictions. Set 2026-10.';
     }
+    if (canonical === '/en/ccna-200-301') {
+      title = 'Free CCNA 200-301 Practice Questions with Answers | Quizeey';
+      description = 'Practise IPv4 subnetting, routing and switching in English. Try five CCNA questions or open the 23-question October set with explanations and mistake review.';
+    }
     const certification = certificationFor(exam.testId);
     if (locale === 'en' && certification?.status === 'retired') {
       title = `${name} — Retired Exam Archive - Quizeey`;

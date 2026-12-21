@@ -47,6 +47,8 @@ import { ThemeToggle } from './ThemeToggle';
 import styles from './blog.module.css';
 import { irelandSpsvGuideSlug } from '@/lib/ireland-spsv';
 import { IrelandSpsvArticle } from './IrelandSpsvArticle';
+import { ccnaRoutingPost } from '@/lib/blog';
+import { CcnaRoutingArticle } from './CcnaRoutingArticle';
 
 export function BlogDiscovery() {
   return <aside className={styles.discovery} aria-label="SQLD 개념 가이드">
@@ -61,6 +63,7 @@ export function SubnetDiscovery() {
     <p className={styles.eyebrow}>WORK THROUGH THE CALCULATION</p>
     <h2><a href={subnetPost.path}>{subnetPost.title}</a></h2>
     <p>Find the network boundary, check the host range and try three short exercises.</p>
+    <p>Next, <a href={ccnaRoutingPost.path}>choose a route using longest prefix match</a>.</p>
   </aside>;
 }
 
@@ -179,7 +182,8 @@ export async function BlogView({ post, locale = 'ko' }: { post?: BlogPost; local
       <nav className={styles.breadcrumb} aria-label={en ? 'Breadcrumb' : '현재 위치'}><a href={home}>{en ? 'Home' : '홈'}</a><span aria-hidden="true"> / </span>{post ? <><a href={indexPath}>{en ? 'Blog' : '블로그'}</a><span aria-hidden="true"> / </span><span aria-current="page">{post.category}</span></> : <span aria-current="page">{en ? 'Blog' : '블로그'}</span>}</nav>
       {post ? <article className={styles.article}>
         <header><p className={styles.eyebrow}>{post.category}</p><h1>{post.title}</h1><p className={styles.byline}><a href={en ? '/en/about' : '/about'}>Quizeey</a> · <time dateTime={post.date}>{post.date}</time></p></header>
-        {post.slug === irelandSpsvGuideSlug ? <IrelandSpsvArticle /> : post.slug === franceSpainGuideSlug ? <FranceSpainArticle locale={locale} /> : post.slug === germanyNewZealandGuideSlug ? <GermanyNewZealandArticle locale={locale} /> : post.slug === residenceGuideSlug ? <ResidenceStudyArticle locale={locale} /> : post.slug === californiaDisclosurePost.slug ? <CaliforniaDisclosureArticle />
+        {post.slug === ccnaRoutingPost.slug ? <CcnaRoutingArticle />
+          : post.slug === irelandSpsvGuideSlug ? <IrelandSpsvArticle /> : post.slug === franceSpainGuideSlug ? <FranceSpainArticle locale={locale} /> : post.slug === germanyNewZealandGuideSlug ? <GermanyNewZealandArticle locale={locale} /> : post.slug === residenceGuideSlug ? <ResidenceStudyArticle locale={locale} /> : post.slug === californiaDisclosurePost.slug ? <CaliforniaDisclosureArticle />
           : post.slug === foodsafeCrossContaminationPost.slug ? <FoodsafeCrossContaminationArticle />
           : post.slug === bcTrafficLightsPost.slug ? <BcTrafficLightsArticle /> : post.slug === citizenshipPracticePost.slug ? <CitizenshipPracticeArticle /> : post.slug === sqlpRankingPost.slug ? <SqlpRankingArticle /> : post.slug === baristaMilkSteamingPost.slug ? <BaristaMilkSteamingArticle /> : post.slug === sqldNotInPost.slug ? <SqldNotInArticle /> : post.slug === cookingYieldPost.slug ? <CookingYieldArticle /> : post.slug === baristaStoragePost.slug ? <BaristaStorageArticle /> : post.slug === sqldUnionPost.slug ? <SqldUnionArticle /> : post.slug === printingFirstLayerPost.slug ? <PrintingFirstLayerArticle /> : post.slug === ccnaTroubleshootingPost.slug ? <CcnaTroubleshootingArticle /> : post.slug === cookingInfectionPost.slug ? <CookingInfectionArticle /> : post.slug === sqldLeftJoinPost.slug ? <SqldLeftJoinArticle /> : post.slug === sqldHavingPost.slug ? <SqldHavingArticle /> : post.slug === makeupHygienePost.slug ? <MakeupHygieneArticle /> : post.slug === baristaExtractionPost.slug ? <BaristaExtractionArticle /> : post.slug === sqlpPlanPost.slug ? <SqlpPlanArticle /> : post.slug === koreanCookingPost.slug ? <KoreanCookingArticle /> : post.slug === ccnaPost.slug ? <CcnaSubnetArticle /> : post.slug === roadSignsPost.slug ? <RoadSignsArticle /> : post.slug === printingPost.slug ? <PrintingArticle /> : post.slug === cloudPost.slug ? <CloudResponsibilityArticle /> : post.slug === subnetPost.slug ? <SubnetArticle /> : <CountArticle />}
       </article> : <>
