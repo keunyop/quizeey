@@ -1,5 +1,4 @@
 import { mathSets } from '@/lib/math-practice';
-import { SubmissionDialog } from './SubmissionDialog';
 import { PrintWorksheet } from './PrintWorksheet';
 
 export function MathWorksheets() {
@@ -23,8 +22,5 @@ export function MathWorksheets() {
         </li>)}</ol>
       </PrintWorksheet>)}
     </div>
-    <h3>For schools and tutoring centers</h3>
-    <p>Need your school’s name on a 20-question worksheet and a separate teacher key? Ask about a paid classroom license. All online questions stay free.</p>
-    <SubmissionDialog locale="en" classroom />
   </section>;
 }

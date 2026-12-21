@@ -23,7 +23,7 @@
     "locale": "en",
     "review": "independent_content_and_code_passed",
     "checks": { "unit": 200, "browser": 210, "mock_ads": 7, "db_auth": true, "skipped": 0 },
-    "monetization": "classroom_license_inquiries_via_feedback",
+    "monetization": "classroom_sales_paused_until_owner_reviews_visitor_growth",
     "impact": "unmeasured",
     "commit": "c8674c1e0fbd0b401f5f3d10c57727612f4186b5",
     "readback": "Vercel READY and both math sets read back on quizeey.com",

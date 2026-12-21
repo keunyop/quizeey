@@ -301,7 +301,6 @@ fieldset:disabled .choice { cursor:default; }
 .submission-heading button { font-size:24px; }
 .submission-dialog label { display:block;margin:12px 0 6px;font-size:14px; }
 .submission-dialog textarea,.submission-dialog select { width:100%; }
-.submission-dialog input { width:100%; padding:8px 10px; min-height:44px; border-radius:8px; border:1px solid var(--control-line); background:var(--surface); color:var(--ink); }
 .submission-dialog textarea { padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical; }
 .admin-dashboard { margin:24px 0 40px; }
 .admin-stats { display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px; }
@@ -521,7 +520,6 @@ input::placeholder,textarea::placeholder { color:var(--muted); opacity:1; }
 .math-options a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; }
 .math-options a:first-child { font-weight:600; }
 .worksheet-options { display:flex; flex-wrap:wrap; gap:12px; }
-.worksheets h3 { margin:24px 0 8px; font-size:17px; }
 .worksheet { display:none; }
 @media print {
   body:has(.worksheet[data-printing]) { background:white; color:black; color-scheme:light; }

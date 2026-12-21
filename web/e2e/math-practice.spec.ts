@@ -42,9 +42,14 @@ for (const [index, set] of mathSets.entries()) test(`${set.name} quick check, to
   await expect(page.locator('.question-prompt')).toContainText(set.questions[19].prompt);
 });
 
-test('worksheet print isolation and classroom request validation, retry and confirmation', async ({ page }) => {
+test('free samples print separately and the guide has no classroom sales offer', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto(guide);
+  const worksheets = page.getByRole('region', { name: 'Printable math worksheets' });
+  await expect(worksheets.getByRole('button')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Request a classroom quote' })).toHaveCount(0);
+  await expect(page.getByText(/paid classroom license/i)).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Feedback', exact: true })).toBeVisible();
   await page.emulateMedia({ media: 'print' });
   await page.evaluate(() => { window.print = () => {}; });
   for (const set of mathSets) {
@@ -59,33 +64,7 @@ test('worksheet print isolation and classroom request validation, retry and conf
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   }
   await page.emulateMedia({ media: 'screen' });
-  const calls: { payload: unknown; key: string }[] = [];
-  await page.route('**/api/feedback', route => {
-    const req = route.request();
-    calls.push({ payload: req.postDataJSON(), key: req.headers()['idempotency-key'] });
-    return route.fulfill({ status: calls.length === 1 ? 503 : 202, json: {} });
-  });
-  const quote = page.getByRole('button', { name: 'Request a classroom quote' });
-  await quote.press('Enter');
-  const dialog = page.getByRole('dialog');
-  await dialog.getByLabel('Worksheet').selectOption('GED Math');
-  await dialog.getByLabel('Number of learners').fill('35');
-  const domain = dialog.getByLabel('Public school or tutoring center domain');
-  await domain.fill('private@example.org');
-  const send = dialog.getByRole('button', { name: 'Send' });
-  await send.click();
-  expect(await domain.evaluate((element: HTMLInputElement) => element.validity.patternMismatch)).toBe(true);
-  expect(calls).toHaveLength(0);
-  await domain.fill('school.example.org');
-  await send.click();
-  await expect(dialog.getByText(/Unable to send/)).toBeVisible();
-  await expect(domain).toHaveValue('school.example.org');
-  await send.click();
-  await expect(dialog.getByText(/message has been received/)).toBeVisible();
-  expect(calls).toHaveLength(2);
-  expect(calls[0]).toEqual(calls[1]);
-  expect(calls[0].payload).toMatchObject({ kind: 'feedback', locale: 'en', path: guide,
-    body: expect.stringContaining('[Classroom license] GED Math · 35 learners\nSchool website: school.example.org') });
-  await page.keyboard.press('Escape');
-  await expect(quote).toBeFocused();
+  await expect(page.locator('.worksheet:visible')).toHaveCount(0);
+  await expect(worksheets.getByRole('button', { name: 'Print SAT Math sample' })).toBeVisible();
+  await expect(worksheets.getByRole('button', { name: 'Print GED Math sample' })).toBeVisible();
 });
