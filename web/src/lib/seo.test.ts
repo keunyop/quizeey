@@ -3,6 +3,37 @@ import {expect,it} from 'vitest';
 import {canonicalPath,seoAlternates,publicSitemap,searchCopy,searchMetadata,pageStructuredData,serializeStructuredData} from './seo';
 import {findRoute} from './contracts';
 import {pairedBlogGuides} from './blog';
+it('keeps free exam search results distinct from monthly sets and shared questions', () => {
+  for (const [path, topic, question] of [
+    ['/en/foodsafe-level-1', 'British Columbia', '8300240003'],
+    ['/en/california-real-estate-salesperson', 'seller disclosures', '8200236121'],
+  ]) {
+    const route = findRoute(path)!;
+    const origin = 'https://example.test';
+    const page = searchMetadata(path, new URLSearchParams('utm_source=github'), route, origin, true);
+    expect(page.title).toEqual({ absolute: expect.stringMatching(/^Free .*Practice Test/) });
+    expect(page.description).toContain(topic);
+    expect(page.alternates?.canonical).toBe(origin + path);
+    expect(page.robots).toMatchObject({ index: true });
+    const version = path.includes('foodsafe') ? '202611' : '202610';
+    const set = searchCopy(path, new URLSearchParams({ verNbr: version }), route);
+    expect(set.title).toContain('Set 2026-');
+    const direct = searchMetadata(path, new URLSearchParams({ questId: question, verNbr: version }), route, origin, true);
+    expect(direct.robots).toMatchObject({ index: false });
+  }
+});
+it('identifies the BC practice test on the November search landing and keeps its canonical set', () => {
+  const path = '/en/foodsafe-level-1';
+  const route = findRoute(path)!;
+  const origin = 'https://example.test';
+  const query = new URLSearchParams('utm_source=example&count=5&verNbr=202611');
+  const page = searchMetadata(path, query, route, origin, true);
+  expect(page.title).toEqual({ absolute: 'Free FOODSAFE Level 1 Practice Test – 20 BC Questions · Set 2026-11 - Quizeey' });
+  expect(page.description).toContain('answers and explanations on safe storage, cooling, allergens and sanitation');
+  expect(page.alternates?.canonical).toBe(origin + path + '?verNbr=202611');
+  expect(page.robots).toMatchObject({ index: true });
+  expect(searchCopy(path, new URLSearchParams('verNbr=202610'), route).title).not.toContain('20 BC Questions');
+});
 it('preserves content identity and pages while consolidating aliases and tracking parameters',()=>{
   expect(canonicalPath('/kr/sqlp-developer',new URLSearchParams('utm_source=test&verNbr=2&page=2'))).toBe('/sqlp-developer?verNbr=2&page=2');
   expect(canonicalPath('/test',new URLSearchParams('testId=5&questId=9007199254740993'))).toBe('/sqlp-developer?questId=9007199254740993');

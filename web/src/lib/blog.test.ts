@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { franceSpainGuides, irelandSpsvGuidePost, visibleBlogPosts, pairedBlogGuides, blogMetadata, blogPost, blogPostPath, blogPosts, findBlogPost, blogSitemap, blogStructuredData, printingPost, ccnaPost, sqldHavingPost, sqldLeftJoinPost, cookingInfectionPost, ccnaTroubleshootingPost } from './blog';
+import { californiaDisclosurePost, irelandSpsvGuidePost, visibleBlogPosts, pairedBlogGuides, blogMetadata, blogPost, blogPostPath, blogPosts, findBlogPost, blogSitemap, blogStructuredData, printingPost, ccnaPost, sqldHavingPost, sqldLeftJoinPost, cookingInfectionPost, ccnaTroubleshootingPost } from './blog';
 import { publicSitemap } from './seo';
 import { ccnaRoutingPost, networkPlusDnsPost } from './blog';
 
@@ -27,7 +27,8 @@ describe('blog search publishing', () => {
     expect(metadata.robots).toEqual({ index: true, follow: true });
     expect(publicSitemap(origin)).toEqual(expect.arrayContaining(blogSitemap(origin)));
     for (const post of blogPosts) expect(blogSitemap(origin)).toContainEqual(expect.objectContaining({ url: origin + post.path, lastModified: post.modified }));
-    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(franceSpainGuides.ko.modified);
+    expect(visibleBlogPosts('ko')).toContain(californiaDisclosurePost);
+    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(californiaDisclosurePost.modified);
     expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe(networkPlusDnsPost.modified);
     expect(visibleBlogPosts('en')[0]).toBe(networkPlusDnsPost);
     expect(visibleBlogPosts('ko')).not.toContain(networkPlusDnsPost);

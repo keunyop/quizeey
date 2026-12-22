@@ -55,6 +55,18 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
     if (locale === 'en' && exam.testId === '170' && base === '/en/az-900') {
       title = 'Free AZ-900 Practice Questions with Answers | Azure Fundamentals - Quizeey';
     }
+    if (canonical === '/en/california-real-estate-salesperson') {
+      title = 'Free California Real Estate Salesperson Practice Test | Quizeey';
+      description = 'Practise for the California real estate salesperson exam with free questions on seller disclosures, agency and contracts. Check answers and review explanations.';
+    }
+    if (canonical === '/en/foodsafe-level-1') {
+      title = 'Free FOODSAFE Level 1 Practice Test for BC with Answers | Quizeey';
+      description = 'Try a free FOODSAFE Level 1 practice test for British Columbia. Check answers and explanations on food storage, cooling and sanitation, or start with one question.';
+    }
+    if (canonical === '/en/foodsafe-level-1?verNbr=202611' && authored) {
+      title = `Free FOODSAFE Level 1 Practice Test – ${authored.count} BC Questions`;
+      description = `Practise with ${authored.count} original questions for BC FOODSAFE Level 1. Check answers and explanations on safe storage, cooling, allergens and sanitation.`;
+    }
     if (canonical === '/en/ontario-g1') {
       description = 'Practise for the Ontario G1 knowledge test with 30 free questions and explanations on road signs, rules of the road and G1 licence restrictions. Set 2026-10.';
     }

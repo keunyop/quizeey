@@ -48,10 +48,14 @@ function initials(value: string) {
   return Array.from(value).map((c) => { const code = c.charCodeAt(0) - 44032; return code >= 0 && code < 11172 ? cho[Math.floor(code / 588)] : c; }).join("");
 }
 const searchAliases = new Map(catalog.map(exam => [exam.id, exam.searchTerms?.join(" ") ?? ""]));
+const topicTerms: Record<string, string> = {
+  '/en/california-real-estate-salesperson': 'TDS transfer disclosure statement seller disclosure form DRE free practice test',
+  '/en/foodsafe-level-1': 'BC British Columbia food handler cross contamination food safety practice test',
+};
 export function matchesExam(route: LegacyRoute, search: string) {
   const term = normalize(search);
   const koreanAliases = route.locale === 'ko' && route.testId ? koreanCivicExams[route.testId]?.searchTerms : undefined;
-  const name = [koreanAliases, route.title, examName(route), route.path, searchAliases.get(route.testId ?? ""), route.testId === "5" ? "SQLD SQL개발자" : ""].join(" ");
+  const name = [koreanAliases, route.title, examName(route), route.path, topicTerms[route.path], searchAliases.get(route.testId ?? ""), route.testId === "5" ? "SQLD SQL개발자" : ""].join(" ");
   const words = search.split(/[\s–—·()_-]+/).map(normalize).filter(Boolean);
   return words.every((word) => normalize(name).includes(word)) || normalize(initials(examName(route))).includes(term);
 }

@@ -14,6 +14,12 @@ A router has routes for `192.0.2.0/24` and `192.0.2.128/26`. Which one handles a
 
 [Work through the routing table and three examples](https://quizeey.com/en/blog/ccna-longest-prefix-match?utm_source=github&utm_medium=referral&utm_campaign=ccna_routing) or [try five free CCNA practice questions](https://quizeey.com/en/ccna-200-301?verNbr=202610&count=5&utm_source=github&utm_medium=referral&utm_campaign=ccna_quiz). Quizeey includes explanations and lets you review missed answers.
 
+## Diagnose a Network+ connection problem
+
+A laptop can reach a server by IP address, but its hostname lookup fails. Another laptop has a link-local address and no DHCP lease. Where would you start on each machine?
+
+[Compare the DNS and DHCP symptoms](https://quizeey.com/en/blog/network-plus-dns-vs-dhcp?utm_source=github&utm_medium=referral&utm_campaign=network_diagnosis) or [answer one DNS question](https://quizeey.com/en/comptia-n10-009?questId=8000025502&verNbr=202610&utm_source=github&utm_medium=referral&utm_campaign=network_dns). Both exercises are free and include explanations.
+
 현재 v2 앱은 `web/`의 Next.js 앱입니다. v1 Spring Boot 소스·템플릿·Gradle·Travis 설정과 Java 빌드 결과는 제거했습니다. 이전 소스는 Git 이력에서 확인할 수 있습니다.
 
 - `web/`: v2 앱, 정적 자산, 호환 URL·본문 데이터와 테스트

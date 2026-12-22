@@ -1,6 +1,7 @@
 import type { Metadata, MetadataRoute } from 'next';
 
 import type { Locale } from './contracts';
+import { quickPractice } from './quick-practice';
 import { irelandSpsvGuideSlug, irelandSpsvForms, irelandSpsvFormPath } from './ireland-spsv';
 
 export type BlogPost = { slug: string; path: string; title: string; description: string; date: string; modified: string; category: string; practicePath: string; locale: Locale };
@@ -156,17 +157,17 @@ export const cloudPost: BlogPost = {
 };
 export const californiaDisclosurePost: BlogPost = {
   slug: 'california-transfer-disclosure-statement', path: '/en/blog/california-transfer-disclosure-statement', locale: 'en',
-  title: 'Which California form discloses the condition of a home?',
-  description: 'Study the Transfer Disclosure Statement for the California real estate salesperson exam. Work through a leaking window example and try a disclosure practice question.',
-  date: '2026-12-03', modified: '2026-12-03', category: 'California real estate · Seller disclosures',
-  practicePath: '/en/california-real-estate-salesperson?questId=8200236121&verNbr=202610',
+  title: 'What does TDS mean in California real estate?',
+  description: 'Learn how the California Transfer Disclosure Statement (TDS) differs from a home inspection report. Try a seller disclosure exam question with an explanation.',
+  date: '2026-12-03', modified: '2026-12-22', category: 'California real estate · Seller disclosures',
+  practicePath: quickPractice.california.href,
 };
 
 export const foodsafeCrossContaminationPost: BlogPost = {
   slug: 'foodsafe-level-1-cross-contamination', path: '/en/blog/foodsafe-level-1-cross-contamination', locale: 'en',
   title: 'FOODSAFE Level 1 Practice: Preventing Cross-Contamination',
   description: 'Work through two kitchen scenarios about raw chicken, storage and clean equipment, then try 20 free FOODSAFE Level 1 practice questions with explanations.',
-  date: '2026-12-02', modified: '2026-12-02', category: 'FOODSAFE Level 1 · Food handling',
+  date: '2026-12-02', modified: '2026-12-22', category: 'FOODSAFE Level 1 · Food handling',
   practicePath: '/en/foodsafe-level-1?verNbr=202611&count=20',
 };
 
@@ -259,7 +260,7 @@ export const ccnaRoutingPost: BlogPost = {
   title: 'CCNA longest prefix match with three practice questions',
   description: 'Which route wins when a /24 and a /26 both match? Work through a routing table, check three answers and try a free CCNA 200-301 quiz.',
   date: '2026-12-21', modified: '2026-12-21', category: 'CCNA 200-301 · IP routing',
-  practicePath: '/en/ccna-200-301?questId=8000020403&verNbr=202610',
+  practicePath: quickPractice.ccna.href,
 };
 
 export const irelandSpsvGuidePost: BlogPost = {

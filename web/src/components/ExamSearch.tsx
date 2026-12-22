@@ -6,6 +6,7 @@ import { Icon } from "./Icon";
 import { ExamLink } from "./ExamLink";
 import { AdSlot } from "./Monetization";
 import { homeSearchCopy } from '@/lib/home-copy';
+import { quickPractice } from '@/lib/quick-practice';
 import { isRetiredExam } from '@/lib/certifications';
 
 const favoriteKey = "quizeey:favorite-exams:v1";
@@ -99,6 +100,10 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
           <Icon name="search" />
         </button>
       </div>
+      {en && !search && !savedOnly && category === 'all' && <nav className="quick-practice" aria-label="Try one question">
+        <span>Try one question</span>
+        {Object.values(quickPractice).map(item => <ExamLink key={item.href} href={item.href}>{item.label}</ExamLink>)}
+      </nav>}
       <details className="catalog-guides">
         <summary>{en ? 'Find a study guide' : '시험별 학습 가이드'}<Icon name="arrow" /></summary>
         <nav className="catalog-study-links" aria-label={en ? 'Study paths' : '시험별 학습 경로'}>

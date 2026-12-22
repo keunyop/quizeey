@@ -9,6 +9,8 @@ import { ExamSearch } from "./ExamSearch";
 import { RelatedStudyGuide, StudyGuideCards } from './StudyGuides';
 import { BlogDiscovery, SubnetDiscovery, CloudDiscovery, PrintingDiscovery, RoadSignsDiscovery, CcnaDiscovery, KoreanCookingDiscovery } from './Blog';
 import { ExamLink } from "./ExamLink";
+import { foodsafeTopics, quickPractice } from '@/lib/quick-practice';
+import { CopyQuestionLink } from './CopyQuestionLink';
 import { californiaDisclosurePost, bcTrafficLightsPost, foodsafeCrossContaminationPost, ccnaRoutingPost } from '@/lib/blog';
 import { ExamHeading } from "./ExamHeading";
 import { CertificationNotice, CertificationPracticeLinks } from './CertificationContext';
@@ -168,6 +170,15 @@ export async function RouteView({ path, query }: { path: string; query: Query })
       ? [`The ${set.name} set contains ${set.count} original English practice questions with explanations. ${topics}`]
       : [topics + ' Open a monthly set to see how many questions it contains.'];
   }
+  const foodsafe = examPath === '/en/foodsafe-level-1';
+  if (foodsafe) {
+    const version = input.verNbr || (input.questId ? publicBatch[0]?.version : undefined);
+    const set = version && authoredSetSummary('240', 'en', version);
+    const scope = 'Independent FOODSAFE Level 1 practice for British Columbia. Review food handling, temperature control and sanitation with explanations.';
+    examDescription = [set ? `The ${set.name} set contains ${set.count} original questions. ${scope}` : scope];
+  }
+  const quickQuestion = input.questId && locale === 'en' && [...Object.values(quickPractice), ...foodsafeTopics]
+    .find(item => item.href === `${examPath}?questId=${input.questId}&verNbr=${input.verNbr}`);
   let alternateLanguagePath = immigration
     ? (locale === 'en' ? examPath.slice(3) : '/en' + examPath) + (input.questId ? `?questId=${input.questId}&verNbr=202612` : input.verNbr ? `?verNbr=${input.verNbr}` : '')
     : locale === 'en' ? '/?lang=ko' : '/en?lang=en';
@@ -213,8 +224,18 @@ export async function RouteView({ path, query }: { path: string; query: Query })
             </li>)}</ul>
             <p><a href={irelandSpsvGuidePost.path}>{irelandSpsvGuidePost.title}</a></p>
           </section>}
+          {foodsafe && !input.questId && input.page === 1 && <details className="catalog-guides">
+            <summary>Try one FOODSAFE question by topic<Icon name="arrow" /></summary>
+            <nav className="quick-practice" aria-label="FOODSAFE topics">
+              {foodsafeTopics.map(item => <ExamLink key={item.href} href={item.href}>{item.label}</ExamLink>)}
+            </nav>
+          </details>}
           {versions.length > 0 && <PracticeSettings locale={locale} versions={versions} version={input.verNbr} testId={exam.testId} includeTestId={path.endsWith('/test')} count={count} />}
           {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
+          {quickQuestion && <div className="question-links">
+            <ExamLink href={examPath}>Continue with {examName(exam)} practice</ExamLink>
+            <CopyQuestionLink key={quickQuestion.href} path={quickQuestion.href} />
+          </div>}
           {isAuthoredVersion(input.verNbr) && !input.questId && publicBatch.length > 0 && <details className="practice-outline">
             <summary>{locale === "ko" ? `이 페이지의 연습문제 ${publicBatch.length}개` : `${publicBatch.length} questions on this page`}</summary>
             <ol start={(input.page - 1) * 20 + 1}>{publicBatch.map(question => <li key={question.id}>

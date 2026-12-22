@@ -1,4 +1,5 @@
 import { foodsafeCrossContaminationPost } from '@/lib/blog';
+import { foodsafeTopics } from '@/lib/quick-practice';
 import { ExamLink } from './ExamLink';
 import styles from './blog.module.css';
 
@@ -23,6 +24,11 @@ export function FoodsafeCrossContaminationArticle() {
       <p><a href="https://www.canada.ca/en/health-canada/services/meat-poultry-fish-seafood-safety/poultry-safety.html">Health Canada guidance on handling and preparing poultry</a></p>
     </section>
 
+    <section>
+      <h2>Try one FOODSAFE Level 1 question</h2>
+      <p>Choose a kitchen task, submit an answer and read the explanation. Each question opens separately so you can return to your saved practice set.</p>
+      <ul>{foodsafeTopics.map(item => <li key={item.href}><ExamLink href={item.href}>{item.label}</ExamLink></li>)}</ul>
+    </section>
     <p className={styles.sources}>Quizeey provides independent practice. <a href="https://www.foodsafe.ca/courses/level-1.html">FOODSAFE Level 1 course information</a></p>
   </>;
 }
