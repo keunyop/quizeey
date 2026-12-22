@@ -246,6 +246,14 @@ export const franceSpainGuides: Record<Locale, BlogPost> = {
   },
 };
 
+export const networkPlusDnsPost: BlogPost = {
+  slug: 'network-plus-dns-vs-dhcp', path: '/en/blog/network-plus-dns-vs-dhcp', locale: 'en',
+  title: 'DNS vs. DHCP in three Network+ N10-009 practice questions',
+  description: 'A server responds by IP but its name fails. Another laptop has a 169.254 address. Decide what to check first, then try 12 free Network+ questions with explanations.',
+  date: '2026-12-22', modified: '2026-12-22', category: 'Network+ · Troubleshooting',
+  practicePath: '/en/comptia-n10-009?questId=8000025502&verNbr=202610',
+};
+
 export const ccnaRoutingPost: BlogPost = {
   slug: 'ccna-longest-prefix-match', path: '/en/blog/ccna-longest-prefix-match', locale: 'en',
   title: 'CCNA longest prefix match with three practice questions',
@@ -262,13 +270,13 @@ export const irelandSpsvGuidePost: BlogPost = {
   practicePath: irelandSpsvFormPath(irelandSpsvForms[0].version),
 };
 
-export const blogPosts = [ccnaRoutingPost, irelandSpsvGuidePost, franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const blogPosts = [networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost, franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
 export function findBlogPost(slug: string, locale: Locale) { return blogPosts.find(post => post.slug === slug && post.locale === locale); }
 export function visibleBlogPosts(locale: Locale) {
-  return blogPosts.filter(post => post.locale === locale || (locale === 'ko' && post !== ccnaRoutingPost && post.slug !== irelandSpsvGuideSlug && !pairedBlogGuides(post.slug)));
+  return blogPosts.filter(post => post.locale === locale || (locale === 'ko' && ![networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost].includes(post) && !pairedBlogGuides(post.slug)));
 }
 
 export function pairedBlogGuides(slug: string | undefined) {

@@ -1,5 +1,9 @@
 # 변경과 실험 이력
 
+## 2026-12-22 영어 Network+ 문제풀이
+
+기존 미국 검색 노출을 근거로 [DNS와 DHCP 사례 세 개](https://quizeey.com/en/blog/network-plus-dns-vs-dhcp)를 영어 Network+ 시험에 연결했다. [검수와 관측 기준](reports/2026-12-22-network-plus.md)에 따라 신규 글과 기존 시험의 유입 및 학습 지표를 구분한다.
+
 ## 2026-12-21 해외 CCNA 검색과 첫 답안
 
 한국어 시험에서 영어로 전환했을 때 같은 시험으로 연결한다. [영문 경로 선택 글](https://quizeey.com/en/blog/ccna-longest-prefix-match)에서 관련 문항 하나와 5문항·23문항 연습을 제공한다. [범위와 관측 계획](reports/2026-12-21-ccna.md)에 따라 일반 검색 유입과 GitHub 추천을 분리한다. 판매는 보류한다.

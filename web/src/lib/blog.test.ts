@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { franceSpainGuides, irelandSpsvGuidePost, visibleBlogPosts, pairedBlogGuides, blogMetadata, blogPost, blogPostPath, blogPosts, findBlogPost, blogSitemap, blogStructuredData, printingPost, ccnaPost, sqldHavingPost, sqldLeftJoinPost, cookingInfectionPost, ccnaTroubleshootingPost } from './blog';
 import { publicSitemap } from './seo';
-import { ccnaRoutingPost } from './blog';
+import { ccnaRoutingPost, networkPlusDnsPost } from './blog';
 
 describe('blog search publishing', () => {
   it('keeps every article identity, language and editorial dates distinct', () => {
@@ -28,8 +28,10 @@ describe('blog search publishing', () => {
     expect(publicSitemap(origin)).toEqual(expect.arrayContaining(blogSitemap(origin)));
     for (const post of blogPosts) expect(blogSitemap(origin)).toContainEqual(expect.objectContaining({ url: origin + post.path, lastModified: post.modified }));
     expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(franceSpainGuides.ko.modified);
-    expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe(ccnaRoutingPost.modified);
-    expect(visibleBlogPosts('en')[0]).toBe(ccnaRoutingPost);
+    expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe(networkPlusDnsPost.modified);
+    expect(visibleBlogPosts('en')[0]).toBe(networkPlusDnsPost);
+    expect(visibleBlogPosts('ko')).not.toContain(networkPlusDnsPost);
+    expect(visibleBlogPosts('en')).toContain(ccnaRoutingPost);
     expect(visibleBlogPosts('ko')).not.toContain(ccnaRoutingPost);
     expect(visibleBlogPosts('ko')).not.toContain(irelandSpsvGuidePost);
     expect(visibleBlogPosts('en')).toContain(irelandSpsvGuidePost);

@@ -1,13 +1,21 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-21-ccna-overseas",
-  "mode": "seo",
-  "status": "ccna_verified_live_observing",
-  "last_report": "reports/2026-12-21-ccna.md",
+  "run_id": "2026-12-22-network-plus",
+  "mode": "daily",
+  "status": "network_plus_verified_locally_pending_production_readback",
+  "last_report": "reports/2026-12-22-network-plus.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master",
   "preferred_branch": "master_for_routine_low_risk_work",
   "release": "ccna_overseas_80b2eda_READY",
+  "network_plus_dns": {
+    "article": "/en/blog/network-plus-dns-vs-dhcp",
+    "practice": "/en/comptia-n10-009?verNbr=202610",
+    "checks": { "unit": 201, "browser": 216, "mock_ads": 7, "db_auth": true, "skipped": 0 },
+    "review": "independent_content_and_route_review_passed",
+    "impact": "unmeasured",
+    "next": "Compare US Web search entries and first answers separately when newer reports are available."
+  },
   "ccna_overseas": {
     "commit": "80b2eda6de728f2cc04dcdd90a94f533fa2e635d",
     "readback": "READY on quizeey.com, four public pages HTTP 200, two campaign links verified on GitHub master",
