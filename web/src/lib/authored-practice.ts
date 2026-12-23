@@ -8,6 +8,7 @@ import catalog from "@/data/exam-catalog.json" with { type: "json" };
 import type { Locale } from "./contracts";
 import type { Question } from "./quiz";
 import { practiceDisplayCopy } from "./practice-display-copy";
+import { satEvidence } from "./sat-evidence";
 import { mathSet, mathSets, mathVersion } from "./math-practice";
 
 export const authoredVersion = 202610;
@@ -29,7 +30,7 @@ export function authoredDefaultLocale(examId: string): Locale {
 }
 type AuthoredItem = (typeof content.groups)[number]["questions"][number] & { source: string; locale?: string; topic?: string };
 const bySet = new Map<number, Map<string, AuthoredItem[]>>();
-bySet.set(mathVersion, new Map(mathSets.map(set => [
+bySet.set(mathVersion, new Map([...mathSets, satEvidence].map(set => [
   set.id, set.questions.map(item => ({ ...item, source: set.source, locale: "en" })),
 ])));
 for (const [version, data] of [[202610, content], [202611, november]] as const) {
@@ -75,7 +76,7 @@ export function authoredSetSummary(examId: string, locale: Locale, version = aut
   if (!items.length) return undefined;
   return {
     count: items.length, version, name: authoredVersionLabel(version),
-    scope: mathSet(examId, version)?.scope ?? koreanCopy?.description ?? (version === 202611 && !exam.firstVersion ? undefined : practiceDisplayCopy(exam.practiceScope)),
+    scope: (examId === satEvidence.id && version === satEvidence.version ? satEvidence.scope : mathSet(examId, version)?.scope) ?? koreanCopy?.description ?? (version === 202611 && !exam.firstVersion ? undefined : practiceDisplayCopy(exam.practiceScope)),
     languages: [...new Set(items.map(item => /[\uac00-\ud7a3]/.test(item.prompt) ? "ko" as const : "en" as const))],
   };
 }

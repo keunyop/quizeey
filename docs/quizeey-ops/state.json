@@ -1,15 +1,25 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-22-network-plus",
+  "run_id": "2026-12-23-sat-evidence",
   "mode": "daily",
-  "status": "network_plus_verified_locally_pending_production_readback",
-  "last_report": "reports/2026-12-22-network-plus.md",
+  "status": "sat_evidence_verified_locally_pending_production_readback",
+  "last_report": "reports/2026-12-23-sat-evidence.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "ccna_overseas_80b2eda_READY",
+  "release": "4090536_READY_before_sat_evidence",
+  "sat_evidence": {
+    "exam_id": "244", "version": 202612, "locale": "en", "question_count": 5,
+    "entry": "/en/sat-reading-writing?verNbr=202612&count=5",
+    "review": "independent_question_and_integration_review",
+    "checks": { "unit": 204, "browser": 222, "mock_ads": 7, "db_auth": true, "skipped": 0 },
+    "release": "not_yet_verified_on_production",
+    "impact": "unmeasured",
+    "next": "Complete all local checks, verify the revised page and direct practice link after release, then observe attributable English search entries and first submitted answers separately."
+  },
   "network_plus_dns": {
     "article": "/en/blog/network-plus-dns-vs-dhcp",
+    "article_readback": "On December 23 the live English article returned HTTP 200 with its expected self-canonical and index, follow; actual search indexation and first answers are unmeasured.",
     "practice": "/en/comptia-n10-009?verNbr=202610",
     "checks": { "unit": 201, "browser": 216, "mock_ads": 7, "db_auth": true, "skipped": 0 },
     "review": "independent_content_and_route_review_passed",
@@ -88,7 +98,7 @@
     "OPS-05",
     "OPS-06"
   ],
-  "last_journal": "journal/2026-12-21.md",
+  "last_journal": "journal/2026-12-23.md",
   "google_connection": {
     "ga4": "public_tag_present_api_unverified",
     "gsc": "public_domain_verification_present_api_unverified",
@@ -100,7 +110,7 @@
     "cadence": "weekly_core_monthly_financial",
     "status": "nov24_six_core_categories_present_partial_validated_GA4_anomalies_timezone_finality_test_id_landing_scope_unresolved"
   },
-  "next": "Confirm the Git-triggered production release and affected pages for the December 14 changes. Observe verified GSC paths and GA4 first answers after release, continue monitoring the five immigration practice paths, and await post-change catalog ad data.",
+  "next": "Verify the SAT evidence release against its exact commit and English practice entry, preserve the separate Monday/Thursday cadence, and observe existing international entries and attributable first submissions without treating missing analytics as zero.",
   "manual_skill_check": "Independent review confirmed the AZ-900 and AWS practice-set behavior, the localized immigration links, and preservation of the existing default paths and locales.",
   "automated_skill_validation": "?? ??, ??, ?? ?? 195?? ??? ????. ?? ?? ???? ??? 198/200???, ?? ??? ?? ???? ??? 9/9?? ????. ?? PostgreSQL?Auth? ???? ?? ?? 7?? ?? ?? ?? ?? ????.",
   "write_receipts": [

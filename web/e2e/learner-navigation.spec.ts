@@ -55,3 +55,30 @@ for (const route of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
+
+test("a new focus choice before paint survives a jump to the final FOODSAFE question", async ({page, context}) => {
+  await page.goto("/en/foodsafe-level-1");
+  await expect.poll(async () => (await context.cookies()).some(c => c.name === sessionCookie("en", "240", 0))).toBe(true);
+  const last = page.locator(".question-grid button").last();
+  await last.focus();
+  // Save callbacks scheduled by this one navigation event only. A second focus
+  // choice can arrive before the browser runs its next animation frame.
+  await last.evaluate(button => {
+    const w = window as typeof window & { releaseNavFrame?: () => void };
+    const raf = window.requestAnimationFrame;
+    const queued: FrameRequestCallback[] = [];
+    button.addEventListener("click", () => {
+      window.requestAnimationFrame = cb => queued.push(cb);
+      document.addEventListener("click", () => { window.requestAnimationFrame = raf; }, {once: true});
+      w.releaseNavFrame = () => queued.splice(0).forEach(cb => cb(performance.now()));
+    }, {capture: true, once: true});
+  });
+  await page.keyboard.press("Enter");
+  await expect(last).toHaveAttribute("aria-current", "step");
+  const skip = page.locator(".skip-button");
+  await skip.focus();
+  await skip.evaluate(() => (window as typeof window & { releaseNavFrame: () => void }).releaseNavFrame());
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#practice-result")).toBeFocused();
+});

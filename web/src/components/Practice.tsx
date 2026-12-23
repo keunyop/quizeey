@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect,useMemo,useRef, useState, useSyncExternalStore } from "react";
+import { useEffect,useLayoutEffect,useMemo,useRef, useState, useSyncExternalStore } from "react";
 import { messages } from "@/lib/i18n";
 import type { Locale } from "@/lib/contracts";
 import { emptyProgress, practiceStats, readProgress, regradeProgress, reviewProgress, type Progress } from "@/lib/progress";
@@ -259,16 +259,21 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
   },[question,locale,testId,analytics,practiceMode,activeQuestions.length,stats.answered,stats.unanswered,needsResume]);
   const reviewLabel = progress.reviewMode === "bookmarks" ? en ? "Bookmarked questions" : "북마크 복습" : progress.reviewMode === "unanswered" ? en ? "Unanswered questions" : "미응답 풀기" : m.mistakes;
 
+  // Focus the committed destination before paint, not in a later frame that
+  // could steal focus back from a learner who has already moved to Skip.
+  const [focusRequest, setFocusRequest] = useState<{id: "question-content" | "practice-result"} | null>(null);
+  useLayoutEffect(() => {
+    if (!focusRequest) return;
+    const element = document.getElementById(focusRequest.id);
+    if (!element) return;
+    element.focus({ preventScroll: true });
+    const top = element.getBoundingClientRect().top;
+    if (window.matchMedia("(max-width: 760px)").matches || top < 0 || top >= window.innerHeight - 48) {
+      element.scrollIntoView({ block: "start" });
+    }
+  }, [focusRequest]);
   function focusQuestion(hasQuestion = true) {
-    requestAnimationFrame(() => {
-      const element = document.getElementById(hasQuestion ? "question-content" : "practice-result");
-      if (!element) return;
-      element.focus({ preventScroll: true });
-      const top = element.getBoundingClientRect().top;
-      if (window.matchMedia("(max-width: 760px)").matches || top < 0 || top >= window.innerHeight - 48) {
-        element.scrollIntoView({ block: "start" });
-      }
-    });
+    setFocusRequest({id: hasQuestion ? "question-content" : "practice-result"});
   }
   function review(mode: NonNullable<Progress["reviewMode"]>) {
     const next = reviewProgress(progress, mode);

@@ -4,6 +4,7 @@ import { findRoute,legacy,parseQuery,routesForExam,type LegacyRoute,type Locale 
 import { examName } from './exam-catalog';
 import { authoredSetSummary, authoredSetSummaries, isAuthoredVersion, authoredVersionLabel } from './authored-practice';
 import { studyGuideSitemap } from './study-guides';
+import { satEvidence } from './sat-evidence';
 import { mathSet } from './math-practice';
 import { blogSitemap } from './blog';
 import { certificationFor } from './certifications';
@@ -47,6 +48,10 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
       if (math) {
         title = `${math.name} Practice on Ratios, Rates and Percentages - Quizeey`;
         description = `${math.scope} Try ${authored.count} free questions with worked explanations and a score by topic.`;
+      }
+      if (locale === 'en' && exam.testId === satEvidence.id && input.verNbr === satEvidence.version) {
+        title = satEvidence.title + ' - Quizeey';
+        description = satEvidence.scope;
       }
       if (locale === 'ko' && koreanCivicExams[exam.testId]) {
         description = `${name}의 영어 연습문제 ${authored.count}개를 풀고 정답과 영어 해설을 확인하세요.`;

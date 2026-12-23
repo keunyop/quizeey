@@ -1,4 +1,5 @@
 import { immigrationPracticeSets } from '@/lib/immigration-practice-data';
+import { satEvidence } from '@/lib/sat-evidence';
 import { mathSet, mathSets, mathVersion } from '@/lib/math-practice';
 import { franceSpainGuides, germanyNewZealandGuides, irelandSpsvGuidePost, residenceGuides } from '@/lib/blog';
 import type { Metadata } from "next";
@@ -162,6 +163,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   if (!input.verNbr && !input.questId && mathSet(exam.testId ?? '', mathVersion)) {
     examDescription = ['The October set covers mixed math skills. The December set focuses on ratios, rates and percentages. Choose a set to work through it in order.'];
   }
+  if (exam.testId === satEvidence.id && locale === 'en' && (input.verNbr || publicBatch[0]?.version) === satEvidence.version && (input.verNbr || input.questId)) examDescription = [satEvidence.scope];
   if (exam.testId === '239' && locale === 'en') {
     const version = input.verNbr || (input.questId ? publicBatch[0]?.version : undefined);
     const set = version ? authoredSetSummary(exam.testId, locale, version) : undefined;
@@ -230,6 +232,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
               {foodsafeTopics.map(item => <ExamLink key={item.href} href={item.href}>{item.label}</ExamLink>)}
             </nav>
           </details>}
+          {locale === 'en' && exam.testId === satEvidence.id && !input.questId && input.verNbr !== satEvidence.version && <p><a href={satEvidence.path + '?verNbr=202612&count=5'} data-google-vignette="false">Try 5 SAT evidence and inference questions</a></p>}
           {versions.length > 0 && <PracticeSettings locale={locale} versions={versions} version={input.verNbr} testId={exam.testId} includeTestId={path.endsWith('/test')} count={count} />}
           {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
           {quickQuestion && <div className="question-links">

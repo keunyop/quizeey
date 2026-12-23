@@ -20,7 +20,7 @@ export function readSessionSettings(raw?: string): SessionSettings | undefined {
 export function saveSessionSettings(name: string, settings: SessionSettings) {
   try {
     const attributes = `; Path=/; Max-Age=7776000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
-    const pool = settings.expandedPool && /^quizeey_session_en_(243|245)_0$/.test(name) ? '.dec' : '';
+    const pool = settings.expandedPool && /^quizeey_session_en_(243|244|245)_0$/.test(name) ? '.dec' : '';
     document.cookie = `${name}=${settings.seed}.${settings.count}${pool}${attributes}`;
     const match = /^quizeey_session_(ko|en)_(\d+)_(\d+)$/.exec(name);
     if (match) document.cookie = `${lastSetCookie(match[1] as Locale, match[2])}=${match[3]}${attributes}`;

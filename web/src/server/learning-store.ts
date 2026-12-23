@@ -53,6 +53,8 @@ export class LearningStore {
     const authored = !version ? allAuthoredQuestions(id, locale) : authoredQuestions(id, locale, version);
     const pool = [...archived, ...authored];
     if (version) return pool.slice(0, count);
+    // Old SAT reading cookies predate the December evidence set, even if their requested count exceeded 30.
+    if (id === '244' && beforeDecember) return sampleQuestions(pool.filter(q => q.version !== 202612), count, seed);
     // Keep the old pool only when resuming a pre-expansion math session.
     const savedPrefix = beforeDecember && (id === '243' || id === '245') ? 30 : savedRandomPrefixes.get(id);
     if (!savedPrefix) return sampleQuestions(pool, count, seed);
