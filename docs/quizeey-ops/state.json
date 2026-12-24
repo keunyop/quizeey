@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-24-sanitizer",
+  "run_id": "2026-12-24-ged-slope",
   "mode": "daily",
-  "status": "sanitizer_verified_locally_pending_production_readback",
-  "last_report": "journal/2026-12-24.md",
+  "status": "ged_slope_guide_verified_locally_pending_production_readback",
+  "last_report": "reports/2026-12-24-ged-slope.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "5dc45a8_READY_before_sanitizer",
+  "release": "fd227f8_READY_before_ged_slope_guide",
   "sat_evidence": {
     "exam_id": "244", "version": 202612, "locale": "en", "question_count": 5,
     "entry": "/en/sat-reading-writing?verNbr=202612&count=5",

@@ -89,7 +89,7 @@ export const studyGuides: StudyGuide[] = [
   {
     slug: 'sat-ged-practice-study-plan',
     title: 'SAT and GED Practice: Choose Your Subject and Review Mistakes',
-    description: 'Try five SAT or GED math questions on ratios, rates and percentages. See scores by topic, review worked solutions or choose another subject.',
+    description: 'Try SAT or GED math on ratios, rates and percentages, or work through three U.S. GED slope and rate-of-change questions with explanations.',
     introduction: 'Choose your exam and subject. For a quick math check, try the first five questions or take the full 20-question set. Your results show which skills to review.',
     exams: [
       { path: '/en/sat-math', focus: 'Mixed practice covers algebra, nonlinear equations, data analysis, geometry and trigonometry.' },

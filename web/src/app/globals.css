@@ -576,3 +576,9 @@ input::placeholder,textarea::placeholder { color:var(--muted); opacity:1; }
 .certification-practice-links h3 { font-size:16px; }
 .certification-practice-links li { margin:10px 0; }
 .certification-practice-links a,.certification-notice a { overflow-wrap:anywhere; }
+
+/* Keep the guide drill readable at phone widths and separate from quiz controls. */
+.ged-slope-check{min-width:0;margin:1.25rem 0;padding:1rem;border:1px solid currentColor;border-radius:.5rem}
+.ged-slope-check legend{font-weight:600;max-width:100%;padding:0 .25rem}
+.ged-slope-check label{display:block;padding:.4rem 0;cursor:pointer}
+.ged-slope-check button{margin-top:.5rem;padding:.4rem .7rem}
