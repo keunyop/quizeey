@@ -93,7 +93,9 @@ test.describe("visitor submissions and operator dashboard", () => {
       expect((await new AxeBuilder({ page: admin }).analyze()).violations).toEqual([]);
       const token = (await operator.cookies()).find(cookie => cookie.name === "__Host-quizeey-admin")!;
       expect(token).toMatchObject({ httpOnly: true, secure: true, sameSite: "Strict" });
+      const logout = admin.waitForResponse(response => response.url() === origin + "/api/admin/logout" && response.request().method() === "POST");
       await admin.getByRole("button", { name: "로그아웃", exact: true }).click();
+      expect((await logout).status()).toBe(200);
       expect((await operator.request.get(origin + "/api/admin/overview", { headers: { cookie: token.name + "=" + token.value } })).status()).toBe(401);
     } finally { await operator.close(); }
   });
