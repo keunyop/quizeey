@@ -1,7 +1,7 @@
 import type { Metadata, MetadataRoute } from 'next';
 
 import type { Locale } from './contracts';
-import { quickPractice } from './quick-practice';
+import { foodsafeTopics, quickPractice } from './quick-practice';
 import { irelandSpsvGuideSlug, irelandSpsvForms, irelandSpsvFormPath } from './ireland-spsv';
 
 export type BlogPost = { slug: string; path: string; title: string; description: string; date: string; modified: string; category: string; practicePath: string; locale: Locale };
@@ -163,6 +163,14 @@ export const californiaDisclosurePost: BlogPost = {
   practicePath: quickPractice.california.href,
 };
 
+export const foodsafeCoolingPost: BlogPost = {
+  slug: 'foodsafe-level-1-cooling', path: '/en/blog/foodsafe-level-1-cooling', locale: 'en',
+  title: 'BC FOODSAFE Level 1 Practice: Two-Stage Cooling',
+  description: 'Can you spot a missed cooling deadline? Compare three soup logs, check the answers and try free FOODSAFE Level 1 practice questions with explanations.',
+  date: '2026-12-25', modified: '2026-12-25', category: 'FOODSAFE Level 1 · Temperature control',
+  practicePath: foodsafeTopics[1].href,
+};
+
 export const foodsafeCrossContaminationPost: BlogPost = {
   slug: 'foodsafe-level-1-cross-contamination', path: '/en/blog/foodsafe-level-1-cross-contamination', locale: 'en',
   title: 'FOODSAFE Level 1 Practice: Preventing Cross-Contamination',
@@ -271,13 +279,13 @@ export const irelandSpsvGuidePost: BlogPost = {
   practicePath: irelandSpsvFormPath(irelandSpsvForms[0].version),
 };
 
-export const blogPosts = [networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost, franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const blogPosts = [foodsafeCoolingPost, networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost, franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
 export function findBlogPost(slug: string, locale: Locale) { return blogPosts.find(post => post.slug === slug && post.locale === locale); }
 export function visibleBlogPosts(locale: Locale) {
-  return blogPosts.filter(post => post.locale === locale || (locale === 'ko' && ![networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost].includes(post) && !pairedBlogGuides(post.slug)));
+  return blogPosts.filter(post => post.locale === locale || (locale === 'ko' && ![foodsafeCoolingPost, networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost].includes(post) && !pairedBlogGuides(post.slug)));
 }
 
 export function pairedBlogGuides(slug: string | undefined) {

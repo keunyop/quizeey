@@ -12,7 +12,7 @@ import { BlogDiscovery, SubnetDiscovery, CloudDiscovery, PrintingDiscovery, Road
 import { ExamLink } from "./ExamLink";
 import { foodsafeTopics, quickPractice } from '@/lib/quick-practice';
 import { CopyQuestionLink } from './CopyQuestionLink';
-import { californiaDisclosurePost, bcTrafficLightsPost, foodsafeCrossContaminationPost, ccnaRoutingPost } from '@/lib/blog';
+import { californiaDisclosurePost, bcTrafficLightsPost, foodsafeCoolingPost, foodsafeCrossContaminationPost, ccnaRoutingPost } from '@/lib/blog';
 import { ExamHeading } from "./ExamHeading";
 import { CertificationNotice, CertificationPracticeLinks } from './CertificationContext';
 import { isRetiredExam } from '@/lib/certifications';
@@ -260,6 +260,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
             <p><a href={bcTrafficLightsPost.path}>{bcTrafficLightsPost.title}</a></p>}
           {locale === 'en' && examPath === '/en/california-real-estate-salesperson' &&
             <p><a href={californiaDisclosurePost.path}>{californiaDisclosurePost.title}</a></p>}
+          {foodsafe && <p><a href={foodsafeCoolingPost.path}>{foodsafeCoolingPost.title}</a></p>}
           {locale === 'en' && examPath === '/en/foodsafe-level-1' &&
             <p><a href={foodsafeCrossContaminationPost.path}>{foodsafeCrossContaminationPost.title}</a></p>}
           {locale === 'ko' && examPath === '/sqlp-developer' && <BlogDiscovery />}
