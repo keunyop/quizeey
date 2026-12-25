@@ -582,3 +582,9 @@ input::placeholder,textarea::placeholder { color:var(--muted); opacity:1; }
 .ged-slope-check legend{font-weight:600;max-width:100%;padding:0 .25rem}
 .ged-slope-check label{display:block;padding:.4rem 0;cursor:pointer}
 .ged-slope-check button{margin-top:.5rem;padding:.4rem .7rem}
+
+.sat-table-drill table{border-collapse:collapse;font-variant-numeric:tabular-nums;max-width:100%}
+.sat-table-drill caption,.sat-table-drill th{text-align:start}
+.sat-table-drill caption{font-weight:600;padding-block:.35rem}
+.sat-table-drill th,.sat-table-drill td{border:1px solid currentColor;padding:.35rem .5rem}
+.sat-table-drill summary{cursor:pointer;padding-block:.5rem}

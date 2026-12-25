@@ -2,6 +2,8 @@ import { SubnetDiscovery, CloudDiscovery } from './Blog';
 import { headers } from 'next/headers';
 import { authoredSetSummary } from '@/lib/authored-practice';
 import { mathSets, mathVersion, mathGuide } from '@/lib/math-practice';
+import { SatTableChecks } from './SatTableChecks';
+import { satTableAnchor } from '@/lib/sat-table-checks';
 import { GedSlopeChecks } from './GedSlopeChecks';
 import { gedSlopeAnchor } from '@/lib/ged-slope';
 import { MathWorksheets } from './MathWorksheets';
@@ -33,6 +35,7 @@ export function RelatedStudyGuide({ examPath }: { examPath: string }) {
   return <aside className="related-study-guide" aria-label="Study guide">
     <strong>Plan your review</strong>
     <p>{subject.focus}</p>
+    {examPath === '/en/sat-math' && <p><a data-google-vignette="false" href={studyGuidePath(mathGuide) + '#' + satTableAnchor}>Try 3 SAT conditional probability questions</a></p>}
     {examPath === '/en/ged-math' && <p><a data-google-vignette="false" href={studyGuidePath(mathGuide) + '#' + gedSlopeAnchor}>Try 3 GED slope questions</a></p>}
     <p><a href={studyGuidePath(guide.slug)}>{guide.title}</a></p>
     <p>Choose your subject, review mistakes and find official learning resources.</p>
@@ -96,9 +99,10 @@ export async function StudyGuideView({ guide }: { guide?: StudyGuide }) {
         <h1>{copy.title}</h1>
         <p className="guide-introduction">{guide?.introduction ?? 'Choose a subject below to find practice questions, a review method and official resources. Each guide connects a study goal to the English question sets available on Quizeey.'}</p>
         {guide ? <>
+          {guide.slug === mathGuide && <p><a href={'#' + satTableAnchor}>Jump to the 3 SAT two-way tables</a></p>}
           {guide.slug === mathGuide && <p><a href={'#' + gedSlopeAnchor}>Jump to the 3 GED slope self-checks</a></p>}
           <GuidePracticeLinks guide={guide} />
-          {guide.slug === mathGuide && <><GedSlopeChecks /><MathWorksheets /></>}
+          {guide.slug === mathGuide && <><SatTableChecks /><GedSlopeChecks /><MathWorksheets /></>}
           {guide.slug === 'current-certification-exam-versions' && <SubnetDiscovery />}
           {guide.slug === 'aws-azure-certification-practice' && <CloudDiscovery />}
           {guide.sections.map(section => <section key={section.heading}>

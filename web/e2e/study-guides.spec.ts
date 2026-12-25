@@ -28,7 +28,15 @@ test('English home, guides and practice sets form a usable path without JavaScri
     await expect(practiceLink).toHaveAttribute('href', `${item.path}?verNbr=${set.version}`);
     await practiceLink.click();
     await expect(page.locator('.question-prompt')).toBeVisible();
-    await expect(page.locator('.related-study-guide a')).toHaveAttribute('href', studyGuidePath(guide.slug));
+    const related = page.getByRole('complementary', { name: 'Study guide' });
+    await expect(related.getByRole('link', { name: guide.title, exact: true })).toHaveAttribute('href', studyGuidePath(guide.slug));
+    if (item.path === '/en/sat-math') {
+      await related.getByRole('link', { name: 'Try 3 SAT conditional probability questions' }).click();
+      await expect(page).toHaveURL(studyGuidePath(guide.slug) + '#sat-conditional-probability');
+      const drill = page.getByRole('region', { name: 'SAT Math: conditional probability from two-way tables' });
+      await drill.getByText('Show answer for question 1', { exact: true }).press('Enter');
+      await expect(drill.getByText('3/4.', { exact: true })).toBeVisible();
+    }
   }
   await context.close();
 });
