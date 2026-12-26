@@ -1,13 +1,20 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-25-sat-tables",
+  "run_id": "2026-12-26-sat-transitions",
   "mode": "daily",
-  "status": "sat_tables_candidate_pending_release",
-  "last_report": "reports/2026-12-25-sat-tables.md",
+  "status": "sat_transitions_candidate_pending_live_readback",
+  "last_report": "reports/2026-12-26-sat-transitions.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "e36a050_READY_before_sat_table_guide",
+  "release": "4bdabfd_READY_before_sat_transition_drill",
+  "sat_transitions": {
+    "scope": "Three unscored English SAT Reading and Writing transition passages; scored pool unchanged",
+    "entry": "/en/sat-reading-writing#sat-transition-practice",
+    "review": "independent_blind_B_C_A",
+    "local_checks": {"unit": 206, "browser": 227, "mock_ads": 7, "db_auth": true, "skipped": 0},
+    "impact": "unmeasured"
+  },
   "sat_evidence": {
     "exam_id": "244", "version": 202612, "locale": "en", "question_count": 5,
     "entry": "/en/sat-reading-writing?verNbr=202612&count=5",
@@ -98,7 +105,7 @@
     "OPS-05",
     "OPS-06"
   ],
-  "last_journal": "journal/2026-12-23.md",
+  "last_journal": "journal/2026-12-26.md",
   "google_connection": {
     "ga4": "public_tag_present_api_unverified",
     "gsc": "public_domain_verification_present_api_unverified",
@@ -110,7 +117,7 @@
     "cadence": "weekly_core_monthly_financial",
     "status": "nov24_six_core_categories_present_partial_validated_GA4_anomalies_timezone_finality_test_id_landing_scope_unresolved"
   },
-  "next": "Verify the SAT evidence release against its exact commit and English practice entry, preserve the separate Monday/Thursday cadence, and observe existing international entries and attributable first submissions without treating missing analytics as zero.",
+  "next": "Reconcile this candidate against the production revision and affected paths before further changes. Preserve the Monday/Thursday practice cadence and separate page-level entries, scored submissions and unscored practice.",
   "manual_skill_check": "Independent review confirmed the AZ-900 and AWS practice-set behavior, the localized immigration links, and preservation of the existing default paths and locales.",
   "automated_skill_validation": "?? ??, ??, ?? ?? 195?? ??? ????. ?? ?? ???? ??? 198/200???, ?? ??? ?? ???? ??? 9/9?? ????. ?? PostgreSQL?Auth? ???? ?? ?? 7?? ?? ?? ?? ?? ????.",
   "write_receipts": [

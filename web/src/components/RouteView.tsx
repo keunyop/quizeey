@@ -1,5 +1,6 @@
 import { immigrationPracticeSets } from '@/lib/immigration-practice-data';
 import { satEvidence } from '@/lib/sat-evidence';
+import { SatTransitionChecks, satTransitionAnchor } from './SatTransitionChecks';
 import { mathSet, mathSets, mathVersion } from '@/lib/math-practice';
 import { franceSpainGuides, germanyNewZealandGuides, irelandSpsvGuidePost, residenceGuides } from '@/lib/blog';
 import type { Metadata } from "next";
@@ -106,6 +107,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const examRoutes = legacy.routes.filter((r) => r.testId && r.locale === locale && !r.path.startsWith("/kr/"));
   const cookieStore = exam.testId ? await cookies() : undefined;
   const spsv = exam.testId === irelandSpsvExamId && locale === 'en';
+  const transitionEntry = path === satEvidence.path && !input.questId && query.verNbr === undefined && !input.count && input.page === 1;
   const defaultVersion = spsv && !input.questId ? irelandSpsvForms[0].version : 0;
   const defaultCount = spsv ? irelandSpsvQuestionCount : 20;
   const implicitSet = !!exam.testId && query.verNbr === undefined && !input.questId && input.page === 1;
@@ -233,6 +235,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
             </nav>
           </details>}
           {locale === 'en' && exam.testId === satEvidence.id && !input.questId && input.verNbr !== satEvidence.version && <p><a href={satEvidence.path + '?verNbr=202612&count=5'} data-google-vignette="false">Try 5 SAT evidence and inference questions</a></p>}
+          {transitionEntry && <p><a href={'#' + satTransitionAnchor} data-google-vignette="false">Try 3 SAT transition questions</a></p>}
           {versions.length > 0 && <PracticeSettings locale={locale} versions={versions} version={input.verNbr} testId={exam.testId} includeTestId={path.endsWith('/test')} count={count} />}
           {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
           {quickQuestion && <div className="question-links">
@@ -250,6 +253,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
               <a href={`${examPath}?verNbr=${set.version}`}>{locale === 'ko' ? `${set.name} 연습문제 ${set.count}개` : `${set.name}: ${set.count} practice questions`}</a>
             </li>)}</ul>
           </nav>}
+          {transitionEntry && <SatTransitionChecks />}
           {locale === 'en' && <RelatedStudyGuide examPath={examPath} />}
           {locale === 'en' && examPath === '/en/comptia-n10-009' && <SubnetDiscovery />}
           {locale === 'en' && examPath === '/en/ccna-200-301' &&
