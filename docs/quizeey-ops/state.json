@@ -1,14 +1,22 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-26-sat-transitions",
+  "run_id": "2026-12-27-ged-means",
   "mode": "daily",
-  "status": "sat_transitions_candidate_pending_live_readback",
-  "last_report": "reports/2026-12-26-sat-transitions.md",
+  "status": "ged_means_candidate_pending_live_readback",
+  "last_report": "reports/2026-12-27-ged-means.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "4bdabfd_READY_before_sat_transition_drill",
+  "release": "2d513bd_READY_before_ged_means",
+  "ged_means": {
+    "entry": "/en/ged-math#ged-mean-practice",
+    "scope": "Three original, unscored, no-JavaScript Q.7.a self-checks; existing scored set unchanged",
+    "review": "independent_blind_then_corrected_and_separately_verified",
+    "local_checks": {"unit": 206, "browser": 228, "mock_ads": 7, "db_auth": true, "skipped": 0},
+    "impact": "unmeasured"
+  },
   "sat_transitions": {
+    "release": "verified_live_2d513bd",
     "scope": "Three unscored English SAT Reading and Writing transition passages; scored pool unchanged",
     "entry": "/en/sat-reading-writing#sat-transition-practice",
     "review": "independent_blind_B_C_A",

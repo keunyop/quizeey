@@ -2,6 +2,7 @@ import { SubnetDiscovery, CloudDiscovery } from './Blog';
 import { headers } from 'next/headers';
 import { authoredSetSummary } from '@/lib/authored-practice';
 import { mathSets, mathVersion, mathGuide } from '@/lib/math-practice';
+import { gedMeanAnchor } from './GedMeanChecks';
 import { satTransitionAnchor } from './SatTransitionChecks';
 import { SatTableChecks } from './SatTableChecks';
 import { satTableAnchor } from '@/lib/sat-table-checks';
@@ -62,6 +63,7 @@ function GuidePracticeLinks({ guide }: { guide: StudyGuide }) {
           </div>
         </div>}
         <p>{item.focus}</p>
+        {item.path === '/en/ged-math' && <p><a href={item.path + '#' + gedMeanAnchor} data-google-vignette="false">Practice GED means and weighted averages</a></p>}
         {item.path === '/en/sat-reading-writing' && <p><a href={item.path + '#' + satTransitionAnchor} data-google-vignette="false">Practice SAT transition words in 3 short passages</a></p>}
         {item.sample && <p><a data-google-vignette="false" href={`${item.path}?questId=${item.sample.questionId}&verNbr=${item.sample.version}`}>{item.sample.label}</a></p>}
         {set && <p className="guide-question-count"><a data-google-vignette="false" href={`${item.path}?verNbr=${set.version}`}>{set.count} questions with answers and explanations</a></p>}
