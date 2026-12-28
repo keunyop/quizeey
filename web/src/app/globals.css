@@ -589,7 +589,9 @@ input::placeholder,textarea::placeholder { color:var(--muted); opacity:1; }
 .sat-table-drill th,.sat-table-drill td{border:1px solid currentColor;padding:.35rem .5rem}
 .sat-table-drill summary{cursor:pointer;padding-block:.5rem}
 
-:is(.sat-transition-checks,.ged-mean-checks){margin-block:2rem;max-width:68ch}
-:is(.sat-transition-checks,.ged-mean-checks) section{margin-block:1.25rem}
-.sat-transition-checks ol{list-style:upper-alpha;padding-inline-start:2.25rem}
-:is(.sat-transition-checks,.ged-mean-checks) summary{cursor:pointer;padding-block:.5rem}
+:is(.sat-transition-checks,.ged-mean-checks,.sat-synthesis-checks){margin-block:2rem;max-width:68ch}
+:is(.sat-transition-checks,.ged-mean-checks,.sat-synthesis-checks) section{margin-block:1.25rem}
+:is(.sat-transition-checks,.sat-synthesis-checks) ol{list-style:upper-alpha;padding-inline-start:2.25rem}
+.sat-synthesis-checks ul{list-style:disc;padding-inline-start:1.5rem;margin-block:.75rem}
+.sat-synthesis-checks li+li{margin-block-start:.35rem}
+:is(.sat-transition-checks,.ged-mean-checks,.sat-synthesis-checks) summary{cursor:pointer;padding-block:.5rem}

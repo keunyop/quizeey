@@ -2,6 +2,7 @@ import { immigrationPracticeSets } from '@/lib/immigration-practice-data';
 import { satEvidence } from '@/lib/sat-evidence';
 import { GedMeanChecks, gedMeanAnchor } from './GedMeanChecks';
 import { SatTransitionChecks, satTransitionAnchor } from './SatTransitionChecks';
+import { SatSynthesisChecks, satSynthesisAnchor } from './SatSynthesisChecks';
 import { mathSet, mathSets, mathVersion } from '@/lib/math-practice';
 import { franceSpainGuides, germanyNewZealandGuides, irelandSpsvGuidePost, residenceGuides } from '@/lib/blog';
 import type { Metadata } from "next";
@@ -109,7 +110,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const cookieStore = exam.testId ? await cookies() : undefined;
   const spsv = exam.testId === irelandSpsvExamId && locale === 'en';
   const gedMeanEntry = path === '/en/ged-math' && !input.questId && query.verNbr === undefined && !input.count && input.page === 1;
-  const transitionEntry = path === satEvidence.path && !input.questId && query.verNbr === undefined && !input.count && input.page === 1;
+  const satReadingEntry = path === satEvidence.path && !input.questId && query.verNbr === undefined && !input.count && input.page === 1;
   const defaultVersion = spsv && !input.questId ? irelandSpsvForms[0].version : 0;
   const defaultCount = spsv ? irelandSpsvQuestionCount : 20;
   const implicitSet = !!exam.testId && query.verNbr === undefined && !input.questId && input.page === 1;
@@ -238,7 +239,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
           </details>}
           {locale === 'en' && exam.testId === satEvidence.id && !input.questId && input.verNbr !== satEvidence.version && <p><a href={satEvidence.path + '?verNbr=202612&count=5'} data-google-vignette="false">Try 5 SAT evidence and inference questions</a></p>}
           {gedMeanEntry && <p><a href={'#' + gedMeanAnchor} data-google-vignette="false">Try 3 GED average questions</a></p>}
-          {transitionEntry && <p><a href={'#' + satTransitionAnchor} data-google-vignette="false">Try 3 SAT transition questions</a></p>}
+          {satReadingEntry && <p><a href={'#' + satTransitionAnchor} data-google-vignette="false">Try 3 SAT transition questions</a> · <a href={'#' + satSynthesisAnchor} data-google-vignette="false">Try 3 SAT rhetorical synthesis questions</a></p>}
           {versions.length > 0 && <PracticeSettings locale={locale} versions={versions} version={input.verNbr} testId={exam.testId} includeTestId={path.endsWith('/test')} count={count} />}
           {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
           {quickQuestion && <div className="question-links">
@@ -257,7 +258,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
             </li>)}</ul>
           </nav>}
           {gedMeanEntry && <GedMeanChecks />}
-          {transitionEntry && <SatTransitionChecks />}
+          {satReadingEntry && <><SatTransitionChecks /><SatSynthesisChecks /></>}
           {locale === 'en' && <RelatedStudyGuide examPath={examPath} />}
           {locale === 'en' && examPath === '/en/comptia-n10-009' && <SubnetDiscovery />}
           {locale === 'en' && examPath === '/en/ccna-200-301' &&

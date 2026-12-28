@@ -1,14 +1,21 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-27-ged-means",
+  "run_id": "2026-12-28-sat-synthesis",
   "mode": "daily",
-  "status": "ged_means_candidate_pending_live_readback",
-  "last_report": "reports/2026-12-27-ged-means.md",
+  "status": "sat_synthesis_candidate_pending_live_readback",
+  "last_report": "reports/2026-12-28-sat-synthesis.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "2d513bd_READY_before_ged_means",
+  "release": "961179c_READY_before_sat_synthesis",
+  "sat_synthesis": {
+    "entry": "/en/sat-reading-writing#sat-rhetorical-synthesis",
+    "scope": "Three original unscored writing-goal tasks in the existing English SAT subject, with an explicit link to the existing scored note-use question; no scoring, ad or event changes.",
+    "review": "independent_blind_B_D_A",
+    "impact": "unmeasured"
+  },
   "ged_means": {
+    "release": "verified_live_961179c",
     "entry": "/en/ged-math#ged-mean-practice",
     "scope": "Three original, unscored, no-JavaScript Q.7.a self-checks; existing scored set unchanged",
     "review": "independent_blind_then_corrected_and_separately_verified",
@@ -113,7 +120,7 @@
     "OPS-05",
     "OPS-06"
   ],
-  "last_journal": "journal/2026-12-26.md",
+  "last_journal": "journal/2026-12-28.md",
   "google_connection": {
     "ga4": "public_tag_present_api_unverified",
     "gsc": "public_domain_verification_present_api_unverified",
