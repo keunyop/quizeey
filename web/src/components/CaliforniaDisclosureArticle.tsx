@@ -1,4 +1,4 @@
-import { californiaDisclosurePost } from '@/lib/blog';
+import { californiaDisclosurePost, californiaHazardPost } from '@/lib/blog';
 import { ExamLink } from './ExamLink';
 import styles from './blog.module.css';
 
@@ -27,6 +27,7 @@ export function CaliforniaDisclosureArticle() {
         <p>Read the inspector’s report for the inspection findings. Read the seller’s section of the TDS for their account of the earlier leaks. A dry window on inspection day and a leak during a storm can both be accurate observations.</p>
       </details>
     </section>
+    <p>What if a garage floods outside a mapped flood zone? <a href={californiaHazardPost.path}>Compare the TDS and the Natural Hazard Disclosure Statement</a>.</p>
     <section className={styles.sources}>
       <h2>Check the California exam sources</h2>
       <p>The California Department of Real Estate lists the TDS in its salesperson examination outline. Its disclosure booklet reproduces the form, including the seller’s questions and the separate sections for agents. This worked example is original Quizeey practice.</p>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { californiaDisclosurePost, irelandSpsvGuidePost, visibleBlogPosts, pairedBlogGuides, blogMetadata, blogPost, blogPostPath, blogPosts, findBlogPost, blogSitemap, blogStructuredData, printingPost, ccnaPost, sqldHavingPost, sqldLeftJoinPost, cookingInfectionPost, ccnaTroubleshootingPost } from './blog';
 import { publicSitemap } from './seo';
-import { ccnaRoutingPost, foodsafeCoolingPost, networkPlusDnsPost } from './blog';
+import { californiaHazardPost, ccnaRoutingPost, foodsafeCoolingPost, networkPlusDnsPost } from './blog';
 
 describe('blog search publishing', () => {
   it('keeps every article identity, language and editorial dates distinct', () => {
@@ -29,8 +29,10 @@ describe('blog search publishing', () => {
     for (const post of blogPosts) expect(blogSitemap(origin)).toContainEqual(expect.objectContaining({ url: origin + post.path, lastModified: post.modified }));
     expect(visibleBlogPosts('ko')).toContain(californiaDisclosurePost);
     expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(californiaDisclosurePost.modified);
-    expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe(foodsafeCoolingPost.modified);
-    expect(visibleBlogPosts('en')[0]).toBe(foodsafeCoolingPost);
+    expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe(californiaHazardPost.modified);
+    expect(visibleBlogPosts('en')[0]).toBe(californiaHazardPost);
+    expect(visibleBlogPosts('ko')).not.toContain(californiaHazardPost);
+    expect(visibleBlogPosts('en')).toContain(foodsafeCoolingPost);
     expect(visibleBlogPosts('ko')).not.toContain(foodsafeCoolingPost);
     expect(visibleBlogPosts('en')).toContain(networkPlusDnsPost);
     expect(visibleBlogPosts('ko')).not.toContain(networkPlusDnsPost);
@@ -50,6 +52,16 @@ describe('blog search publishing', () => {
     const data = blogStructuredData(origin, blogPost)['@graph'];
     expect(data[0]).toMatchObject({ '@type': 'BlogPosting', headline: blogPost.title, inLanguage: 'ko-KR', mainEntityOfPage: origin + blogPostPath });
     expect(data[1]).toMatchObject({ itemListElement: [expect.anything(), expect.anything(), { '@type': 'ListItem', position: 3, name: blogPost.title, item: origin + blogPostPath }] });
+  });
+  it('publishes both California disclosure articles with US previews and separate canonical URLs', () => {
+    for (const post of [californiaHazardPost, californiaDisclosurePost]) {
+      const url = 'https://quizeey.com' + post.path;
+      expect(blogMetadata('https://quizeey.com', true, post)).toMatchObject({
+        alternates: { canonical: url }, robots: { index: true, follow: true },
+        openGraph: { locale: 'en_US', type: 'article', url, title: post.title },
+      });
+    }
+    expect(californiaHazardPost.practicePath).not.toBe(californiaDisclosurePost.practicePath);
   });
   it('publishes the 3D printer article with complete production search metadata', () => {
     const origin = 'https://quizeey.com';

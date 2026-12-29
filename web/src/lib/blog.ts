@@ -155,11 +155,19 @@ export const cloudPost: BlogPost = {
   description: 'Who patches the OS, fixes the code or manages user access? Work through three cloud responsibility scenarios, then practise with AZ-900 questions and explanations.',
   date: '2026-11-04', modified: '2026-11-04', category: 'Cloud fundamentals · Worked examples', practicePath: '/en/az-900?verNbr=202611',
 };
+export const californiaHazardPost: BlogPost = {
+  slug: 'california-tds-vs-nhd', path: '/en/blog/california-tds-vs-nhd', locale: 'en',
+  title: 'California TDS vs. NHD: Which form covers flooding?',
+  description: 'Compare two California seller disclosure forms using a flooded garage and a FEMA map. Try free real estate exam questions with explanations.',
+  date: '2026-12-29', modified: '2026-12-29', category: 'California real estate · Flood zones',
+  practicePath: '/en/california-real-estate-salesperson?questId=8200236125&verNbr=202610',
+};
+
 export const californiaDisclosurePost: BlogPost = {
   slug: 'california-transfer-disclosure-statement', path: '/en/blog/california-transfer-disclosure-statement', locale: 'en',
   title: 'What does TDS mean in California real estate?',
   description: 'Learn how the California Transfer Disclosure Statement (TDS) differs from a home inspection report. Try a seller disclosure exam question with an explanation.',
-  date: '2026-12-03', modified: '2026-12-22', category: 'California real estate · Seller disclosures',
+  date: '2026-12-03', modified: '2026-12-29', category: 'California real estate · Seller disclosures',
   practicePath: quickPractice.california.href,
 };
 
@@ -279,13 +287,13 @@ export const irelandSpsvGuidePost: BlogPost = {
   practicePath: irelandSpsvFormPath(irelandSpsvForms[0].version),
 };
 
-export const blogPosts = [foodsafeCoolingPost, networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost, franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const blogPosts = [californiaHazardPost, foodsafeCoolingPost, networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost, franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }
 export function findBlogPost(slug: string, locale: Locale) { return blogPosts.find(post => post.slug === slug && post.locale === locale); }
 export function visibleBlogPosts(locale: Locale) {
-  return blogPosts.filter(post => post.locale === locale || (locale === 'ko' && ![foodsafeCoolingPost, networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost].includes(post) && !pairedBlogGuides(post.slug)));
+  return blogPosts.filter(post => post.locale === locale || (locale === 'ko' && ![californiaHazardPost, foodsafeCoolingPost, networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost].includes(post) && !pairedBlogGuides(post.slug)));
 }
 
 export function pairedBlogGuides(slug: string | undefined) {
@@ -308,7 +316,7 @@ export function blogMetadata(origin: string, publicProduction: boolean, post?: B
     title: { absolute: post ? `${copy.title} | Quizeey` : copy.title }, description: copy.description,
     robots: { index: publicProduction, follow: publicProduction },
     ...(publicProduction ? { alternates: { canonical: url, ...blogAlternates(origin, post) } } : {}),
-    openGraph: { title: copy.title, description: copy.description, siteName: 'Quizeey', locale: locale === 'en' ? (post?.slug === irelandSpsvGuideSlug ? 'en_IE' : post?.slug === cloudPost.slug ? 'en_US' : 'en_CA') : 'ko_KR',
+    openGraph: { title: copy.title, description: copy.description, siteName: 'Quizeey', locale: locale === 'en' ? (post?.slug === irelandSpsvGuideSlug ? 'en_IE' : (post?.slug === cloudPost.slug || post?.slug === californiaHazardPost.slug || post?.slug === californiaDisclosurePost.slug) ? 'en_US' : 'en_CA') : 'ko_KR',
       ...(publicProduction ? { url } : {}),
       ...(post ? { type: 'article', publishedTime: post.date, modifiedTime: post.modified } : { type: 'website' }),
     },
