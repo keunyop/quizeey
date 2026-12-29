@@ -5,6 +5,25 @@ import { emptyProgress, practiceStats, readProgress, regradeProgress, reviewProg
 import type { Question } from "./quiz";
 
 describe("exam discovery", () => {
+  it("finds only the requested Korean exam when the query includes study terms", () => {
+    const exams = legacy.routes.filter(route => route.testId && route.locale === "ko" && !route.path.startsWith("/kr/"));
+    for (const [query, id] of [
+      ["한식조리기능사 필기", "14"], ["한식 필기", "14"], ["양식조리기능사 필기 기출문제", "262"],
+      ["양식조리기능사 기출문제", "262"], ["컴활2급 필기", "11"], ["ㅈㅂㅊㄹㄱㅅ 필기", "6"],
+      ["sqld 기출문제 cbt", "5"], ["SQld CBT", "5"], ["sqld 기출문제 사이트", "5"],
+      ["sqld 문제은행", "5"], ["SQLP CBT", "2"], ["한식조리기능사필기", "14"],
+      ["SQLP", "2"], ["SQLP 기출문제", "2"], ["sqlp-developer", "5"], ["SQL developer", "5"],
+    ]) {
+      expect(exams.filter(route => matchesExam(route, query)).map(route => route.testId), query).toEqual([id]);
+    }
+  });
+  it("does not broaden generic study terms or unknown words through the Korean fallback", () => {
+    for (const query of ["필기", "CBT", "필기 CBT", "문제은행", "사이트", "한식 필기 실기", "없는시험 필기", "SQLD CBT 999급"]) {
+      expect(matchesExam(findRoute("/craftsman-cook-korean-food")!, query), query).toBe(false);
+      expect(matchesExam(findRoute("/sqlp-developer")!, query), query).toBe(false);
+    }
+    expect(matchesExam(findRoute("/en/foodsafe-level-1")!, "FOODSAFE CBT")).toBe(false);
+  });
   it("finds Korean initials, aliases, spacing and English names", () => {
     expect(matchesExam(findRoute("/sqlp-developer")!, "sqld")).toBe(true);
     expect(matchesExam(findRoute("/engineer-information-processing")!, "ㅈㅂㅊㄹ")).toBe(true);

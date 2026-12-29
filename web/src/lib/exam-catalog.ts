@@ -52,12 +52,27 @@ const topicTerms: Record<string, string> = {
   '/en/california-real-estate-salesperson': 'TDS transfer disclosure statement seller disclosure form DRE free practice test',
   '/en/foodsafe-level-1': 'BC British Columbia food handler cross contamination food safety practice test',
 };
+const studyTerms = new Set(["필기", "cbt", "기출", "기출문제", "연습문제", "문제은행", "문제풀이", "문제", "사이트", "무료"]);
+
 export function matchesExam(route: LegacyRoute, search: string) {
   const term = normalize(search);
   const koreanAliases = route.locale === 'ko' && route.testId ? koreanCivicExams[route.testId]?.searchTerms : undefined;
-  const name = [koreanAliases, route.title, examName(route), route.path, topicTerms[route.path], searchAliases.get(route.testId ?? ""), route.testId === "5" ? "SQLD SQL개발자" : ""].join(" ");
+  const aliases = searchAliases.get(route.testId ?? "");
+  const sqld = route.testId === "5" ? "SQLD SQL개발자" : "";
+  // The legacy SQLD slug starts with SQLP, a different exam.
+  const path = route.path === "/sqlp-developer" && !term.includes("sqlpdeveloper") ? "developer" : route.path;
+  const name = normalize([koreanAliases, route.title, examName(route), path, topicTerms[route.path], aliases, sqld].join(" "));
   const words = search.split(/[\s–—·()_-]+/).map(normalize).filter(Boolean);
-  return words.every((word) => normalize(name).includes(word)) || normalize(initials(examName(route))).includes(term);
+  if (words.every(word => name.includes(word))) return true;
+  const initialName = normalize(initials(examName(route)));
+  if (initialName.includes(term)) return true;
+  if (route.locale !== "ko") return false;
+
+  // Retry only when the learner gave an exam name or alias alongside study terms.
+  const subject = words.filter(word => !studyTerms.has(word)).join("").replace(/필기$/, "");
+  if (subject.length < 2 || subject === term) return false;
+  return initialName.includes(subject) || [examName(route), koreanAliases, aliases, sqld]
+    .some(alias => alias && normalize(alias).includes(subject));
 }
 export function readFavorites(raw: string | null): string[] {
   if (!raw || raw.length > 10000) return [];
