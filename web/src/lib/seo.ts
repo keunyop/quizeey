@@ -60,6 +60,9 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
     if (locale === 'en' && exam.testId === '170' && base === '/en/az-900') {
       title = 'Free AZ-900 Practice Questions with Answers | Azure Fundamentals - Quizeey';
     }
+    if (['/craftsman-cook-western-food', '/craftsman-cook-japanese-food', '/craftsman-cook-chinese-food'].includes(canonical)) {
+      title = `${name} 필기 CBT | 무료 연습문제 60개와 해설 - Quizeey`;
+    }
     if (canonical === '/en/california-real-estate-salesperson') {
       title = 'Free California Real Estate Salesperson Practice Test | Quizeey';
       description = 'Practise for the California real estate salesperson exam with free questions on seller disclosures, agency and contracts. Check answers and review explanations.';

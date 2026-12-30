@@ -37,9 +37,9 @@ test('technical placeholders remain visible and active markup stays absent in th
 test("all discovered controller entry routes render with localized home titles and approved exam titles", async ({ request }) => {
   // The historical fixture still carries the four original cooking aliases.
   const cookingTitles: Record<string, string> = {
-    '/craftsman-cook-western-food': '양식조리기능사 연습문제 - Quizeey',
-    '/craftsman-cook-japanese-food': '일식조리기능사 연습문제 - Quizeey',
-    '/craftsman-cook-chinese-food': '중식조리기능사 연습문제 - Quizeey',
+    '/craftsman-cook-western-food': '양식조리기능사 필기 CBT | 무료 연습문제 60개와 해설 - Quizeey',
+    '/craftsman-cook-japanese-food': '일식조리기능사 필기 CBT | 무료 연습문제 60개와 해설 - Quizeey',
+    '/craftsman-cook-chinese-food': '중식조리기능사 필기 CBT | 무료 연습문제 60개와 해설 - Quizeey',
     '/craftsman-cook-blowfish': '복어조리기능사 연습문제 - Quizeey',
   };
   for (const route of contract.routes) {

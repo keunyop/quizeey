@@ -46,6 +46,32 @@ it('lists and indexes each restored exam under its own identity and actual month
   expect(sitemap).toContain(`${origin}${koreanCookingPath}?verNbr=202611`);
 });
 
+it.each([
+  ['western', '양식조리기능사', '스톡'],
+  ['japanese', '일식조리기능사', '초밥'],
+  ['chinese', '중식조리기능사', '딤섬'],
+])('describes the actual %s written practice on the canonical exam page only', (slug, name, topic) => {
+  const path = `/craftsman-cook-${slug}-food`;
+  const origin = 'https://quizeey.com';
+  const route = findRoute(path)!;
+  const questions = authoredQuestions(route.testId!, 'ko', 202611);
+  expect(questions).toHaveLength(60);
+  expect(questions.some(question => question.text.includes(topic))).toBe(true);
+  expect(questions.every(question => question.explanation)).toBe(true);
+  const query = new URLSearchParams('utm_source=test');
+  const meta = searchMetadata(path, query, route, origin, true);
+  const title = `${name} 필기 CBT | 무료 연습문제 ${questions.length}개와 해설 - Quizeey`;
+  expect(meta.title).toEqual({ absolute: title });
+  expect(meta.description).toContain('자체 제작 연습문제 60개');
+  expect(meta.description).toContain(topic);
+  expect(meta.description).not.toMatch(/기출|PDF/);
+  expect(meta.openGraph).toMatchObject({ title, description: meta.description, url: origin + path });
+  expect(pageStructuredData(path, query, route, origin)['@graph'][1]).toMatchObject({ name: title, description: meta.description });
+  expect(matchesExam(route, '필기')).toBe(false);
+  const page = searchMetadata(path, new URLSearchParams('verNbr=202611&page=2'), route, origin, true);
+  expect(page.title).toEqual({ absolute: `${name} 연습문제 · 2026-11 회차 · 2페이지 - Quizeey` });
+});
+
 it('keeps a former Korean alias out of discovery when its replacement catalog entry is absent', async () => {
   vi.resetModules();
   vi.doMock('@/data/exam-catalog.json', () => ({ default: catalog.filter(exam => exam.id !== '265') }));
