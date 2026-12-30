@@ -28,7 +28,8 @@ describe('blog search publishing', () => {
     expect(publicSitemap(origin)).toEqual(expect.arrayContaining(blogSitemap(origin)));
     for (const post of blogPosts) expect(blogSitemap(origin)).toContainEqual(expect.objectContaining({ url: origin + post.path, lastModified: post.modified }));
     expect(visibleBlogPosts('ko')).toContain(californiaDisclosurePost);
-    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(californiaDisclosurePost.modified);
+    expect(sqldLeftJoinPost).toMatchObject({ date: '2026-11-17', modified: '2026-12-30' });
+    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(sqldLeftJoinPost.modified);
     expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe(californiaHazardPost.modified);
     expect(visibleBlogPosts('en')[0]).toBe(californiaHazardPost);
     expect(visibleBlogPosts('ko')).not.toContain(californiaHazardPost);

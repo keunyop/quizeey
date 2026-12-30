@@ -92,7 +92,7 @@ export const sqldLeftJoinPost: BlogPost = {
   slug: 'sqld-left-join-on-where', path: '/blog/sqld-left-join-on-where', locale: 'ko',
   title: 'SQLD LEFT JOIN: ON과 WHERE에 조건을 두면 결과가 달라지는 이유',
   description: '회원과 주문 예제로 LEFT JOIN의 ON과 WHERE 조건 차이를 3행과 1행 결과로 비교합니다. 미매칭 NULL 행과 결제 완료 주문을 구분한 뒤 SQLD 11월 원본 연습문제를 풀어 보세요.',
-  date: '2026-11-17', modified: '2026-11-17', category: 'SQLD · LEFT JOIN 조건',
+  date: '2026-11-17', modified: '2026-12-30', category: 'SQLD · LEFT JOIN 조건',
   practicePath: '/sqlp-developer?verNbr=202611',
 };
 

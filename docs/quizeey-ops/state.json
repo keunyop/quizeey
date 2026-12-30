@@ -1,13 +1,20 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-28-sat-synthesis",
+  "run_id": "2026-12-30-sqld-join-count",
   "mode": "daily",
-  "status": "sat_synthesis_candidate_pending_live_readback",
-  "last_report": "reports/2026-12-28-sat-synthesis.md",
+  "status": "sqld_join_count_candidate_pending_live_readback",
+  "last_report": "reports/2026-12-30-sqld-join-count.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "961179c_READY_before_sat_synthesis",
+  "release": "5ccf60a_READY_before_sqld_join_count",
+  "sqld_join_count": {
+    "entry": "/blog/sqld-left-join-on-where#sqld-join-count",
+    "scope": "Three unscored self-checks on grouping a left-joined result with COUNT, nullable values and join fan-out; existing scored set unchanged.",
+    "review": "independent_blind_3_2_4",
+    "local_checks": {"unit": 213, "browser": 237, "mock_ads": 7, "db_auth": true, "skipped": 0},
+    "impact": "unmeasured"
+  },
   "sat_synthesis": {
     "entry": "/en/sat-reading-writing#sat-rhetorical-synthesis",
     "scope": "Three original unscored writing-goal tasks in the existing English SAT subject, with an explicit link to the existing scored note-use question; no scoring, ad or event changes.",

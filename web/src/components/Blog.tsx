@@ -159,6 +159,7 @@ function CountArticle() {
       <h2 id="count-practice">이해했다면 SQLD 문제로 확인하세요</h2>
       <p>문제를 풀고 정답·해설을 확인하세요. 틀렸다면 «행을 세는가, 값을 세는가, 중복을 빼는가»부터 다시 점검해 보세요.</p>
       <ExamLink href={blogPost.practicePath}>SQLD 문제 풀기 →</ExamLink>
+      <p>조인 후 무엇을 세야 하는지 헷갈리면 <a href={sqldLeftJoinPost.path + '#sqld-join-count'}>LEFT JOIN 집계 3문제</a>를 풀어 보세요.</p>
     </aside>
     <section className={styles.sources} aria-labelledby="count-sources">
       <h2 id="count-sources">공식 문서로 확인하기</h2>
