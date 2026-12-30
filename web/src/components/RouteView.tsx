@@ -6,7 +6,7 @@ import { SatSynthesisChecks, satSynthesisAnchor } from './SatSynthesisChecks';
 import { mathSet, mathSets, mathVersion } from '@/lib/math-practice';
 import { franceSpainGuides, germanyNewZealandGuides, irelandSpsvGuidePost, residenceGuides } from '@/lib/blog';
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { headers, cookies } from 'next/headers';
 import { randomUUID } from 'node:crypto';
 import { ExamSearch } from "./ExamSearch";
@@ -38,7 +38,7 @@ import { Icon } from "./Icon";
 import { irelandSpsvExamId, irelandSpsvForms, irelandSpsvFormPath, irelandSpsvQuestionCount } from '@/lib/ireland-spsv';
 import { canonicalPath,searchMetadata,pageStructuredData,serializeStructuredData } from '@/lib/seo';
 import { Monetization,AdSlot } from './Monetization';
-import { cookingAvailabilityDescription, koreanCookingPath, unavailableCookingExam } from '@/lib/cooking-availability';
+import { cookingAvailabilityDescription, koreanCookingPath, missingCookingTarget, unavailableCookingExam } from '@/lib/cooking-availability';
 
 const immigrationGuidesByExam: Partial<Record<string, typeof residenceGuides>> = {
   '273': germanyNewZealandGuides,
@@ -146,7 +146,17 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   // Direct IDs are resolved before the bounded practice batch is selected.
   const batch = exam.testId ? session && session.seed !== 'legacy' ? store.sessionQuestions(exam.testId,locale,input.verNbr,count,session.seed, !session.expandedPool) : store.questions(exam.testId,locale,input.verNbr,input.questId,input.page) : [];
   const pagination=exam.testId&&!input.questId?store.pagination(exam.testId,locale,input.verNbr,input.page):undefined;
-  if(pagination&&input.page>pagination.pages)notFound();
+  const versions = exam.testId ? store.versions(exam.testId, locale) : [];
+  const missingVersion = exam.testId && input.verNbr && !versions.some(version => version.number === input.verNbr);
+  if (missingVersion || (pagination && input.page > pagination.pages)) {
+    const target = missingCookingTarget(path, queryParams(query));
+    if (target && versions.some(version => version.number === 202611)) {
+      if (missingVersion && input.verNbr === 202610) permanentRedirect(target);
+      // Page counts can grow, so don't cache an overflow redirect permanently.
+      redirect(target);
+    }
+    notFound();
+  }
   const nextPage = pagination && input.verNbr && count === 20 && input.page < pagination.pages
     ? `${path}?${new URLSearchParams({ ...(path.endsWith('/test') ? { testId: exam.testId! } : {}), verNbr: String(input.verNbr), page: String(input.page + 1) })}` : undefined;
   if(input.questId&&!batch.length)notFound();
@@ -155,8 +165,6 @@ export async function RouteView({ path, query }: { path: string; query: Query })
     choices: q.choices.map((c) => ({ ...c, text: learningHtml(c.text) })) });
   const publicBatch = batch.map(sanitizeQuestion);
   const previousBatch = previousStore?.questions(exam.testId!,locale).map(sanitizeQuestion);
-  const versions = exam.testId ? store.versions(exam.testId,locale) : [];
-  if (exam.testId && input.verNbr && !versions.some(version => version.number === input.verNbr)) notFound();
   const examPath = exam.testId ? routesForExam(exam.testId, locale).find(route => !route.path.endsWith('/test'))?.path ?? path : path;
   const immigration = examPath.includes('/immigration-practice/')
     ? immigrationPracticeSets.find(set => examPath.endsWith('/' + set.slug))

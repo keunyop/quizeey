@@ -61,10 +61,48 @@ test('restored cooking paths and read APIs reject old Korean and cross-exam ques
   }
 });
 
+test('retired cooking links reach the same named exam in one hop', async ({ request }) => {
+  for (const [slug, selectors, status, destination] of [
+    ['western-food', 'verNbr=202610', 308, ''],
+    ['japanese-food', 'page=2&verNbr=202610&utm_source=archive&count=5', 308, '?utm_source=archive&count=5'],
+    ['chinese-food', 'page=4', 307, ''],
+    ['blowfish', 'verNbr=202611&page=4', 307, '?verNbr=202611'],
+  ] as const) {
+    const path = '/craftsman-cook-' + slug;
+    const response = await request.get(path + '?' + selectors, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(status);
+    const target = new URL(response.headers().location, response.url());
+    expect(target.href).toBe(new URL(path + destination, response.url()).href);
+    const result = await request.get(target.href, { maxRedirects: 0 });
+    expect(result.status()).toBe(200);
+    const html = await result.text();
+    const exam = restoredExams.find(item => item.path === path)!;
+    expect(html).toContain(exam.name);
+    expect(html).toContain('id="question-content"');
+  }
+});
+
+test('a missing direct question stays 404 and offers a keyboard path back to practice', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  const { path, name } = restoredExams[0];
+  const response = await page.goto(path + '?questId=999999999&verNbr=202610');
+  expect(response?.status()).toBe(404);
+  const link = page.getByRole('link', { name: name + ' 연습하기' });
+  await expect(link).toHaveAttribute('href', path);
+  await expect(page.getByRole('link', { name: '시험 목록으로' })).toHaveAttribute('href', '/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+  await page.locator('input[type="radio"]').first().check();
+  await page.getByRole('button', { name: '정답 확인', exact: true }).click();
+  await expect(page.locator('.answer-feedback')).toBeVisible();
+});
+
 for (const { path, name, id } of restoredExams) {
   test(`${name} exposes all three pages and stable final question links`, async ({ request }) => {
-    for (const suffix of ['?verNbr=202610', '?verNbr=202611&page=4', '/practice/202611']) {
-      expect((await request.get(path + suffix)).status()).toBe(404);
+    for (const suffix of ['?verNbr=202610&page=5', '?verNbr=202611&page=5', '?verNbr=202609', '?page=100', '/practice/202611']) {
+      expect((await request.get(path + suffix, { maxRedirects: 0 })).status()).toBe(404);
     }
     const ordered = authoredQuestions(id, 'ko', 202611);
     for (const page of [1, 2, 3]) {

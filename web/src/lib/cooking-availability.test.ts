@@ -3,7 +3,7 @@ import source from '../../fixtures/legacy-contract.json' with { type: 'json' };
 import catalog from '@/data/exam-catalog.json' with { type: 'json' };
 import { authoredQuestions } from './authored-practice';
 import { findRoute, legacy, legacyPageRedirect, routesForExam } from './contracts';
-import { koreanCookingPath } from './cooking-availability';
+import { koreanCookingPath, missingCookingTarget } from './cooking-availability';
 import { examCategory, matchesExam } from './exam-catalog';
 import { pageStructuredData, publicSitemap, searchMetadata } from './seo';
 import { lastSetCookie, sessionCookie } from './practice-session';
@@ -70,6 +70,30 @@ it.each([
   expect(matchesExam(route, '필기')).toBe(false);
   const page = searchMetadata(path, new URLSearchParams('verNbr=202611&page=2'), route, origin, true);
   expect(page.title).toEqual({ absolute: `${name} 연습문제 · 2026-11 회차 · 2페이지 - Quizeey` });
+});
+
+it('limits recovery to the old cooking pages and preserves valid set and tracking choices', () => {
+  for (const [slug, october, november, unversioned] of [
+    ['western-food', [1, 2, 4], [4], []],
+    ['japanese-food', [1, 2, 3], [], [4, 6, 7, 8, 9]],
+    ['chinese-food', [], [], [4]],
+    ['blowfish', [1, 2, 3], [4], [4]],
+  ] as const) {
+    const path = '/craftsman-cook-' + slug;
+    for (const [version, pages] of [['202610', october], ['202611', november], ['', unversioned]] as const) {
+      for (let page = 1; page <= 10; page++) {
+        const params = new URLSearchParams('utm_source=archive&count=5');
+        if (version) params.set('verNbr', version);
+        if (page !== 1) params.set('page', String(page));
+        const expected = path + '?utm_source=archive&count=5' + (version === '202611' ? '&verNbr=202611' : '');
+        expect(missingCookingTarget(path, params)).toBe(pages.some(n => n === page) ? expected : undefined);
+      }
+    }
+    for (const selector of ['questId=123', 'testId=14', 'testId=262']) {
+      expect(missingCookingTarget(path, new URLSearchParams('verNbr=202610&' + selector))).toBeUndefined();
+    }
+  }
+  expect(missingCookingTarget(koreanCookingPath, new URLSearchParams('verNbr=202610'))).toBeUndefined();
 });
 
 it('keeps a former Korean alias out of discovery when its replacement catalog entry is absent', async () => {
