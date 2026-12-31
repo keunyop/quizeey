@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { californiaDisclosurePost, irelandSpsvGuidePost, visibleBlogPosts, pairedBlogGuides, blogMetadata, blogPost, blogPostPath, blogPosts, findBlogPost, blogSitemap, blogStructuredData, printingPost, ccnaPost, sqldHavingPost, sqldLeftJoinPost, cookingInfectionPost, ccnaTroubleshootingPost } from './blog';
 import { publicSitemap } from './seo';
-import { californiaHazardPost, ccnaRoutingPost, foodsafeCoolingPost, networkPlusDnsPost } from './blog';
+import { californiaHazardPost, ccnaRoutingPost, foodsafeCoolingPost, networkPlusDnsPost, westernSaucesPost } from './blog';
 
 describe('blog search publishing', () => {
   it('keeps every article identity, language and editorial dates distinct', () => {
@@ -29,7 +29,10 @@ describe('blog search publishing', () => {
     for (const post of blogPosts) expect(blogSitemap(origin)).toContainEqual(expect.objectContaining({ url: origin + post.path, lastModified: post.modified }));
     expect(visibleBlogPosts('ko')).toContain(californiaDisclosurePost);
     expect(sqldLeftJoinPost).toMatchObject({ date: '2026-11-17', modified: '2026-12-30' });
-    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(sqldLeftJoinPost.modified);
+    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(westernSaucesPost.modified);
+    expect(visibleBlogPosts('ko')[0]).toBe(westernSaucesPost);
+    expect(visibleBlogPosts('en')).not.toContain(westernSaucesPost);
+    expect(westernSaucesPost.practicePath).toBe('/craftsman-cook-western-food?verNbr=202611');
     expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe(californiaHazardPost.modified);
     expect(visibleBlogPosts('en')[0]).toBe(californiaHazardPost);
     expect(visibleBlogPosts('ko')).not.toContain(californiaHazardPost);

@@ -15,6 +15,13 @@ export const blogPost: BlogPost = {
   practicePath: '/sqlp-developer',
 };
 export const blogPath = '/blog';
+export const westernSaucesPost: BlogPost = {
+  slug: 'western-cooking-bechamel-veloute-mornay', path: '/blog/western-cooking-bechamel-veloute-mornay', locale: 'ko',
+  title: '양식조리기능사 필기, 베샤멜·벨루테·모네 소스 구별법',
+  description: '루로 농도를 낸 소스 두 냄비에 각각 우유와 스톡을 썼다면? 조리 순서로 세 소스를 구별하고 양식조리기능사 필기 연습문제 4개를 골라 풀어 보세요.',
+  date: '2026-12-31', modified: '2026-12-31', category: '양식조리기능사 · 소스',
+  practicePath: '/craftsman-cook-western-food?verNbr=202611',
+};
 export const sqlpRankingPost: BlogPost = {
   slug: 'sqlp-window-ranking-ties', path: '/blog/sqlp-window-ranking-ties', locale: 'ko',
   title: 'SQLP 순위 함수에서 동점 다음 순위가 달라지는 이유',
@@ -287,7 +294,7 @@ export const irelandSpsvGuidePost: BlogPost = {
   practicePath: irelandSpsvFormPath(irelandSpsvForms[0].version),
 };
 
-export const blogPosts = [californiaHazardPost, foodsafeCoolingPost, networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost, franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
+export const blogPosts = [westernSaucesPost, californiaHazardPost, foodsafeCoolingPost, networkPlusDnsPost, ccnaRoutingPost, irelandSpsvGuidePost, franceSpainGuides.ko, franceSpainGuides.en, germanyNewZealandGuides.ko, germanyNewZealandGuides.en, residenceGuides.ko, residenceGuides.en, californiaDisclosurePost, foodsafeCrossContaminationPost, bcTrafficLightsPost, citizenshipPracticePost, sqlpRankingPost, baristaMilkSteamingPost, sqldNotInPost, cookingYieldPost, baristaStoragePost, sqldUnionPost, printingFirstLayerPost, ccnaTroubleshootingPost, cookingInfectionPost, sqldLeftJoinPost, sqldHavingPost, makeupHygienePost, baristaExtractionPost, sqlpPlanPost, koreanCookingPost, ccnaPost, roadSignsPost, printingPost, cloudPost, subnetPost, blogPost];
 const englishIndex = { title: 'Quizeey Blog: Certification Concepts with Worked Examples', description: 'Understand a concept, work through an example and check your reasoning with practice questions.' };
 export function blogIndexPath(locale: Locale) { return locale === 'en' ? '/en/blog' : blogPath; }
 export function blogIndexCopy(locale: Locale) { return locale === 'en' ? englishIndex : blogIndex; }

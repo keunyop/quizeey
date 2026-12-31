@@ -25,7 +25,8 @@ import { GermanyNewZealandArticle } from './GermanyNewZealandArticle';
 import { CitizenshipPracticeArticle } from './CitizenshipPracticeArticle';
 import { californiaDisclosurePost, bcTrafficLightsPost, citizenshipPracticePost, foodsafeCoolingPost, foodsafeCrossContaminationPost } from '@/lib/blog';
 import { FoodsafeCoolingArticle } from './FoodsafeCoolingArticle';
-import { californiaHazardPost } from '@/lib/blog';
+import { californiaHazardPost, westernSaucesPost } from '@/lib/blog';
+import { WesternSaucesArticle } from './WesternSaucesArticle';
 import { CaliforniaHazardArticle } from './CaliforniaHazardArticle';
 import { CaliforniaDisclosureArticle } from './CaliforniaDisclosureArticle';
 import { BcTrafficLightsArticle } from './BcTrafficLightsArticle';
@@ -188,7 +189,8 @@ export async function BlogView({ post, locale = 'ko' }: { post?: BlogPost; local
       <nav className={styles.breadcrumb} aria-label={en ? 'Breadcrumb' : '현재 위치'}><a href={home}>{en ? 'Home' : '홈'}</a><span aria-hidden="true"> / </span>{post ? <><a href={indexPath}>{en ? 'Blog' : '블로그'}</a><span aria-hidden="true"> / </span><span aria-current="page">{post.category}</span></> : <span aria-current="page">{en ? 'Blog' : '블로그'}</span>}</nav>
       {post ? <article className={styles.article}>
         <header><p className={styles.eyebrow}>{post.category}</p><h1>{post.title}</h1><p className={styles.byline}><a href={en ? '/en/about' : '/about'}>Quizeey</a> · <time dateTime={post.date}>{post.date}</time></p></header>
-        {post.slug === californiaHazardPost.slug ? <CaliforniaHazardArticle />
+        {post.slug === westernSaucesPost.slug ? <WesternSaucesArticle />
+          : post.slug === californiaHazardPost.slug ? <CaliforniaHazardArticle />
           : post.slug === foodsafeCoolingPost.slug ? <FoodsafeCoolingArticle />
           : post.slug === networkPlusDnsPost.slug ? <NetworkPlusDnsArticle />
           : post.slug === ccnaRoutingPost.slug ? <CcnaRoutingArticle />

@@ -15,7 +15,7 @@ import { BlogDiscovery, SubnetDiscovery, CloudDiscovery, PrintingDiscovery, Road
 import { ExamLink } from "./ExamLink";
 import { foodsafeTopics, quickPractice } from '@/lib/quick-practice';
 import { CopyQuestionLink } from './CopyQuestionLink';
-import { californiaDisclosurePost, bcTrafficLightsPost, foodsafeCoolingPost, foodsafeCrossContaminationPost, ccnaRoutingPost } from '@/lib/blog';
+import { californiaDisclosurePost, bcTrafficLightsPost, foodsafeCoolingPost, foodsafeCrossContaminationPost, ccnaRoutingPost, westernSaucesPost } from '@/lib/blog';
 import { ExamHeading } from "./ExamHeading";
 import { CertificationNotice, CertificationPracticeLinks } from './CertificationContext';
 import { isRetiredExam } from '@/lib/certifications';
@@ -283,6 +283,8 @@ export async function RouteView({ path, query }: { path: string; query: Query })
           {locale === 'ko' && examPath === '/sqlp-developer' && <BlogDiscovery />}
           {locale === 'ko' && examPath === '/craftsman-3D-printer-operation' && <PrintingDiscovery />}
           {locale === 'ko' && path === '/craftsman-cook-korean-food' && <KoreanCookingDiscovery />}
+          {locale === 'ko' && examPath === '/craftsman-cook-western-food' &&
+            <p><a href={westernSaucesPost.path} data-google-vignette="false">{westernSaucesPost.title}</a></p>}
           {locale === 'ko' && examPath === '/ccna-200-301' && <CcnaDiscovery />}
           {locale === 'en' && <CertificationPracticeLinks examId={exam.testId} directId={input.questId} />}
           {publicBatch.length>0&&<AdSlot kind="display" locale={locale}/>}
