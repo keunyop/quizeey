@@ -27,8 +27,8 @@ test("set discovery and the full page of prompts work without JavaScript in both
     await page.goto(`${path}?verNbr=202610`);
     await expect(page.locator(".practice-set-summary")).toHaveCount(0);
     await expect(page).toHaveTitle(/2026-10/);
-    await expect(page.locator('#version option[value="202610"]')).toHaveText(locale === "ko" ? "2026-10 기출문제" : "2026-10 practice questions");
-    await expect(page.locator(".question-version")).toHaveText(locale === "ko" ? "회차 · 2026-10 기출문제" : "Set · 2026-10 practice questions");
+    await expect(page.locator('#version option[value="202610"]')).toHaveText(locale === "ko" ? "2026-10 연습문제" : "2026-10 practice questions");
+    await expect(page.locator(".question-version")).toHaveText(locale === "ko" ? "회차 · 2026-10 연습문제" : "Set · 2026-10 practice questions");
     await page.locator(".practice-outline summary").click();
     await expect(page.locator(".practice-outline li")).toHaveCount(20);
     await expect(page.locator(".practice-outline li").last()).toBeVisible();

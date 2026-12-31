@@ -49,7 +49,7 @@ test('all sets includes every source; resume keeps order and start fresh clears 
     await page.locator('.question-grid button').nth(index).click();
     seen.add(await page.locator('.question-version').innerText());
   }
-  expect([...seen]).toEqual(expect.arrayContaining(['회차 · SQL 기본', '회차 · SQL 조건', '회차 · 2026-10 기출문제']));
+  expect([...seen]).toEqual(expect.arrayContaining(['회차 · SQL 기본', '회차 · SQL 조건', '회차 · 2026-10 연습문제']));
   await page.locator('.question-grid button').nth(3).click();
   const question = await page.locator('.question-prompt').innerText();
   await page.locator('#question-content').focus();

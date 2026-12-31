@@ -3,6 +3,24 @@ import {expect,it} from 'vitest';
 import {canonicalPath,seoAlternates,publicSitemap,searchCopy,searchMetadata,pageStructuredData,serializeStructuredData} from './seo';
 import {findRoute} from './contracts';
 import {pairedBlogGuides} from './blog';
+it('distinguishes Korean cooking past papers from original monthly practice with explanations', () => {
+  const path = '/craftsman-cook-korean-food';
+  const exam = findRoute(path)!;
+  const origin = 'https://example.test';
+  const landing = searchMetadata(path, new URLSearchParams('count=5&utm_source=test'), exam, origin, true);
+  expect(landing.title).toEqual({ absolute: '한식조리기능사 필기 기출문제 CBT | 무료 풀이와 오답 복습 - Quizeey' });
+  expect(landing.description).toContain('해설이 필요하면 시험 회차에서 월별 연습문제를 선택하세요');
+  expect(landing.alternates?.canonical).toBe(origin + path);
+  expect(landing.robots).toMatchObject({ index: true });
+  for (const verNbr of ['202610', '202611']) {
+    const set = searchMetadata(path, new URLSearchParams({ verNbr }), exam, origin, true);
+    expect(set.title).toEqual({ absolute: expect.stringContaining('한식조리기능사 연습문제') });
+    expect(set.description).toContain('정답과 해설이 있는 연습문제');
+    expect(set.alternates?.canonical).toBe(origin + path + '?verNbr=' + verNbr);
+  }
+  const archive = searchCopy(path, new URLSearchParams('verNbr=1'), exam);
+  expect(archive.title).toContain('기출문제 · 1 회차');
+});
 it('keeps free exam search results distinct from monthly sets and shared questions', () => {
   for (const [path, topic, question] of [
     ['/en/foodsafe-level-1', 'British Columbia', '8300240003'],

@@ -9,7 +9,7 @@ import { mathSet } from './math-practice';
 import { blogSitemap } from './blog';
 import { certificationFor } from './certifications';
 import { irelandSpsvPath, irelandSpsvForm } from './ireland-spsv';
-import { unavailableCookingExam } from './cooking-availability';
+import { koreanCookingPath, unavailableCookingExam } from './cooking-availability';
 
 export const searchMarkets = {
   ko: { languages: ['ko', 'ko-KR'], openGraph: 'ko_KR', alternateOpenGraph: [] },
@@ -59,6 +59,10 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
     }
     if (locale === 'en' && exam.testId === '170' && base === '/en/az-900') {
       title = 'Free AZ-900 Practice Questions with Answers | Azure Fundamentals - Quizeey';
+    }
+    if (canonical === koreanCookingPath) {
+      title = '한식조리기능사 필기 기출문제 CBT | 무료 풀이와 오답 복습 - Quizeey';
+      description = '한식조리기능사 필기 기출문제를 회차별로 풀고 틀린 문제를 다시 풀어보세요. 해설이 필요하면 시험 회차에서 월별 연습문제를 선택하세요.';
     }
     if (['/craftsman-cook-western-food', '/craftsman-cook-japanese-food', '/craftsman-cook-chinese-food'].includes(canonical)) {
       title = `${name} 필기 CBT | 무료 연습문제 60개와 해설 - Quizeey`;

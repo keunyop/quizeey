@@ -41,11 +41,18 @@ it('preserves the complete October catalog and payloads while isolating November
   expect(november.groups.filter(group => !laterAdditions.has(group.topic)).flatMap(group => group.questions)).toHaveLength(320);
 });
 
+it('labels original October sets consistently and keeps archived exam names intact', () => {
+  expect(october.kind).toBe('original-practice');
+  for (const id of ['14', '5', '252']) {
+    expect(versionDisplayName('2026-10', 202610, 'ko', id)).toBe('2026-10 연습문제');
+  }
+  expect(versionDisplayName('2016-01-24 기출문제', 1, 'ko', '14')).toBe('2016-01-24 기출문제');
+  expect(versionDisplayName('SQL 기본', 1, 'ko', '5')).toBe('SQL 기본');
+});
+
 it('serves eight original English civic questions per jurisdiction and retains existing Canadian sessions', async () => {
   const store = await loadLearningStore();
   const octoberCanada = authoredQuestions('252', 'en', 202610);
-  expect(versionDisplayName('2026-10', 202610, 'ko', '252')).toBe('2026-10 연습문제');
-  expect(versionDisplayName('2026-10', 202610, 'ko', '5')).toBe('2026-10 기출문제');
   const prompts = new Set(octoberCanada.map(question => question.text));
   for (const [id, slug] of [['252', 'canadian-citizenship'], ['266', 'life-in-the-uk-test'], ['267', 'australian-citizenship-test']]) {
     const route = findRoute('/en/' + slug)!;
