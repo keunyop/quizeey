@@ -154,6 +154,11 @@ summary { cursor:pointer; min-height:44px; font-weight:600; }
 .study-settings .exam-description { font-size:14px; line-height:1.75; color:var(--muted); margin:0 0 16px; }
 .practice-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; font-variant-numeric:tabular-nums; margin-bottom:8px; }
 .question-counter { display:flex; align-items:baseline; gap:4px; }
+.topic-jump { display:inline-flex; align-items:center; min-height:44px; margin-left:auto; flex-shrink:0; color:var(--blue-dark); text-decoration:underline; text-underline-offset:4px; }
+.cooking-topics { scroll-margin-top:16px; word-break:keep-all; }
+.cooking-topics h2 { font-size:18px; margin:0; }
+.cooking-topics p { margin:10px 0 14px; line-height:1.65; }
+.cooking-topics > a { border-top:1px solid var(--line); }
 .question-counter strong { font-size:16px; line-height:1.4; font-weight:600; }
 .question-counter { flex-wrap:wrap; align-items:center; }
 .question-counter select { margin-left:10px; padding:6px 10px; font-size:13px; min-height:44px; }
@@ -374,6 +379,8 @@ fieldset:disabled .choice { cursor:default; }
   .question-card { padding:24px; }
   .choice { scroll-margin-bottom:calc(80px + env(safe-area-inset-bottom)); }
   .practice-controls { position:sticky; bottom:0; z-index:2; padding:12px 24px max(12px,env(safe-area-inset-bottom)); margin:20px -24px 0; }
+  .practice-controls.cooking-continue { top:0; }
+  .cooking-continue ~ * :focus, .cooking-continue ~ .explanation-region { scroll-margin-top:calc(84px + env(safe-area-inset-bottom)); }
   .site-footer { margin:0 20px; }
   .footer-note { display:none; }
 }

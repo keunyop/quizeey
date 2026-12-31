@@ -23,6 +23,7 @@ import { SubmissionDialog } from "./SubmissionDialog";
 import { examPopularity } from "@/server/exam-popularity";
 import { Practice } from "./Practice";
 import { PracticeSettings } from './PracticeSettings';
+import { cookingExam, CookingTopics } from './CookingTopics';
 import { readSessionSettings, sessionCookie, lastSetCookie, readLastSet } from '@/lib/practice-session';
 import { ExamComments } from "./ExamComments";
 import { ThemeToggle } from "./ThemeToggle";
@@ -186,6 +187,8 @@ export async function RouteView({ path, query }: { path: string; query: Query })
       : [topics + ' Open a monthly set to see how many questions it contains.'];
   }
   const foodsafe = examPath === '/en/foodsafe-level-1';
+  const cooking = locale === 'ko' ? cookingExam(examPath, exam.testId) : undefined;
+  const showCookingTopics = !!cooking && implicitSet && !input.count && publicBatch.length > 0;
   if (foodsafe) {
     const version = input.verNbr || (input.questId ? publicBatch[0]?.version : undefined);
     const set = version && authoredSetSummary('240', 'en', version);
@@ -249,7 +252,8 @@ export async function RouteView({ path, query }: { path: string; query: Query })
           {gedMeanEntry && <p><a href={'#' + gedMeanAnchor} data-google-vignette="false">Try 3 GED average questions</a></p>}
           {satReadingEntry && <p><a href={'#' + satTransitionAnchor} data-google-vignette="false">Try 3 SAT transition questions</a> · <a href={'#' + satSynthesisAnchor} data-google-vignette="false">Try 3 SAT rhetorical synthesis questions</a></p>}
           {versions.length > 0 && <PracticeSettings locale={locale} versions={versions} version={input.verNbr} testId={exam.testId} includeTestId={path.endsWith('/test')} count={count} />}
-          {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
+          {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} cooking={cooking && { path: cooking.path, name: cooking.name, showTopics: showCookingTopics }} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
+          {cooking && showCookingTopics && <CookingTopics exam={cooking} />}
           {quickQuestion && <div className="question-links">
             <ExamLink href={examPath}>Continue with {examName(exam)} practice</ExamLink>
             <CopyQuestionLink key={quickQuestion.href} path={quickQuestion.href} />
@@ -283,7 +287,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
           {locale === 'ko' && examPath === '/sqlp-developer' && <BlogDiscovery />}
           {locale === 'ko' && examPath === '/craftsman-3D-printer-operation' && <PrintingDiscovery />}
           {locale === 'ko' && path === '/craftsman-cook-korean-food' && <KoreanCookingDiscovery />}
-          {locale === 'ko' && examPath === '/craftsman-cook-western-food' &&
+          {locale === 'ko' && examPath === '/craftsman-cook-western-food' && !showCookingTopics &&
             <p><a href={westernSaucesPost.path} data-google-vignette="false">{westernSaucesPost.title}</a></p>}
           {locale === 'ko' && examPath === '/ccna-200-301' && <CcnaDiscovery />}
           {locale === 'en' && <CertificationPracticeLinks examId={exam.testId} directId={input.questId} />}

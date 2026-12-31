@@ -71,10 +71,11 @@ function ResumeDialog({ locale, answered, total, onResume, onRestart }: { locale
   </dialog>;
 }
 
-function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, canPrevious, commentsEnabled }: {
+function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, canPrevious, commentsEnabled, nextLabel }: {
   question: Question; locale: Locale; attempt: Progress["attempts"][string] | undefined;
   onGrade: (selected: string[]) => void;
   onPrevious: () => void; onNext: () => void; canPrevious: boolean; commentsEnabled: boolean;
+  nextLabel?: string;
 }) {
   const m = messages[locale];
   const interactive = useSyncExternalStore(subscribeReadiness, clientReady, serverReady);
@@ -143,9 +144,9 @@ function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, 
         <p className="answer-key">{locale === "ko" ? "정답" : "Answer"} <strong>{answerLetters.join(", ")}</strong></p>
       </>}
     </div>
-    <div className="practice-controls">
+    <div className={attempt && nextLabel ? "practice-controls cooking-continue" : "practice-controls"}>
       <button ref={primaryAction} className="primary practice-primary" disabled={!interactive || (!attempt && !selected.length)} onClick={attempt ? onNext : checkAnswer}>
-        {attempt ? m.next : m.grade}{attempt && <Icon name="arrow" />}
+        {attempt ? nextLabel ?? m.next : m.grade}{attempt && <Icon name="arrow" />}
       </button>
       <div className="practice-secondary">
         <button className="text-button previous-button" disabled={!canPrevious} onClick={onPrevious}><Icon name="back" /><span>{m.previous}</span></button>
@@ -191,6 +192,7 @@ function QuestionNavigator({ questions, question, locale, testId, progress, onNa
 }
 
 type PracticeProps = {
+  cooking?: { path: string; name: string; showTopics: boolean };
   questions: Question[]; locale: Locale; testId: string; contentVersion: string; directId?: string;pageNumber?:number;commentsEnabled?:boolean;nextPage?:string;
   session?: SessionSettings & { cookieName: string; version: number; total: number };
   previousQuestions?: Question[];
@@ -220,7 +222,7 @@ export function Practice(props: PracticeProps) {
     session={restoreLegacy ? { ...props.session!, seed: 'legacy' } : props.session} />;
 }
 
-function PracticeSession({ questions, locale, testId, contentVersion, directId, pageNumber=1, commentsEnabled=false, session, nextPage }: PracticeProps) {
+function PracticeSession({ questions, locale, testId, contentVersion, directId, pageNumber=1, commentsEnabled=false, session, nextPage, cooking }: PracticeProps) {
   const m = messages[locale];
   const ids = useMemo(() => questions.map((q) => q.id), [questions]);
   const retained = questions.filter(question => !question.authored);
@@ -317,9 +319,10 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
     {!progress.reviewIds && session && session.version && activeQuestions[0]?.topic && session.count < session.total
       ? <p><a data-google-vignette="false" href={`?verNbr=${session.version}&count=${session.total}`}>Try all {session.total} questions, including these {activeQuestions.length}</a></p> : null}
     <div className="actions">
+      {cooking && directId && !progress.reviewIds && <a className="button-link primary" data-google-vignette="false" href={cooking.path}>{cooking.name} 필기 계속 풀기<Icon name="arrow" /></a>}
       {nextPage && !progress.reviewIds && <a className="button-link primary" data-google-vignette="false" href={nextPage}>{en ? 'Continue practice' : '이어서 풀기'}<Icon name="arrow" /></a>}
       {session && !session.version && <button className="primary" onClick={restart}>{en ? 'Try a new set' : '새 문제 풀기'}<Icon name="arrow" /></button>}
-      <button className="primary" disabled={!allStats.incorrect} onClick={() => review("mistakes")}><Icon name="refresh" />{m.mistakes}<span>{allStats.incorrect}</span></button>
+      <button className={cooking && directId && !progress.reviewIds ? undefined : "primary"} disabled={!allStats.incorrect} onClick={() => review("mistakes")}><Icon name="refresh" />{m.mistakes}<span>{allStats.incorrect}</span></button>
       {allStats.unanswered > 0 && <button onClick={() => review("unanswered")}>{en ? "Answer remaining" : "미응답 풀기"}<span>{allStats.unanswered}</span></button>}
       <button disabled={!progress.bookmarks.length} onClick={() => review("bookmarks")}><Icon name="bookmark" />{en ? "Review bookmarks" : "북마크 복습"}<span>{progress.bookmarks.length}</span></button>
       <button onClick={() => { started.current=false;viewed.current=null;save({ ...emptyProgress(ids, contentVersion), bookmarks: progress.bookmarks }); focusQuestion(); }}><Icon name="refresh" />{m.restart}</button>
@@ -340,6 +343,7 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
           const url = new URL(window.location.href); url.searchParams.set('count', event.target.value); url.searchParams.delete('page'); url.searchParams.delete('questId'); window.location.assign(url);
         }}>{[...new Set([5, 10, 20, 40, 60, 100, Math.min(session.count, session.total), Math.min(session.total, maxPracticeCount)])].filter(count => count > 0 && count <= session.total).sort((a,b) => a-b).map(count => <option key={count} value={count}>{en ? `${count} questions` : `${count}문제`}</option>)}</select></>}
       </div>
+      {cooking?.showTopics && !progress.reviewIds && <a className="topic-jump" href="#cooking-topics" data-google-vignette="false">주제별 문제</a>}
       <button className="icon-button bookmark-button" aria-label={progress.bookmarks.includes(question.id) ? m.bookmarked : m.bookmark}
         title={progress.bookmarks.includes(question.id) ? m.bookmarked : m.bookmark}
         aria-pressed={progress.bookmarks.includes(question.id)} onClick={() => {if(!progress.bookmarks.includes(question.id))analytics.track('bookmark_add',{test_id:testId,quest_id:question.id,locale});save({ ...progress,
@@ -349,6 +353,7 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
     <progress value={stats.answered} max={activeQuestions.length} aria-label={en ? "Practice progress" : "학습 진행률"}
       aria-valuetext={en ? `${stats.answered} of ${activeQuestions.length} answered` : `${activeQuestions.length}문제 중 ${stats.answered}문제 완료`} />
     <QuestionCard commentsEnabled={commentsEnabled} key={`${question.id}:${progress.reviewMode ?? "all"}`} question={displayed} locale={locale} attempt={attempt}
+      nextLabel={cooking && (progress.index + 1 === activeQuestions.length ? "결과 보기" : "다음 문제")}
       canPrevious={progress.index > 0} onPrevious={() => navigate(progress.index - 1)} onNext={() => navigate(progress.index + 1)}
       onGrade={(selected) => {const correct=grade(question,selected);analytics.track('answer_submit',{test_id:testId,quest_id:question.id,locale,correct});save({ ...progress,
       attempts: { ...progress.attempts, [question.id]: { selected, correct } },
