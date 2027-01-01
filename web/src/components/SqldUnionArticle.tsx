@@ -40,14 +40,31 @@ export function SqldUnionArticle() {
       <ol><li>1행이다. NULL이 포함된 행은 ALL에서도 하나만 남는다.</li><li>0행이다. NULL이 있는 행은 자동 삭제된다.</li><li>3행이다. NULL 검사는 IS NULL을 쓰며, 중복 제거 비교와 일반 등호 비교는 구분한다.</li></ol>
       <details><summary>3번 정답과 오답 이유</summary><p><strong>정답은 3번입니다.</strong> A2·A3·B2가 조건에 해당합니다. 1번은 UNION과 UNION ALL을 혼동했고, 2번은 NULL이 자동 삭제된다고 가정했습니다. 이 중복 판정 때문에 NULL = NULL이 TRUE가 되는 것은 아닙니다.</p></details>
     </section>
+    <section className={styles.quiz} aria-labelledby="union-scope"><h2 id="union-scope">응용: 집계·출처 열·괄호가 달라지면?</h2>
+      <p>세 문제는 서로 다른 입력을 사용합니다. 각 쿼리가 내보내는 한 행을 적고, 어느 단계에서 중복을 없애는지 표시해 보세요. 점수나 진도는 저장되지 않습니다.</p>
+      <h3>4. 접수 창구 두 곳의 소포 건수</h3>
+      <p>창구 A와 B에 소포가 각각 2건 있습니다. 한 행이 소포 한 건입니다. 각 창구에서 <code>COUNT(*) AS n</code> 한 열만 구하고, 두 결과를 아래처럼 합칩니다. 마지막 SELECT가 출력하는 <strong>결합 후 행 수와 n의 합</strong>은 차례로 얼마일까요?</p>
+      <pre className={styles.code}><code>{'WITH counts AS (\n  SELECT COUNT(*) AS n FROM desk_a\n  UNION\n  SELECT COUNT(*) AS n FROM desk_b\n)\nSELECT COUNT(*), SUM(n) FROM counts;'}</code></pre>
+      <ol><li>1행, 합 4</li><li>2행, 합 4</li><li>1행, 합 2</li><li>2행, 합 2</li></ol>
+      <details><summary>4번 풀이 보기</summary><p><strong>정답은 3번입니다.</strong> 두 창구가 내보낸 행은 각각 <code>(2)</code>입니다. 창구 이름은 선택하지 않았으므로 UNION 뒤에는 <code>(2)</code> 하나만 남고, 이를 더해도 2입니다. 합을 4로 만들려면 이 쿼리에서 UNION ALL로 두 건수 행을 모두 남겨야 합니다. 이때 counts에는 두 행이 남고 마지막 SELECT가 출력하는 값은 (2, 4)입니다.</p></details>
+      <h3>5. 반품 접수 목록에 출처를 붙이면</h3>
+      <p>A의 반품 번호는 <code>8, 8, 9</code>, B는 <code>8, 10, 10</code>입니다. 아래 SQL은 번호뿐 아니라 접수처도 선택합니다. 결과는 몇 행일까요?</p>
+      <pre className={styles.code}><code>{'SELECT \'A\' AS src, id FROM returns_a\nUNION\nSELECT \'B\' AS src, id FROM returns_b;'}</code></pre>
+      <ol><li>3행</li><li>4행</li><li>5행</li><li>6행</li></ol>
+      <details><summary>5번 풀이 보기</summary><p><strong>정답은 2번입니다.</strong> 남는 쌍은 (A, 8), (A, 9), (B, 8), (B, 10)입니다. 번호만 선택하면 3행이지만, 출처까지 보면 두 접수처의 8은 다릅니다. A 안의 8과 B 안의 10은 각각 한 쌍으로 줄어 5행이나 6행이 되지 않습니다.</p></details>
+      <h3>6. 중복 제거를 어느 단계에서 끝낼까?</h3>
+      <p>아래에서 A, B, C는 각각 코드 한 열만 반환하는 조회입니다. A는 <code>4, 4</code>, B는 <code>4, 7</code>, C는 <code>7, 7</code>을 반환합니다. PostgreSQL 18에서 <code>(A UNION B) UNION ALL C</code>와 <code>A UNION (B UNION ALL C)</code>의 결과 행 수는 순서대로 얼마일까요?</p>
+      <ol><li>4행, 2행</li><li>2행, 4행</li><li>4행, 4행</li><li>6행, 2행</li></ol>
+      <details><summary>6번 풀이 보기</summary><p><strong>정답은 1번입니다.</strong> 왼쪽 식의 괄호 안에는 4와 7이 한 개씩 남습니다. 여기에 C의 두 행을 그대로 붙여 총 4행입니다. 오른쪽 식에서는 마지막 UNION이 모든 입력을 합친 뒤 같은 코드를 하나로 줄이므로 4와 7, 총 2행입니다. 괄호는 출력 순서가 아니라 중복 제거의 범위를 바꿉니다.</p></details>
+    </section>
     <aside className={styles.cta} aria-labelledby="union-practice"><h2 id="union-practice">SQLD 11월 원본 문제로 이어서 연습하세요</h2>
-      <p>한국어 자체 제작 20문항 세트에서 UNION ALL, JOIN, 집계 등 여러 기초 개념을 연습할 수 있습니다. 공식 기출이나 UNION만 모은 세트가 아니며, 글 안 세 문제를 새로 등록한 세트도 아닙니다.</p>
+      <p>한국어 자체 제작 20문항 세트에서 UNION ALL, JOIN, 집계 등 여러 기초 개념을 연습할 수 있습니다. 공식 기출이나 UNION만 모은 세트가 아니며, 이 글의 자가연습 여섯 문제를 등록한 세트도 아닙니다.</p>
       <ExamLink href={sqldUnionPost.practicePath}>SQLD 11월 연습문제 풀기 →</ExamLink>
       <p>답 제출 후 해설에서 전체 행과 한 열을 혼동했는지 확인하세요. 행 수 판단이 어렵다면 <a href={sqldLeftJoinPost.path}>LEFT JOIN의 ON·WHERE 조건 비교</a>도 함께 복습할 수 있습니다.</p>
     </aside>
     <section className={styles.sources} aria-labelledby="union-sources"><h2 id="union-sources">공식 근거와 예제 범위</h2>
-      <p>2026-11-21 확인한 PostgreSQL 18 공식 문서입니다. SQLD 공식 출제문항이나 모든 DB의 실행계획을 재현한 자료는 아닙니다. UNION ALL이 어떤 환경에서나 반드시 더 빠르다는 성능 보장도 하지 않습니다.</p>
-      <ul><li><a href="https://www.postgresql.org/docs/18/queries-union.html">Combining Queries</a> — 집합 연산과 중복 제거·열 호환 조건.</li><li><a href="https://www.postgresql.org/docs/18/queries-select-lists.html#QUERIES-DISTINCT">Select Lists: DISTINCT</a> — 선택 행 전체와 NULL의 중복 판정.</li><li><a href="https://www.postgresql.org/docs/18/functions-comparison.html">Comparison Functions and Operators</a> — 일반 NULL 비교와 IS NULL.</li><li><a href="https://www.postgresql.org/docs/18/queries-order.html">Sorting Rows</a> — 명시적인 반환 순서.</li></ul>
+      <p>PostgreSQL 18 공식 문서입니다. 응용 문제의 집합 연산과 집계 규칙은 2027-01-01에 다시 확인했습니다. SQLD 공식 출제문항이나 모든 DB의 실행계획을 재현한 자료는 아닙니다. UNION ALL이 어떤 환경에서나 반드시 더 빠르다는 성능 보장도 하지 않습니다.</p>
+      <ul><li><a href="https://www.postgresql.org/docs/18/functions-aggregate.html">Aggregate Functions</a> — COUNT(*)와 SUM의 입력.</li><li><a href="https://www.postgresql.org/docs/18/queries-union.html">Combining Queries</a> — 집합 연산과 중복 제거·열 호환 조건.</li><li><a href="https://www.postgresql.org/docs/18/queries-select-lists.html#QUERIES-DISTINCT">Select Lists: DISTINCT</a> — 선택 행 전체와 NULL의 중복 판정.</li><li><a href="https://www.postgresql.org/docs/18/functions-comparison.html">Comparison Functions and Operators</a> — 일반 NULL 비교와 IS NULL.</li><li><a href="https://www.postgresql.org/docs/18/queries-order.html">Sorting Rows</a> — 명시적인 반환 순서.</li></ul>
     </section>
   </>;
 }

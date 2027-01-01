@@ -1,13 +1,20 @@
 {
   "schema_version": 1,
-  "run_id": "2026-12-30-sqld-join-count",
+  "run_id": "2027-01-01-sqld-union-scope",
   "mode": "daily",
-  "status": "sqld_join_count_candidate_pending_live_readback",
-  "last_report": "reports/2026-12-30-sqld-join-count.md",
+  "status": "sqld_union_scope_candidate_pending_live_readback",
+  "last_report": "reports/2027-01-01-sqld-union-scope.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "5ccf60a_READY_before_sqld_join_count",
+  "release": "115912b4_READY_before_sqld_union_scope",
+  "sqld_union_scope": {
+    "entry": "/blog/sqld-union-all-duplicate-null#union-scope",
+    "scope": "Three original, unscored Korean self-checks; existing scored SQLD November set unchanged.",
+    "review": "Independent blind answers 3, 2, 1 matched isolated PostgreSQL results.",
+    "local_checks": {"unit": 217, "browser": 251, "mock_ads": 7, "db_auth": true, "skipped": 0},
+    "impact": "unmeasured"
+  },
   "sqld_join_count": {
     "entry": "/blog/sqld-left-join-on-where#sqld-join-count",
     "scope": "Three unscored self-checks on grouping a left-joined result with COUNT, nullable values and join fan-out; existing scored set unchanged.",

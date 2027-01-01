@@ -60,8 +60,8 @@ export const baristaStoragePost: BlogPost = {
 export const sqldUnionPost: BlogPost = {
   slug: 'sqld-union-all-duplicate-null', path: '/blog/sqld-union-all-duplicate-null', locale: 'ko',
   title: 'SQLD UNION과 UNION ALL 차이: 중복 행·NULL로 결과 세기',
-  description: '같은 여섯 입력 행이 UNION ALL에서는 6행, UNION에서는 3행이 되는 이유를 계산합니다. 선택한 열과 NULL 중복 판정을 세 원본 문제로 확인하고 SQLD 11월 연습으로 이어가세요.',
-  date: '2026-11-21', modified: '2026-11-21', category: 'SQLD · UNION과 NULL',
+  description: '같은 여섯 입력 행이 UNION ALL에서는 6행, UNION에서는 3행이 되는 이유를 계산합니다. 기본 3문제와 집계·출처 열·괄호 응용 3문제로 연습하고 SQLD 11월 채점 세트로 이어가세요.',
+  date: '2026-11-21', modified: '2027-01-01', category: 'SQLD · UNION과 NULL',
   practicePath: '/sqlp-developer?verNbr=202611',
 };
 export const printingFirstLayerPost: BlogPost = {
