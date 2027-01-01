@@ -69,7 +69,17 @@ try{
   await page.evaluate(()=>{window.__testUs=1;window.__signal();});
   await expect(page.locator('.privacy-controls')).toHaveCount(0);
 
-  if(catalog&&!scenario.path.includes('?short'))await page.getByRole('searchbox').fill('no-matching-exam');
+  const selectWithoutLeaving=async selector=>page.locator(selector).first().evaluate(link=>{
+    // Cancel only the native navigation, after React's activation handler.
+    document.addEventListener('click',event=>event.preventDefault(),{once:true});
+    link.click();
+  });
+  const selections=()=>page.evaluate(()=>window.dataLayer.map(args=>Array.from(args)).filter(args=>args[0]==='event'&&args[1]==='home_exam_select').map(args=>args[2]));
+  if(catalog&&!scenario.path.includes('?short')){
+   await selectWithoutLeaving('.home-start a');
+   assert.deepEqual(await selections(),[]);
+   await page.getByRole('searchbox').fill('no-matching-exam');
+  }
   await page.evaluate(()=>{window.__testConsent={adStoragePurposeConsentStatus:1,adUserDataPurposeConsentStatus:1,adPersonalizationPurposeConsentStatus:1,analyticsStoragePurposeConsentStatus:1};window.__signal();});
   await page.waitForFunction(()=>window.__testGaLoaded===true);
   if(catalog){
@@ -86,7 +96,19 @@ try{
     await page.getByRole('searchbox').fill('SQLD');
     await expect(page.locator('.exam-card')).toHaveCount(1);
     await expect(page.locator('.ad-placement')).toHaveCount(0);
+    assert.deepEqual(await selections(),[]);
+    await selectWithoutLeaving('.home-match a');
+    await selectWithoutLeaving('.exam-card a');
+    assert.deepEqual((await selections()).map(p=>p.home_surface),['match','card']);
+    for (const payload of await selections()){
+     assert.equal(payload.test_id,'5');
+     assert.equal(payload.locale,'ko');
+     assert.deepEqual(Object.keys(payload).sort(),['ad_policy','home_surface','locale','page_location','send_to','test_id']);
+     assert.ok(!JSON.stringify(payload).includes('SQLD'));
+    }
     await page.getByRole('searchbox').fill('');
+    await selectWithoutLeaving('.home-start a');
+    assert.deepEqual((await selections()).map(p=>p.home_surface),['match','card','shortcut']);
     await page.getByRole('button',{name:/^즐겨찾기/}).click();
     await expect(page.locator('.ad-placement')).toHaveCount(0);
     await page.getByRole('button',{name:'전체 시험',exact:true}).click();

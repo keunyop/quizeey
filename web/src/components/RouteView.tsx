@@ -327,13 +327,13 @@ export async function RouteView({ path, query }: { path: string; query: Query })
         <nav className="legacy-links" aria-label={locale === 'ko' ? '2026-11 새 연습문제' : 'New November 2026 practice'}>
           <h2>{locale === 'ko' ? '2026-11 새 연습문제' : 'New November 2026 practice'}</h2>
           <ul>{examRoutes.filter(r => authoredSetSummaries(r.testId!, locale).some(set => set.version === 202611)).map(r => <li key={r.path}>
-            <ExamLink href={`${r.path}?verNbr=202611`}>{examName(r)} · {authoredSetSummaries(r.testId!, locale).find(set => set.version === 202611)!.count}{locale === 'ko' ? '문항' : ' questions'}</ExamLink>
+            <ExamLink href={`${r.path}?verNbr=202611`} koreanHome={locale === 'ko' && r.testId ? { id: r.testId, surface: 'monthly' } : undefined}>{examName(r)} · {authoredSetSummaries(r.testId!, locale).find(set => set.version === 202611)!.count}{locale === 'ko' ? '문항' : ' questions'}</ExamLink>
           </li>)}</ul>
         </nav>
         {locale === 'en' && <><StudyGuideCards /><RoadSignsDiscovery /><CloudDiscovery /><SubnetDiscovery /></>}
         {locale === 'ko' && <><PrintingDiscovery /><BlogDiscovery /></>}
         <details className="exam-directory"><summary>{locale==='ko'?'전체 자격증 시험 목록':'All practice exams'}</summary>
-          <nav aria-label={locale==='ko'?'전체 시험 바로가기':'All exam links'}><ul>{examRoutes.filter(r => locale !== 'en' || !isRetiredExam(r.testId)).map(r=><li key={r.path}><ExamLink href={r.path}>{examName(r)}</ExamLink></li>)}</ul></nav>
+          <nav aria-label={locale==='ko'?'전체 시험 바로가기':'All exam links'}><ul>{examRoutes.filter(r => locale !== 'en' || !isRetiredExam(r.testId)).map(r=><li key={r.path}><ExamLink href={r.path} koreanHome={locale === 'ko' && r.testId ? { id: r.testId, surface: 'directory' } : undefined}>{examName(r)}</ExamLink></li>)}</ul></nav>
         </details>
         {locale === 'en' && <details className="exam-directory retired-directory"><summary>Retired exam archives</summary><p>Original URLs and questions remain available. Open an archive for retirement information and related study paths.</p><nav aria-label="Retired exam links"><ul>{examRoutes.filter(r => isRetiredExam(r.testId)).map(r => <li key={r.path}><ExamLink href={r.path}>{examName(r)} — Retired</ExamLink></li>)}</ul></nav></details>}
         </> : exam.testId && commentsEnabled ?

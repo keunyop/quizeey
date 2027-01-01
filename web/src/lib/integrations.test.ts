@@ -40,6 +40,20 @@ it("records quiz events without pageviews or PII", () => {
   expect(() => measure(allowed, send, "forum_post_created", { locale: "ko", body: "private" } as never)).toThrow(/payload/);
   expect(() => measure(allowed, send, "page_view" as never, { locale: "ko" })).toThrow();
 });
+it("accepts only Korean home exam selections with a known location and no search text", () => {
+  const send = vi.fn();
+  const data = { locale: 'ko', test_id: '5', home_surface: 'match' } as const;
+  for (const gate of [{ consent: false }, { verified: false }, { stage: 'preview' as const }]) {
+    expect(measure({ ...allowed, ...gate }, send, 'home_exam_select', data)).toBe(false);
+  }
+  for (const extra of [{ search: 'private' }, { home_surface: 'free text' }, { locale: 'en' }, { test_id: '' }, { quest_id: '1' }]) {
+    expect(() => measure(allowed, send, 'home_exam_select', { ...data, ...extra } as never)).toThrow();
+  }
+  expect(() => measure(allowed, send, 'practice_start', data)).toThrow();
+  expect(measure(allowed, send, 'home_exam_select', data)).toBe(true);
+  expect(send).toHaveBeenCalledTimes(1);
+  expect(send).toHaveBeenCalledWith('home_exam_select', data);
+});
 it("keeps first-choice and first-submit measurements behind the existing analytics gate", () => {
   const send = vi.fn();
   for (const event of ['practice_first_choice', 'practice_first_submit'] as const) {

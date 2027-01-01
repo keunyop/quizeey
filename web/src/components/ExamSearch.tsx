@@ -13,6 +13,13 @@ const favoriteKey = "quizeey:favorite-exams:v1";
 const compactCatalog = "(max-width: 480px)";
 const defaultInFeedPosition = 6;
 
+const shortcuts = [
+  ['/craftsman-cook-korean-food', '한식', '조리기능사'],
+  ['/craftsman-cook-western-food', '양식', '조리기능사'],
+  ['/sqlp-developer', 'SQLD', ''],
+  ['/barista-2', '바리스타', ' 2급'],
+] as const;
+
 function subscribeCatalogWidth() { return () => {}; }
 
 function initialCatalogWidth() {
@@ -53,6 +60,16 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
   const inFeedEligible = !search.trim() && category === "all" && !savedOnly && filtered.length > defaultInFeedPosition;
   const inFeedPosition = inFeedEligible && !en && compact ? 4 : defaultInFeedPosition;
   const visibleCategories = categories.filter((c) => c === "all" || routes.some((r) => examCategory(r) === c));
+  const hasQuery = !!search.trim();
+  const single = !en && hasQuery && filtered.length === 1 ? filtered[0] : undefined;
+  const outsideCount = !en && hasQuery && !filtered.length && (category !== 'all' || savedOnly)
+    ? routes.filter(r => matchesExam(r, search)).length : 0;
+  function expandSearch() {
+    setSavedOnly(false);
+    setCategory('all');
+    setLimit(18);
+    requestAnimationFrame(showResults);
+  }
   function showResults() {
     // Never start practice or record a click until the learner picks an exam.
     const target = results.current?.querySelector<HTMLAnchorElement>(".exam-card a") ?? emptyTitle.current;
@@ -77,7 +94,7 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
   function cards(items:LegacyRoute[]){return items.map((r)=>{
     const c=examCategory(r),name=examName(r),saved=favorites.includes(r.path);
     return <li key={r.path} className={`exam-card category-${c}`}>
-      <ExamLink href={r.path}><span className="exam-category">{names[c]}</span><h3>{name}</h3>{en && isRetiredExam(r.testId) && <span className="exam-status">Retired exam · Archive</span>}<span className="exam-card-bottom">{en?'Practice questions':r.template === 'authored-practice' ? '연습문제 풀기' : '기출문제 풀기'}<Icon name="arrow"/></span></ExamLink>
+      <ExamLink href={r.path} koreanHome={!en && r.testId ? { id: r.testId, surface: 'card' } : undefined}><span className="exam-category">{names[c]}</span><h3>{name}</h3>{en && isRetiredExam(r.testId) && <span className="exam-status">Retired exam · Archive</span>}<span className="exam-card-bottom">{en?'Practice questions':r.template === 'authored-practice' ? '연습문제 풀기' : '기출문제 풀기'}<Icon name="arrow"/></span></ExamLink>
       <button className="icon-button favorite-button" aria-label={`${name} ${saved?en?'Remove favorite':'즐겨찾기 해제':en?'Add favorite':'즐겨찾기'}`} aria-pressed={saved} onClick={()=>toggleFavorite(r.path)}><Icon name="bookmark"/></button>
     </li>;
   });}
@@ -104,12 +121,36 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
         <span>Try one question</span>
         {Object.values(quickPractice).map(item => <ExamLink key={item.href} href={item.href}>{item.label}</ExamLink>)}
       </nav>}
-      <details className="catalog-guides">
-        <summary>{en ? 'Find a study guide' : '시험별 학습 가이드'}<Icon name="arrow" /></summary>
-        <nav className="catalog-study-links" aria-label={en ? 'Study paths' : '시험별 학습 경로'}>
-        <ul>{homeSearchCopy[locale].studyLinks.map(link => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>
-        </nav>
-      </details>
+      <div className={en ? undefined : 'home-entry'}>
+        {!en && !hasQuery && !savedOnly && category === 'all' && <nav className="home-start" aria-label="시험 바로 풀기">
+          <span>바로 풀기</span>
+          {shortcuts.map(([path, label, suffix]) => {
+            const route = routes.find(r => r.path === path);
+            return route?.testId && <ExamLink key={path} href={route.path} koreanHome={{ id: route.testId, surface: 'shortcut' }}>
+              {label}{suffix && <span className="exam-suffix">{suffix}</span>}
+            </ExamLink>;
+          })}
+        </nav>}
+        {single?.testId && <nav className="home-match" aria-label="검색한 시험 바로 풀기">
+          <ExamLink href={single.path} koreanHome={{ id: single.testId, surface: 'match' }}>
+            <span>{examName(single)}</span><span>바로 풀기<Icon name="arrow" /></span>
+          </ExamLink>
+        </nav>}
+        {outsideCount > 0 && <button className="text-button expand-search" onClick={expandSearch}>
+          전체 시험에서 일치하는 {outsideCount}개 보기<Icon name="arrow" />
+        </button>}
+        <details className="catalog-guides">
+          <summary>{en ? 'Find a study guide' : '시험별 학습 가이드'}<Icon name="arrow" /></summary>
+          <nav className="catalog-study-links" aria-label={en ? 'Study paths' : '시험별 학습 경로'}>
+            <ul>{homeSearchCopy[locale].studyLinks.map(link => {
+              const exam = !en && routes.find(r => r.path === link.href);
+              return <li key={link.href}>{exam && exam.testId
+                ? <ExamLink href={link.href} koreanHome={{ id: exam.testId, surface: 'guide' }}>{link.label}</ExamLink>
+                : <a href={link.href}>{link.label}</a>}</li>;
+            })}</ul>
+          </nav>
+        </details>
+      </div>
     </section>
     <section className="catalog" aria-labelledby="exams-heading">
       <h2 id="exams-heading" className="sr-only">{en ? 'Exams' : '시험 목록'}</h2>
@@ -138,7 +179,10 @@ export function ExamSearch({ routes, locale, popularity }: { routes: LegacyRoute
         </div>
       </div>
       <ul ref={results} className="exam-list">{catalogItems}</ul>
-      {!filtered.length && <div className="empty-state"><div className="empty-icon"><Icon name={savedOnly ? "bookmark" : "search"} /></div><h3 ref={emptyTitle} tabIndex={-1}>{savedOnly && !savedCount ? en ? "Your favorites, all in one place" : "자주 찾는 시험을 모아보세요" : en ? "No matching exams" : "검색 결과가 없습니다"}</h3><p>{savedOnly && !savedCount ? en ? "Use the bookmark on an exam to save it here." : "시험 카드의 북마크를 누르면 여기에 모아볼 수 있어요." : en ? "Try another name or category." : "다른 검색어나 분야로 찾아보세요."}</p><button onClick={reset}>{en ? "View all exams" : "전체 시험 보기"}<Icon name="arrow" /></button></div>}
+      {!filtered.length && (outsideCount ? <div className="empty-state">
+        <h3 ref={emptyTitle} tabIndex={-1}>선택한 목록에 일치하는 시험이 없습니다</h3>
+        <button onClick={expandSearch}>검색어를 유지하고 전체 시험 보기<Icon name="arrow" /></button>
+      </div> : <div className="empty-state"><div className="empty-icon"><Icon name={savedOnly ? "bookmark" : "search"} /></div><h3 ref={emptyTitle} tabIndex={-1}>{savedOnly && !savedCount ? en ? "Your favorites, all in one place" : "자주 찾는 시험을 모아보세요" : en ? "No matching exams" : "검색 결과가 없습니다"}</h3><p>{savedOnly && !savedCount ? en ? "Use the bookmark on an exam to save it here." : "시험 카드의 북마크를 누르면 여기에 모아볼 수 있어요." : en ? "Try another name or category." : "다른 검색어나 분야로 찾아보세요."}</p><button onClick={reset}>{en ? "View all exams" : "전체 시험 보기"}<Icon name="arrow" /></button></div>)}
       {filtered.length > limit && <div className="load-more"><button onClick={() => setLimit((value) => value + 18)}>{en ? "Show more" : "시험 더 보기"}<span>{Math.min(limit, filtered.length)} / {filtered.length}</span></button></div>}
       {storageError && <p role="status" className="error">{en ? "Favorites cannot be saved in this browser." : "이 브라우저에 즐겨찾기를 저장할 수 없습니다."}</p>}
     </section>

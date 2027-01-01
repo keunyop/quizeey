@@ -57,6 +57,24 @@ h1 { font-size:clamp(23px,3vw,28px); line-height:1.45; font-weight:600; letter-s
 .question-links { margin:12px 0; overflow-wrap:anywhere; }
 .question-links > a { min-height:44px; display:inline-flex; align-items:center; }
 .catalog-guides { margin:4px 0 0; padding:0; border:0; }
+.home-entry { display:flex; flex-wrap:wrap; align-items:flex-start; gap:0 20px; }
+.home-start, .home-match { display:flex; align-items:center; margin-top:4px; font-size:14px; }
+.home-start { flex-wrap:wrap; gap:0 18px; color:var(--muted); }
+.home-start a, .home-match a { display:inline-flex; align-items:center; min-height:44px; min-width:44px; color:var(--blue-dark); font-weight:600; }
+.home-start a { justify-content:center; text-decoration:underline; text-underline-offset:4px; white-space:pre; }
+.home-match { max-width:100%; }
+.home-match a { gap:18px; justify-content:space-between; padding:8px 12px; background:var(--blue-soft); border-radius:8px; }
+.home-match a > span:first-child { overflow-wrap:anywhere; color:var(--ink); }
+.home-match a > span:last-child { flex-shrink:0; display:flex; gap:4px; align-items:center; }
+.home-match .icon { width:16px; height:16px; }
+.home-entry > .catalog-guides, .home-entry > .catalog-guides summary { margin-left:auto; }
+.home-entry > .catalog-guides[open] { flex-basis:100%; }
+.home-entry > .expand-search { min-height:44px; margin-top:4px; color:var(--blue-dark); }
+@media (max-width:640px) {
+  .home-start { width:100%; gap:0 4px; justify-content:space-between; }
+  .home-start .exam-suffix { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .home-match, .home-match a { width:100%; }
+}
 .catalog-guides summary { display:flex; align-items:center; gap:8px; width:fit-content; min-height:44px; color:var(--blue-dark); font-size:14px; font-weight:500; list-style:none; }
 .catalog-guides summary::-webkit-details-marker { display:none; }
 .catalog-guides summary .icon { width:16px; height:16px; transform:rotate(90deg); }
