@@ -40,10 +40,16 @@ CMP는 기존 publisher의 Google Funding Choices를 사용한다. 실제 게시
 | 이벤트 | 의미 |
 | --- | --- |
 | practice_start | 측정 가능한 상태에서 문제 풀이 시작. 다시 풀기·복습 시작은 새 실행으로 센다. |
+| practice_first_choice | 측정된 시작 이후 처음으로 보기를 고른 실행에서 한 번 기록한다. 선택 변경·해제·저장 답안 표시·건너뛰기만으로는 추가되지 않는다. |
+| practice_first_submit | 첫 선택이 기록된 실행에서 첫 채점의 answer_submit이 기록되면 한 번 발생한다. 이전 선택을 건너뛰고 다른 문제에 첫 답을 제출한 경우도 포함한다. |
 | practice_result | 결과 화면 도달. 건너뛴 문제나 저장된 결과 화면 재열기도 포함한다. |
 | practice_complete | 이번 실행의 시작이 측정됐고, 현재 문제 묶음에 미응답이 없을 때 결과 화면에서 전송한다. 정답률 100%를 뜻하지 않는다. |
 
 practice_start/question_start/practice_result/practice_complete에는 `practice_mode`(standard/direct/mistakes/bookmarks/unanswered), `question_count`, `answered_count`를 보낸다. 시작 시 answered_count는 저장된 이전 응답 수를 포함한다. question_count는 해당 페이지/복습 묶음의 문항 수이며 시험 전체 문항 수가 아니다. 저장된 완료 화면을 새로고침하는 것만으로 practice_start/practice_complete를 추가하지 않는다. 예전 practice_complete는 건너뛰기도 포함했으므로 변경 전 수치와 직접 비교하지 않는다.
+
+2027년 1월 1일부터 첫 선택·제출의 두 이벤트는 기존 분석 동의와 전송 조건을 따른다. 학습 정보로 시험 식별자·언어·풀이 모드만 사용한다. 보기 번호·내용이나 새로운 사용자 식별자를 수집하지 않는다. 측정 전에 고른 답을 추측하거나 동의 전 행동을 나중에 다시 보내지 않는다. 기존 answer_submit은 매 채점마다 그대로 기록한다.
+
+두 지표의 단위는 practice_start 한 번으로 시작한 풀이 실행이다. 모드별로 구분하고 재시작·다시 열기·복습에서 새 시작이 발생할 수 있음을 고려한다. 날짜 경계와 동의 상태 변화가 집계에 영향을 줄 수 있다. 사용자와 세션의 전환율은 해당 단위의 교집합과 순서를 따로 확인한다.
 
 GA4에서 `ad_policy`, `practice_mode`를 이벤트 범위 맞춤 측정기준으로, 두 count를 맞춤 측정항목으로 등록한다. 같은 날짜·기기·국가·유입경로를 기준으로 다음 지표를 본다.
 

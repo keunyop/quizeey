@@ -40,6 +40,19 @@ it("records quiz events without pageviews or PII", () => {
   expect(() => measure(allowed, send, "forum_post_created", { locale: "ko", body: "private" } as never)).toThrow(/payload/);
   expect(() => measure(allowed, send, "page_view" as never, { locale: "ko" })).toThrow();
 });
+it("keeps first-choice and first-submit measurements behind the existing analytics gate", () => {
+  const send = vi.fn();
+  for (const event of ['practice_first_choice', 'practice_first_submit'] as const) {
+    const data = { locale: 'ko', test_id: '5', practice_mode: 'standard' } as const;
+    expect(measure({ ...allowed, consent: false }, send, event, data)).toBe(false);
+    expect(measure({ ...allowed, stage: 'preview' }, send, event, data)).toBe(false);
+    expect(measure({ ...allowed, verified: false }, send, event, data)).toBe(false);
+    expect(() => measure(allowed, send, event, { ...data, choice: 'private' } as never)).toThrow(/payload/);
+    expect(measure(allowed, send, event, data)).toBe(true);
+    expect(send).toHaveBeenLastCalledWith(event, data);
+  }
+  expect(send).toHaveBeenCalledTimes(2);
+});
 it("accepts bounded practice measurements and rejects private or invalid dimensions", () => {
   const send=vi.fn();
   expect(measure(allowed,send,'practice_complete',{locale:'ko',test_id:'5',question_count:20,answered_count:20,practice_mode:'standard'})).toBe(true);

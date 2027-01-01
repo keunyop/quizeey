@@ -28,7 +28,7 @@ export class AdLifecycle<T extends object> {
   }
 }
 
-export const eventNames = ["question_start", "answer_submit", "explanation_open", "practice_start", "practice_result", "practice_complete", "bookmark_add", "forum_post_created", "locale_selected"] as const;
+export const eventNames = ["question_start", "answer_submit", "explanation_open", "practice_start", "practice_first_choice", "practice_first_submit", "practice_result", "practice_complete", "bookmark_add", "forum_post_created", "locale_selected"] as const;
 export type EventName = (typeof eventNames)[number];
 const practiceModes = ["standard", "direct", "mistakes", "bookmarks", "unanswered"] as const;
 export type QuizPayload = { test_id?: string; quest_id?: string; locale: "ko" | "en"; correct?: boolean; question_count?: number; answered_count?: number; practice_mode?: (typeof practiceModes)[number] };

@@ -152,7 +152,11 @@ try{
    assert.ok(wide.ad.left-wide.question.right>=48);assert.ok(wide.ad.right<=1600);assert.equal(wide.overflow,false);
    await page.setViewportSize({width:320,height:844});
   }else await expect(page.locator('.ad-placement')).toHaveCount(0);
+  await page.keyboard.press('1');
+  await expect(page.locator('input[value="910000001"]')).toBeChecked();
   await page.locator('input[value="910000002"]').check();
+  const milestones=()=>page.evaluate(()=>window.dataLayer.map(args=>Array.from(args)).filter(args=>args[0]==='event'&&args[1].startsWith('practice_first_')).map(args=>args[1]));
+  assert.deepEqual(await milestones(),['practice_first_choice']);
   await page.getByRole('button',{name:'정답 확인',exact:true}).click();
   await expect(page.getByText('정답입니다.',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'다음',exact:true}).click();
@@ -162,6 +166,11 @@ try{
   assert.equal(events.filter(event=>event.name==='page_view').length,1);
   assert.equal(events.filter(event=>event.name==='answer_submit').length,1);
   assert.equal(events.filter(event=>event.name==='practice_start').length,1);
+  assert.deepEqual(await milestones(),['practice_first_choice','practice_first_submit']);
+  for(const event of events.filter(event=>event.name.startsWith('practice_first_'))){
+   assert.equal(event.payload.practice_mode,'standard');
+   assert.deepEqual(Object.keys(event.payload).sort(),['ad_policy','locale','page_location','practice_mode','send_to','test_id']);
+  }
   assert.ok(events.some(event=>event.name==='question_start'));
   assert.ok(events.every(event=>!JSON.stringify(event.payload).includes('Synthetic <CTRL>')));
   assert.ok(events.every(event=>event.payload.ad_policy==='balanced_v2'));
@@ -180,6 +189,7 @@ try{
   await page.getByRole('button',{name:'다음',exact:true}).click();
   await expect.poll(()=>eventCount('practice_complete')).toBe(1);
   assert.equal(await eventCount('practice_start'),2);
+  assert.deepEqual(await milestones(),['practice_first_choice','practice_first_submit','practice_first_choice','practice_first_submit']);
   const completed=await page.evaluate(()=>window.dataLayer.map(args=>Array.from(args)).find(args=>args[1]==='practice_complete')[2]);
   assert.equal(completed.answered_count,2);assert.equal(completed.question_count,2);assert.equal(completed.practice_mode,'standard');
   assert.equal(counts.ads,1,'Restarting practice never refreshes an ad');
@@ -196,6 +206,7 @@ try{
    await page.waitForFunction(()=>window.__testGaLoaded===true);
    await expect.poll(()=>eventCount('practice_result')).toBe(1);
    assert.equal(await eventCount('practice_start'),0,'Restored results are not a new practice start');
+   assert.deepEqual(await milestones(),[],'Restoring saved results is not a new answer');
    assert.equal(await eventCount('practice_complete'),0,'Restored results are not a new completion');
   }
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);

@@ -261,6 +261,16 @@ fieldset:disabled .choice { cursor:default; }
 .practice-primary { min-width:148px; min-height:44px; }
 .practice-secondary { display:flex; align-items:center; gap:12px; order:-1; }
 .practice-secondary .text-button { color:var(--muted); font-size:13px; font-weight:400; }
+@media (min-width:761px) {
+  .answer-region:empty + .practice-controls { position:sticky; bottom:0; z-index:2; padding-block:12px max(12px,env(safe-area-inset-bottom)); }
+  .choice { scroll-margin-bottom:calc(80px + env(safe-area-inset-bottom)); }
+}
+@media (min-width:761px) and (max-height:850px) {
+  .question-card fieldset { margin-top:16px; }
+  .question-card .choice { padding-block:12px; }
+  .question-card .choice:not(:last-child) { margin-bottom:8px; }
+  .answer-region:empty + .practice-controls { margin-top:16px; }
+}
 .small { font-size:12px; margin-top:22px; }
 .muted { color:var(--muted); }
 .error { color:var(--red); margin-top:16px; }

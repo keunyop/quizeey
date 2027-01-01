@@ -71,8 +71,9 @@ function ResumeDialog({ locale, answered, total, onResume, onRestart }: { locale
   </dialog>;
 }
 
-function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, canPrevious, commentsEnabled, nextLabel }: {
+function QuestionCard({ question, locale, attempt, firstAnswerPending, onChoice, onGrade, onPrevious, onNext, canPrevious, commentsEnabled, nextLabel }: {
   question: Question; locale: Locale; attempt: Progress["attempts"][string] | undefined;
+  firstAnswerPending: boolean; onChoice: () => void;
   onGrade: (selected: string[]) => void;
   onPrevious: () => void; onNext: () => void; canPrevious: boolean; commentsEnabled: boolean;
   nextLabel?: string;
@@ -85,6 +86,7 @@ function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, 
   const answerLetters = question.choices.flatMap((choice, index) => choice.correct ? [String.fromCharCode(65 + index)] : []);
   const analytics=useAnalytics();
   const feedback = useRef<HTMLDivElement>(null);
+  const choices = useRef<HTMLFieldSetElement>(null);
   const primaryAction = useRef<HTMLButtonElement>(null);
   const versionLabel = versionDisplayName(question.versionName, question.version, locale, question.testId);
 
@@ -114,7 +116,9 @@ function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, 
       const choice = question.choices[index];
       if (choice && !attempt) {
         event.preventDefault();
+        if (!multiple || !draft.includes(choice.id)) onChoice();
         setDraft(current => multiple ? current.includes(choice.id) ? current.filter(id => id !== choice.id) : [...current, choice.id] : [choice.id]);
+        choices.current?.querySelectorAll('label')[index]?.scrollIntoView({ block: 'nearest' });
       } else if (event.key === 'Enter') {
         event.preventDefault();
         primaryAction.current?.click();
@@ -122,15 +126,19 @@ function QuestionCard({ question, locale, attempt, onGrade, onPrevious, onNext, 
     }
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [interactive, attempt, multiple, question.choices]);
+  }, [interactive, attempt, multiple, question.choices, draft, onChoice]);
   return <section className="question-card" aria-label={locale === "ko" ? "문제" : "Question"}>
     <p className="question-version">{locale === "ko" ? "회차 · " : /^Set\s/i.test(versionLabel) ? "" : "Set · "}{versionLabel}</p>
     <div id="question-content" lang={question.contentLocale ?? locale} tabIndex={-1} className="learning-content question-prompt" dangerouslySetInnerHTML={{ __html: question.text }} />
-    <fieldset disabled={!interactive || !!attempt}>
-      <legend>{multiple ? m.multiple : m.single}</legend>
+    <fieldset ref={choices} disabled={!interactive || !!attempt}>
+      <legend><span>{multiple ? m.multiple : m.single}</span>{firstAnswerPending && !attempt &&
+        (locale === 'ko' ? ' 후 ‘정답 확인’을 누르세요' : ', then press “Check answer”')}</legend>
       {question.choices.map((choice, index) => <label className={`choice ${attempt ? choice.correct ? "choice-correct" : attempt.selected.includes(choice.id) ? "choice-incorrect" : "" : ""}`} key={choice.id}>
         <input type={multiple ? "checkbox" : "radio"} name={`answer-${question.id}`} value={choice.id}
-          checked={selected.includes(choice.id)} onChange={(event) => {
+          checked={selected.includes(choice.id)} onFocus={event => {
+            if (event.currentTarget.matches(':focus-visible')) event.currentTarget.closest('label')?.scrollIntoView({ block: 'nearest' });
+          }} onChange={(event) => {
+            if (event.target.checked) onChoice();
             setDraft(multiple ? event.target.checked ? [...selected, choice.id] : selected.filter((id) => id !== choice.id) : [choice.id]);
           }} />
         <span aria-hidden="true" className="choice-letter">{String.fromCharCode(65 + index)}</span>
@@ -244,7 +252,9 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
   const stats = practiceStats(progress, activeIds);
   const allStats = practiceStats(progress, ids);
   const en = locale === "en";
-  const analytics=useAnalytics();const viewed=useRef<string|null>(null);const started=useRef(false);
+  const analytics=useAnalytics();const viewed=useRef<string|null>(null);
+  // The milestones share the exact lifetime of a measured practice_start.
+  const started=useRef<false | 'started' | 'selected' | 'submitted'>(false);
   const practiceMode=progress.reviewMode??(directId?'direct':'standard');
   useEffect(() => { if (session) saveSessionSettings(session.cookieName, session); }, [session]);
   useEffect(()=>{
@@ -252,7 +262,7 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
     if(needsResume||!analytics.analytics||viewed.current===identity)return;
     const payload:QuizPayload={test_id:testId,locale,practice_mode:practiceMode,question_count:activeQuestions.length,answered_count:stats.answered};
     if(question){
-      if(!started.current)started.current=analytics.track('practice_start',payload);
+      if(!started.current && analytics.track('practice_start',payload)) started.current='started';
       if(analytics.track('question_start',{...payload,quest_id:question.id}))viewed.current=identity;
     }else{
       // Reopening saved results or skipping questions is not a completed run.
@@ -354,11 +364,24 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
     <progress value={stats.answered} max={activeQuestions.length} aria-label={en ? "Practice progress" : "학습 진행률"}
       aria-valuetext={en ? `${stats.answered} of ${activeQuestions.length} answered` : `${activeQuestions.length}문제 중 ${stats.answered}문제 완료`} />
     <QuestionCard commentsEnabled={commentsEnabled} key={`${question.id}:${progress.reviewMode ?? "all"}`} question={displayed} locale={locale} attempt={attempt}
+      firstAnswerPending={stats.answered === 0}
+      onChoice={() => {
+        if (started.current === 'started' && analytics.track('practice_first_choice', { test_id: testId, locale, practice_mode: practiceMode })) {
+          started.current = 'selected';
+        }
+      }}
       nextLabel={cooking && (progress.index + 1 === activeQuestions.length ? "결과 보기" : "다음 문제")}
       canPrevious={progress.index > 0} onPrevious={() => navigate(progress.index - 1)} onNext={() => navigate(progress.index + 1)}
-      onGrade={(selected) => {const correct=grade(question,selected);analytics.track('answer_submit',{test_id:testId,quest_id:question.id,locale,correct});save({ ...progress,
-      attempts: { ...progress.attempts, [question.id]: { selected, correct } },
-    });}} />
+      onGrade={selected => {
+        const correct = grade(question, selected);
+        const recorded = analytics.track('answer_submit', { test_id: testId, quest_id: question.id, locale, correct });
+        if (started.current === 'selected' && recorded) {
+          analytics.track('practice_first_submit', { test_id: testId, locale, practice_mode: practiceMode });
+        }
+        // A choice made before measurement became available must not be inferred later.
+        if (started.current) started.current = 'submitted';
+        save({ ...progress, attempts: { ...progress.attempts, [question.id]: { selected, correct } } });
+      }} />
     <QuestionNavigator questions={activeQuestions} question={question} locale={locale} testId={testId} progress={progress} onNavigate={navigate} />
     {storageError && <p role="status" className="error">{m.storageError}</p>}
   </div>;
