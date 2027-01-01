@@ -24,6 +24,7 @@ import { examPopularity } from "@/server/exam-popularity";
 import { Practice } from "./Practice";
 import { PracticeSettings } from './PracticeSettings';
 import { cookingExam, CookingTopics } from './CookingTopics';
+import { SqldSets } from './SqldSets';
 import { readSessionSettings, sessionCookie, lastSetCookie, readLastSet } from '@/lib/practice-session';
 import { ExamComments } from "./ExamComments";
 import { ThemeToggle } from "./ThemeToggle";
@@ -188,7 +189,11 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   }
   const foodsafe = examPath === '/en/foodsafe-level-1';
   const cooking = locale === 'ko' ? cookingExam(examPath, exam.testId) : undefined;
-  const showCookingTopics = !!cooking && implicitSet && !input.count && publicBatch.length > 0;
+  const showSetLinks = implicitSet && !input.count && publicBatch.length > 0;
+  const showCookingTopics = !!cooking && showSetLinks;
+  const showSqldSets = showSetLinks && locale === 'ko' && exam.testId === '5' && examPath === '/sqlp-developer';
+  const topicJump = showCookingTopics ? { href: '#cooking-topics', label: '주제별 문제' }
+    : showSqldSets ? { href: '#sqld-sets', label: '기출·연습' } : undefined;
   if (foodsafe) {
     const version = input.verNbr || (input.questId ? publicBatch[0]?.version : undefined);
     const set = version && authoredSetSummary('240', 'en', version);
@@ -252,8 +257,9 @@ export async function RouteView({ path, query }: { path: string; query: Query })
           {gedMeanEntry && <p><a href={'#' + gedMeanAnchor} data-google-vignette="false">Try 3 GED average questions</a></p>}
           {satReadingEntry && <p><a href={'#' + satTransitionAnchor} data-google-vignette="false">Try 3 SAT transition questions</a> · <a href={'#' + satSynthesisAnchor} data-google-vignette="false">Try 3 SAT rhetorical synthesis questions</a></p>}
           {versions.length > 0 && <PracticeSettings locale={locale} versions={versions} version={input.verNbr} testId={exam.testId} includeTestId={path.endsWith('/test')} count={count} />}
-          {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} cooking={cooking && { path: cooking.path, name: cooking.name, showTopics: showCookingTopics }} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
+          {publicBatch.length ? <Practice key={`${path}:${input.verNbr}:${input.page}:${input.questId ?? "all"}:${session?.seed ?? ''}:${count}`} cooking={cooking && { path: cooking.path, name: cooking.name }} topicJump={topicJump} questions={publicBatch} previousQuestions={previousBatch} locale={locale} testId={exam.testId} contentVersion={store.version} directId={input.questId} pageNumber={input.page} nextPage={nextPage} commentsEnabled={commentsEnabled} session={session ? { ...session, cookieName, version: input.verNbr, total: pagination?.total ?? publicBatch.length } : undefined} /> : <div className="empty-state" role="status"><div className="empty-icon"><Icon name="book" /></div><h2>{locale === "ko" ? "문제를 준비하고 있어요" : "Questions are not available yet"}</h2><p>{m.unavailable}</p><a className="button-link" href={home}>{m.home}<Icon name="arrow" /></a></div>}
           {cooking && showCookingTopics && <CookingTopics exam={cooking} />}
+          {showSqldSets && <SqldSets versions={versions} />}
           {quickQuestion && <div className="question-links">
             <ExamLink href={examPath}>Continue with {examName(exam)} practice</ExamLink>
             <CopyQuestionLink key={quickQuestion.href} path={quickQuestion.href} />
@@ -264,7 +270,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
               <a lang={question.contentLocale ?? locale} data-google-vignette="false" href={`${examPath}?questId=${question.id}&verNbr=${question.version}`} dangerouslySetInnerHTML={{ __html: question.text }} />
             </li>)}</ol>
           </details>}
-          {!spsv && <nav className="legacy-links" aria-label={locale === 'ko' ? '월별 연습문제' : 'Monthly practice sets'}>
+          {!spsv && !showSqldSets && <nav className="legacy-links" aria-label={locale === 'ko' ? '월별 연습문제' : 'Monthly practice sets'}>
             <ul>{authoredSetSummaries(exam.testId!, locale).map(set => <li key={set.version}>
               <a href={`${examPath}?verNbr=${set.version}`}>{locale === 'ko' ? `${set.name} 연습문제 ${set.count}개` : `${set.name}: ${set.count} practice questions`}</a>
             </li>)}</ul>

@@ -155,9 +155,11 @@ summary { cursor:pointer; min-height:44px; font-weight:600; }
 .practice-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; font-variant-numeric:tabular-nums; margin-bottom:8px; }
 .question-counter { display:flex; align-items:baseline; gap:4px; }
 .topic-jump { display:inline-flex; align-items:center; min-height:44px; margin-left:auto; flex-shrink:0; color:var(--blue-dark); text-decoration:underline; text-underline-offset:4px; }
-.cooking-topics { scroll-margin-top:16px; word-break:keep-all; }
-.cooking-topics h2 { font-size:18px; margin:0; }
-.cooking-topics p { margin:10px 0 14px; line-height:1.65; }
+.cooking-topics, .sqld-sets { scroll-margin-top:16px; word-break:keep-all; }
+.cooking-topics h2, .sqld-sets h2 { font-size:18px; margin:0; }
+.cooking-topics p, .sqld-sets p { margin:10px 0 14px; line-height:1.65; }
+.sqld-sets nav + nav { margin-top:24px; }
+.sqld-sets h2 + ul { margin-top:14px; }
 .cooking-topics > a { border-top:1px solid var(--line); }
 .question-counter strong { font-size:16px; line-height:1.4; font-weight:600; }
 .question-counter { flex-wrap:wrap; align-items:center; }

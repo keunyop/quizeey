@@ -192,7 +192,8 @@ function QuestionNavigator({ questions, question, locale, testId, progress, onNa
 }
 
 type PracticeProps = {
-  cooking?: { path: string; name: string; showTopics: boolean };
+  cooking?: { path: string; name: string };
+  topicJump?: { href: string; label: string };
   questions: Question[]; locale: Locale; testId: string; contentVersion: string; directId?: string;pageNumber?:number;commentsEnabled?:boolean;nextPage?:string;
   session?: SessionSettings & { cookieName: string; version: number; total: number };
   previousQuestions?: Question[];
@@ -222,7 +223,7 @@ export function Practice(props: PracticeProps) {
     session={restoreLegacy ? { ...props.session!, seed: 'legacy' } : props.session} />;
 }
 
-function PracticeSession({ questions, locale, testId, contentVersion, directId, pageNumber=1, commentsEnabled=false, session, nextPage, cooking }: PracticeProps) {
+function PracticeSession({ questions, locale, testId, contentVersion, directId, pageNumber=1, commentsEnabled=false, session, nextPage, cooking, topicJump }: PracticeProps) {
   const m = messages[locale];
   const ids = useMemo(() => questions.map((q) => q.id), [questions]);
   const retained = questions.filter(question => !question.authored);
@@ -343,7 +344,7 @@ function PracticeSession({ questions, locale, testId, contentVersion, directId, 
           const url = new URL(window.location.href); url.searchParams.set('count', event.target.value); url.searchParams.delete('page'); url.searchParams.delete('questId'); window.location.assign(url);
         }}>{[...new Set([5, 10, 20, 40, 60, 100, Math.min(session.count, session.total), Math.min(session.total, maxPracticeCount)])].filter(count => count > 0 && count <= session.total).sort((a,b) => a-b).map(count => <option key={count} value={count}>{en ? `${count} questions` : `${count}문제`}</option>)}</select></>}
       </div>
-      {cooking?.showTopics && !progress.reviewIds && <a className="topic-jump" href="#cooking-topics" data-google-vignette="false">주제별 문제</a>}
+      {topicJump && !progress.reviewIds && <a className="topic-jump" href={topicJump.href} data-google-vignette="false">{topicJump.label}</a>}
       <button className="icon-button bookmark-button" aria-label={progress.bookmarks.includes(question.id) ? m.bookmarked : m.bookmark}
         title={progress.bookmarks.includes(question.id) ? m.bookmarked : m.bookmark}
         aria-pressed={progress.bookmarks.includes(question.id)} onClick={() => {if(!progress.bookmarks.includes(question.id))analytics.track('bookmark_add',{test_id:testId,quest_id:question.id,locale});save({ ...progress,

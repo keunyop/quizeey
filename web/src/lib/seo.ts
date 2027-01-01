@@ -34,9 +34,14 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
       : `Prepare for ${name} with free English practice questions on Quizeey. Check your answers, review mistakes and build your exam knowledge at your own pace.`;
     if (exam.template === 'authored-practice' && exam.description) description = exam.description;
     const authored = authoredSetSummary(exam.testId, locale, input.verNbr);
-    if (locale === 'ko' && exam.testId === '5' && base === '/sqlp-developer') {
-      title = 'SQLD 기출문제 CBT | 무료 문제풀이·해설·오답 복습 - Quizeey';
-      description = 'SQLD 기출문제와 연습문제를 무료 CBT로 풀어보세요. 회차와 문제 수를 선택하고 정답·해설 확인, 오답 복습, 북마크로 헷갈리는 개념을 다시 학습할 수 있습니다.';
+    const sqld = locale === 'ko' && exam.testId === '5' && base === '/sqlp-developer';
+    // The archive's version key is an internal set number, not the exam sitting.
+    const sqldArchive = sqld && input.verNbr > 0 && !isAuthoredVersion(input.verNbr);
+    if (sqld) {
+      title = sqldArchive ? 'SQLD 기출문제 CBT - Quizeey' : 'SQLD 기출문제 CBT | 무료 문제풀이·해설·오답 복습 - Quizeey';
+      description = sqldArchive
+        ? 'SQLD 기출문제 중 일부를 무료 CBT로 풀고 정답을 확인하세요. 해설이 없는 문항도 있습니다.'
+        : 'SQLD 기출문제 중 일부를 회차별로 골라 무료 CBT로 풀어보세요. 해설이 있는 자체 제작 연습문제로 JOIN과 집계 문제를 익히고 오답을 다시 풀 수 있습니다.';
     }
     if (isAuthoredVersion(input.verNbr) && authored) {
       if (exam.template !== 'authored-practice') title = `${name} ${locale === 'ko' ? '연습문제' : 'Practice Questions'} - Quizeey`;
@@ -94,7 +99,7 @@ export function searchCopy(path: string, query: URLSearchParams, exam: LegacyRou
     const versionLabel = isAuthoredVersion(input.verNbr) ? authoredVersionLabel(input.verNbr) : String(input.verNbr);
     const spsvForm = base === irelandSpsvPath ? irelandSpsvForm(input.verNbr) : undefined;
     const qualifiers = locale === 'ko'
-      ? [input.verNbr ? `${versionLabel} 회차` : '', input.page > 1 ? `${input.page}페이지` : '']
+      ? [sqldArchive ? `세트 ${versionLabel}` : input.verNbr ? `${versionLabel} 회차` : '', input.page > 1 ? `${input.page}페이지` : '']
       : [input.verNbr ? spsvForm?.label ?? `Set ${versionLabel}` : '', input.page > 1 ? `Page ${input.page}` : ''];
     const detail = qualifiers.filter(Boolean).join(' · ');
     if (detail) {
