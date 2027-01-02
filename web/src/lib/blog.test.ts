@@ -30,7 +30,8 @@ describe('blog search publishing', () => {
     expect(visibleBlogPosts('ko')).toContain(californiaDisclosurePost);
     expect(sqldLeftJoinPost).toMatchObject({ date: '2026-11-17', modified: '2026-12-30' });
     expect(sqldUnionPost).toMatchObject({ date: '2026-11-21', modified: '2027-01-01' });
-    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(koreanEggsPost.modified);
+    expect(sqldHavingPost).toMatchObject({ date: '2026-11-16', modified: '2027-01-02' });
+    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(sqldHavingPost.modified);
     expect(visibleBlogPosts('ko').slice(0, 2)).toEqual([koreanEggsPost, westernSaucesPost]);
     expect(visibleBlogPosts('en')).not.toContain(koreanEggsPost);
     expect(koreanEggsPost).toMatchObject({ date: '2027-01-01', modified: '2027-01-01', practicePath: '/craftsman-cook-korean-food?verNbr=202611' });

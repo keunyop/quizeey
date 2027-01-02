@@ -97,8 +97,8 @@ export const blogIndex = { title: 'Quizeey 블로그: 예제로 배우는 자격
 export const sqldHavingPost: BlogPost = {
   slug: 'sqld-where-having-group-by', path: '/blog/sqld-where-having-group-by', locale: 'ko',
   title: 'SQLD WHERE와 HAVING 차이: 집계 전 행과 집계 후 그룹 구분하기',
-  description: '결제 완료 주문만 모아 팀별 합계를 구할 때 WHERE와 HAVING을 어디에 써야 할까요? 원본 표와 SQL 예제로 결과 차이를 계산하고 SQLD 연습문제로 확인하세요.',
-  date: '2026-11-16', modified: '2026-11-16', category: 'SQLD · GROUP BY와 HAVING',
+  description: '결제 완료 주문만 모아 팀별 합계를 구할 때 WHERE와 HAVING을 어디에 써야 할까요? 원본 표와 SQL 예제로 행·그룹을 구분하고, 미기록 점수와 빈 집계 결과의 차이를 세 문제로 확인하세요.',
+  date: '2026-11-16', modified: '2027-01-02', category: 'SQLD · GROUP BY와 HAVING',
   practicePath: '/sqlp-developer?verNbr=202611',
 };
 

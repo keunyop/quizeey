@@ -46,6 +46,20 @@ test('SQLD article and early guide link reach the actual November practice set',
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(sqldHavingPost.title);
   await page.getByText('정답과 오답 이유 보기', { exact: true }).click();
   await expect(page.getByText('정답은 1번입니다.', { exact: false })).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 720 });
+  const extension = page.getByRole('region', { name: '미기록 점수, 0점, 결과 0행은 어떻게 다를까요?' });
+  await expect(extension.locator('details')).toHaveCount(3);
+  for (const choices of await extension.locator('ol').all()) {
+    await expect(choices).toHaveCSS('list-style-type', 'decimal');
+    await expect(choices.locator('li')).toHaveCount(4);
+  }
+  for (const [index, key] of ['② A / 없음.', '④ B와 C.', '① 값이 0인 한 행 / 0행.'].entries()) {
+    const details = extension.locator('details').nth(index);
+    await details.locator('summary').focus();
+    await details.locator('summary').press('Enter');
+    await expect(details.getByText(key, { exact: true })).toBeVisible();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('link', { name: 'SQLD 11월 문제 풀기 →', exact: true }).click();
   await expect(page).toHaveURL(/sqlp-developer\?verNbr=202611/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('SQLD - 국가공인 SQL개발자');

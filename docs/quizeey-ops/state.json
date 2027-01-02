@@ -1,14 +1,22 @@
 {
   "schema_version": 1,
-  "run_id": "2027-01-01-sqld-union-scope",
+  "run_id": "2027-01-02-sqld-having-empty-groups",
   "mode": "daily",
-  "status": "sqld_union_scope_candidate_pending_live_readback",
-  "last_report": "reports/2027-01-01-sqld-union-scope.md",
+  "status": "sqld_having_groups_verified_locally_pending_live_readback",
+  "last_report": "reports/2027-01-02-sqld-having-empty-groups.md",
   "private_state": ".modernization/quizeey-ops/state.json",
   "branch": "master",
   "preferred_branch": "master_for_routine_low_risk_work",
-  "release": "115912b4_READY_before_sqld_union_scope",
+  "release": "1f928378_READY_before_sqld_having_groups",
+  "sqld_having_groups": {
+    "entry": "/blog/sqld-where-having-group-by#having-empty-groups",
+    "scope": "Three original unscored exercises in the existing Korean article; same November practice set and analytics.",
+    "review": "Independent blind answers 2, 4, 1; five SELECTs against synthetic PostgreSQL data returned matching rows.",
+    "local_checks": {"unit": 218, "browser_unique_pass": 254, "browser_first_pass": 252, "browser_initial_launch_errors": 2, "browser_fresh_targeted_pass": 3, "mock_ads": 7, "db_auth": true, "skipped_tests": 0},
+    "impact": "unmeasured"
+  },
   "sqld_union_scope": {
+    "release": "verified_live_428e3b64",
     "entry": "/blog/sqld-union-all-duplicate-null#union-scope",
     "scope": "Three original, unscored Korean self-checks; existing scored SQLD November set unchanged.",
     "review": "Independent blind answers 3, 2, 1 matched isolated PostgreSQL results.",
