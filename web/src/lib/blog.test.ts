@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { californiaDisclosurePost, irelandSpsvGuidePost, visibleBlogPosts, pairedBlogGuides, blogMetadata, blogPost, blogPostPath, blogPosts, sqldUnionPost, findBlogPost, blogSitemap, blogStructuredData, printingPost, ccnaPost, sqldHavingPost, sqldLeftJoinPost, cookingInfectionPost, ccnaTroubleshootingPost } from './blog';
 import { publicSitemap } from './seo';
-import { californiaHazardPost, ccnaRoutingPost, foodsafeCoolingPost, networkPlusDnsPost, westernSaucesPost } from './blog';
+import { californiaHazardPost, ccnaRoutingPost, foodsafeCoolingPost, koreanEggsPost, networkPlusDnsPost, westernSaucesPost } from './blog';
 
 describe('blog search publishing', () => {
   it('keeps every article identity, language and editorial dates distinct', () => {
@@ -30,8 +30,10 @@ describe('blog search publishing', () => {
     expect(visibleBlogPosts('ko')).toContain(californiaDisclosurePost);
     expect(sqldLeftJoinPost).toMatchObject({ date: '2026-11-17', modified: '2026-12-30' });
     expect(sqldUnionPost).toMatchObject({ date: '2026-11-21', modified: '2027-01-01' });
-    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(sqldUnionPost.modified);
-    expect(visibleBlogPosts('ko')[0]).toBe(westernSaucesPost);
+    expect(blogSitemap(origin).find(entry => entry.url === origin + '/blog')?.lastModified).toBe(koreanEggsPost.modified);
+    expect(visibleBlogPosts('ko').slice(0, 2)).toEqual([koreanEggsPost, westernSaucesPost]);
+    expect(visibleBlogPosts('en')).not.toContain(koreanEggsPost);
+    expect(koreanEggsPost).toMatchObject({ date: '2027-01-01', modified: '2027-01-01', practicePath: '/craftsman-cook-korean-food?verNbr=202611' });
     expect(visibleBlogPosts('en')).not.toContain(westernSaucesPost);
     expect(westernSaucesPost.practicePath).toBe('/craftsman-cook-western-food?verNbr=202611');
     expect(blogSitemap(origin).find(entry => entry.url === origin + '/en/blog')?.lastModified).toBe(californiaHazardPost.modified);
