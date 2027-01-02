@@ -4,7 +4,7 @@ import { loadLearningStore } from './learning-store';
 import { sampleQuestions } from './sample-questions';
 import { authoredQuestions, allAuthoredQuestions, authoredVersion } from '@/lib/authored-practice';
 import { questions } from '@/lib/fixtures';
-import { readSessionSettings } from '@/lib/practice-session';
+import { readSessionSettings, sessionCookie } from '@/lib/practice-session';
 import { parseQuery } from '@/lib/contracts';
 
 const seed = 'b75d8c32-a053-4d50-9465-c84d430d6dd8';
@@ -28,8 +28,20 @@ describe('practice sessions', () => {
     expect(store.sessionQuestions('5', 'ko', authoredVersion, 40, seed)).toEqual(authoredQuestions('5', 'ko').slice(0, 40));
   });
   it('rejects tampered settings and ambiguous or unbounded counts', () => {
-    expect(readSessionSettings(`${seed}.40`)).toEqual({ seed, count: 40 });
-    for (const value of ['', 'broken.20', `${seed}.0`, `${seed}.101`, `${seed}.-1`]) expect(readSessionSettings(value)).toBeUndefined();
+    const cookie = sessionCookie('ko', '5', 0);
+    expect(readSessionSettings(cookie, `${seed}.40`)).toEqual({ seed, count: 40 });
+    for (const value of ['', 'broken.20', `${seed}.0`, `${seed}.101`, `${seed}.-1`]) expect(readSessionSettings(cookie, value)).toBeUndefined();
     for (const value of ['count=0', 'count=101', 'count=2.5', 'count=20&count=40']) expect(() => parseQuery(new URLSearchParams(value))).toThrow();
+  });
+  it('uses the cooking pool tag only for the four Korean all-sets sessions', () => {
+    for (const id of ['262', '263', '264', '265']) {
+      const cookie = sessionCookie('ko', id, 0);
+      expect(readSessionSettings(cookie, seed + '.20.cook60')).toEqual({ seed, count: 20, expandedPool: true });
+      expect(readSessionSettings(cookie, seed + '.20.dec')).toEqual({ seed, count: 20 });
+      expect(readSessionSettings(cookie, 'legacy.20.cook60')).toEqual({ seed: 'legacy', count: 20 });
+    }
+    for (const cookie of [sessionCookie('ko', '262', 202611), sessionCookie('ko', '14', 0), sessionCookie('en', '262', 0)]) {
+      expect(readSessionSettings(cookie, seed + '.20.cook60')).toEqual({ seed, count: 20 });
+    }
   });
 });

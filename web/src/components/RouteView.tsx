@@ -118,7 +118,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   const implicitSet = !!exam.testId && query.verNbr === undefined && !input.questId && input.page === 1;
   if (implicitSet) input.verNbr = readLastSet(cookieStore?.get(lastSetCookie(locale, exam.testId!))?.value) || defaultVersion;
   let cookieName = exam.testId ? sessionCookie(locale, exam.testId, input.verNbr) : '';
-  let savedSettings = cookieName ? readSessionSettings(cookieStore?.get(cookieName)?.value) : undefined;
+  let savedSettings = cookieName ? readSessionSettings(cookieName, cookieStore?.get(cookieName)?.value) : undefined;
   let count = input.count ?? savedSettings?.count ?? defaultCount;
   // The two linked CCNA drills share a fixed order. Their progress keys
   // already include the count, so keep the seed when switching lengths.
@@ -138,7 +138,7 @@ export async function RouteView({ path, query }: { path: string; query: Query })
   if (implicitSet && input.verNbr && !store.versions(exam.testId!, locale).some(version => version.number === input.verNbr)) {
     input.verNbr = defaultVersion;
     cookieName = sessionCookie(locale, exam.testId!, input.verNbr);
-    savedSettings = readSessionSettings(cookieStore?.get(cookieName)?.value);
+    savedSettings = readSessionSettings(cookieName, cookieStore?.get(cookieName)?.value);
     count = input.count ?? savedSettings?.count ?? defaultCount;
     session = savedSettings?.count === count ? savedSettings : { seed: randomUUID(), count, expandedPool: true };
     store = await loadLearningStore({examId:exam.testId!,version:input.verNbr,session:session.seed === 'legacy' ? undefined : session});

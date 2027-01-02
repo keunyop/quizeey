@@ -114,11 +114,21 @@ it('preserves the original 80 cooking questions and grades each 60-question set 
     expect([1, 2, 3].flatMap(page => store.questions(examId, 'ko', 202611, undefined, page))).toEqual(questions);
     expect(store.questions(examId, 'ko', 202611, undefined, 4)).toEqual([]);
     const first20 = questions.slice(0, 20);
-    for (const count of [5, 20, 60]) {
-      const resumed = store.sessionQuestions(examId, 'ko', 0, count, 'saved-seed');
-      expect(resumed.slice(0, 20)).toEqual(sampleQuestions(first20, count, 'saved-seed'));
-      expect(new Set(resumed.map(question => question.id)).size).toBe(count);
+    for (const count of [5, 10, 20, 40, 60, 100]) {
+      const resumed = store.sessionQuestions(examId, 'ko', 0, count, 'saved-seed', true);
+      expect(resumed).toEqual([
+        ...sampleQuestions(first20, count, 'saved-seed'),
+        ...sampleQuestions(questions.slice(20), Math.max(0, count - 20), 'saved-seed'),
+      ]);
+      const current = store.sessionQuestions(examId, 'ko', 0, count, 'new-seed');
+      expect(current).toEqual(sampleQuestions(questions, count, 'new-seed'));
+      expect(new Set(current.map(question => question.id)).size).toBe(Math.min(60, count));
     }
+    const reached = new Set<string>();
+    for (let i = 0; i < 50; i++) {
+      for (const question of store.sessionQuestions(examId, 'ko', 0, 20, String(i))) reached.add(question.id);
+    }
+    expect(reached).toEqual(new Set(questions.map(question => question.id)));
     expect(questions.map(question => question.id)).toEqual(Array.from({ length: 60 }, (_, index) => String(8_300_000_000 + Number(examId) * 1000 + index + 1)));
     for (const question of questions) {
       expect(question).toMatchObject({ testId: examId, version: 202611, contentLocale: 'ko', authored: true });

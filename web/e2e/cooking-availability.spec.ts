@@ -14,7 +14,7 @@ const restoredExams = [
   { path: '/craftsman-cook-blowfish', name: '복어조리기능사', id: '265' },
 ];
 
-test('restored cooking exams can be found, answered and saved independently', async ({ page }) => {
+test('restored cooking exams can be found, answered and saved independently', async ({ page, context }) => {
   for (const exam of restoredExams) {
     await page.goto('/');
     await page.getByRole('searchbox').fill(exam.name);
@@ -23,6 +23,8 @@ test('restored cooking exams can be found, answered and saved independently', as
     await result.click();
     await expect(page).toHaveURL(new RegExp(`${exam.path}$`));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(exam.name);
+    const cookie = sessionCookie('ko', exam.id, 0);
+    await expect.poll(async () => (await context.cookies()).find(c => c.name === cookie)?.value).toMatch(/\.20\.cook60$/);
     await page.getByRole('button', { name: '시험정보' }).click();
     await expect(page.locator('.exam-description')).toContainText('자체 제작 연습문제 60개');
     await page.getByRole('link', { name: '2026-11 연습문제 60개' }).click();
@@ -164,6 +166,38 @@ test('an existing 20-question all-sets session restores the same answers and boo
   await expect(page.locator(`#question-content`)).toHaveText(first.text.replace(/^<p>|<\/p>$/g, ''));
   await expect(page.locator('.answer-feedback')).toHaveClass(/\bcorrect\b/);
   await expect(page.getByRole('button', { name: '북마크 해제', exact: true })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('starting a new cooking set upgrades an old seed and restores the new order on mobile', async ({ page, context, baseURL }) => {
+  const { id, path } = restoredExams[0];
+  const name = sessionCookie('ko', id, 0);
+  const old = '7fc09325-e337-4580-a45c-d42502c2918d.20';
+  const cookie = async () => (await context.cookies()).find(c => c.name === name)?.value;
+  await context.addCookies([{ name, value: old, url: baseURL! }]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(path);
+  await page.locator('.question-grid button').last().click();
+  await page.getByRole('radio').first().check();
+  await page.getByRole('button', { name: '정답 확인', exact: true }).click();
+  await page.getByRole('button', { name: '결과 보기', exact: true }).click();
+  expect(await cookie()).toBe(old);
+  await page.getByRole('button', { name: '새 문제 풀기', exact: true }).click();
+  await expect(page.locator('.question-grid button')).toHaveCount(20);
+  await expect.poll(cookie).toMatch(/\.20\.cook60$/);
+  const seed = (await cookie())!.split('.')[0];
+  expect(seed).not.toBe(old.split('.')[0]);
+  const order = sampleQuestions(authoredQuestions(id, 'ko', 202611), 20, seed);
+  const correct = order[0].choices.find(choice => choice.correct)!;
+  await page.locator(`input[value="${correct.id}"]`).check();
+  await page.getByRole('button', { name: '정답 확인', exact: true }).click();
+  await expect(page.locator('.answer-feedback')).toHaveClass(/\bcorrect\b/);
+  const key = `quizeey:progress:v2:ko:${id}:${fixtureVersion}:0:${seed}:20`;
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)!).ids, key)).toEqual(order.map(q => q.id));
+  await page.reload();
+  await page.getByRole('button', { name: '이어서 풀기', exact: true }).click();
+  await expect(page.locator('.answer-feedback')).toHaveClass(/\bcorrect\b/);
+  await expect(page.locator('progress')).toHaveAttribute('aria-valuetext', '20문제 중 1문제 완료');
+  await expect(page.locator(`input[value="${correct.id}"]`)).toBeChecked();
 });
 
 test('visiting restored cooking practice preserves saved Korean answers, bookmarks, score and session', async ({ page, context }) => {

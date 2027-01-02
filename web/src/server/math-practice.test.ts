@@ -5,7 +5,7 @@ import { authoredCatalog, authoredQuestions, authoredSetSummary, findAuthoredQue
 import { mathSets, mathVersion } from '@/lib/math-practice';
 import { findRoute } from '@/lib/contracts';
 import { grade } from '@/lib/quiz';
-import { readSessionSettings } from '@/lib/practice-session';
+import { readSessionSettings, sessionCookie } from '@/lib/practice-session';
 import { publicSitemap, searchMetadata } from '@/lib/seo';
 import { LearningStore } from './learning-store';
 import { coreStudyStore } from './study-store';
@@ -68,8 +68,10 @@ for (const set of mathSets) it(`publishes ${set.name} by topic and preserves the
   expect(metadata.description).toContain(set.scope);
   expect(metadata.robots).toEqual({ index: true, follow: true });
   const seed = 'a7ec39de-9e5b-412e-96fe-6024339145a8';
-  expect(readSessionSettings(seed + '.20')).toEqual({ seed, count: 20 });
-  expect(readSessionSettings(seed + '.20.dec')).toEqual({ seed, count: 20, expandedPool: true });
+  const cookie = sessionCookie('en', set.id, 0);
+  expect(readSessionSettings(cookie, seed + '.20')).toEqual({ seed, count: 20 });
+  expect(readSessionSettings(cookie, seed + '.20.dec')).toEqual({ seed, count: 20, expandedPool: true });
+  expect(readSessionSettings(cookie, seed + '.20.cook60')).toEqual({ seed, count: 20 });
   expect(store.sessionQuestions(set.id, 'en', 0, 20, seed, true)).toEqual(sampleQuestions(authoredQuestions(set.id, 'en'), 20, seed));
   expect(store.sessionQuestions(set.id, 'en', 0, 20, seed).some(q => q.version === mathVersion)).toBe(true);
   expect(store.sessionQuestions(set.id, 'en', 0, 50, seed)).toHaveLength(50);
